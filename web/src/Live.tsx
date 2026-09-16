@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from "react";
+import {Experiments} from "./Guide";
 
 import type {Physics} from "./physics";
 
@@ -221,7 +222,7 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
     <div className="page-intro"><div><p className="eyebrow">LEARNED MANIPULATION</p><h1>A skill you can interrupt.</h1></div>
 
-    <p>A learned policy controls this arm live in your browser. Drag the block, push the arm with Shift + drag, or move the hand into its way.</p></div>
+    <p>A frozen policy controls this simulated arm on your device. {task==="insert"?"Drag the hole fixture to move the goal":"Drag the blue T to change the task"}, push the arm with Shift + drag, or move the person. <a href="?view=how">About: what to try and how to read it</a></p></div>
 
     <div className="workspace">
 
@@ -250,7 +251,7 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
           {doubt&&canShowDoubt(policy,readout.calibrated)&&<div className="doubt-readout"><span>Doubt</span><meter min="0" max="1" value={Math.min(1,readout.score)} aria-label="Failure monitor score"/><small>{readout.score>1?"Above threshold":"Below threshold"}</small></div>}
           {bubble&&<div className={readout.distance<.04?"distance-readout violation":"distance-readout"}>
             <span>{Number.isFinite(readout.distance)?`${(readout.distance*100).toFixed(1)} cm separation`:"Measuring separation"}</span>
-            <small>{readout.feasible?`Speed ${(readout.speedScale*100).toFixed(0)}% (${(readout.speed*100).toFixed(1)} cm/s)`:"No feasible safe command"}</small>
+            <small>{safety==="Off"?"Safety filter off":readout.feasible?`Command ${(readout.speedScale*100).toFixed(0)}% (${(readout.speed*100).toFixed(1)} cm/s)`:"No feasible safe command"}</small>
             {readout.distance<.04&&<strong>Protected distance crossed</strong>}
           </div>}
         </div>}
@@ -265,9 +266,11 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
         <label htmlFor="policy">Policy</label><select id="policy" value={policy} onChange={e=>{setPolicy(e.target.value);if(!["flow","flow-long"].includes(e.target.value)&&scheme==="rtc")setScheme("wait");}}>
 
-          {[["bc","Baseline"],["act","ACT"],["flow","Flow"],["flow-long","Flow (long chunks)"],["student","One-step"],["practiced","Practiced"]].filter(([id])=>id!=="flow-long"||available[id]).map(([id,name])=><option key={id} value={id} disabled={!available[id]}>{name}{!available[id]?" (export pending)":""}</option>)}
+          {[["bc","Baseline"],["act","ACT"],["flow","Flow"],["flow-long","Flow (long chunks)"],["student","One-step"],["practiced","Practiced"]].filter(([id])=>id!=="flow-long"||available[id]).map(([id,name])=><option key={id} value={id} disabled={!available[id]}>{name}{!available[id]?" (unavailable)":""}</option>)}
 
         </select>
+
+        <p className="control-help"><a href="?view=how#policies">Policy guide</a> · <a href="?view=how#controls">Controls explained</a></p>
 
         <div className="range-heading"><label htmlFor="delay">Inference delay</label><output htmlFor="delay">{delay} ms</output></div>
 
@@ -295,14 +298,16 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
         <div className="reset-row"><button onClick={()=>reset()}>Reset episode</button><button onClick={()=>reset(true)}>Random start</button></div>
 
-        <p className="runtime-note">{error?"Workspace unavailable":readout.backend?<>Policy runs in <strong>{readout.latency.toFixed(1)} ms</strong><br/>{readout.backend==="WASM"?"Running on the CPU in your browser":"Running with WebGPU"}<br/>{readout.visible?<>Control rate {readout.rate.toFixed(1)} Hz · {readout.frames.toFixed(0)} frames/s</>:"Paused while this page is hidden"}</>:"Loading policy timing"}</p>
+        <p className="runtime-note">{error?"Workspace unavailable":readout.backend?<>{readout.latency>0?<>Policy runs in <strong>{readout.latency.toFixed(1)} ms</strong></>:"Waiting for the first policy call"}<br/>{readout.backend==="WASM"?"Running on the CPU in your browser":"Running with WebGPU"}<br/>{readout.visible?<>Control rate {readout.rate.toFixed(1)} Hz · {readout.frames.toFixed(0)} frames/s</>:"Paused while this page is hidden"}</>:"Loading policy timing"}</p>
 
       </aside>
 
-      <div className="status-bar"><span role="status" aria-live="polite" aria-atomic="true" className={`status ${readout.status.toLowerCase()}`}>{error?"Workspace unavailable":loading?loading:playing?readout.status:"Paused"}</span><span>{readout.seconds.toFixed(1)} s in episode</span>{readout.slow&&<span>Running slower than real time on this device</span>}<span>Episodes this visit: {readout.done} done, {readout.failed} failed</span></div>
+      <div className="status-bar"><span role="status" aria-live="polite" aria-atomic="true" className={`status ${readout.status.toLowerCase()}`}>{error?"Workspace unavailable":loading?loading:playing?readout.status:"Paused"}</span><span>{readout.seconds.toFixed(1)} s in episode</span>{playing&&readout.visible&&readout.slow&&<span>Running slower than real time on this device</span>}<span>Episodes this visit: {readout.done} done, {readout.failed} failed</span></div>
 
     </div>
 
+    <p className="live-context">Live exploration uses a fixed model. Your interactions do not retrain it, and this visit's episode counts do not change the measured results.</p>
+    <details className="details live-experiments"><summary>Guided experiments: change a setting and know what to watch</summary><Experiments/></details>
     <details className="details"><summary>Details</summary>{available[policy]&&<p>Loaded model: <code>{available[policy].file}</code> · {(available[policy].bytes/1e6).toFixed(2)} MB. State input contains tool, object and goal poses, joint position and velocity, and the preceding command. The policy receives the current and preceding observations. {policy==="bc"?"Baseline predicts one command, held across the next control ticks.":`Each prediction covers ${available[policy].horizon} control actions.`}</p>}{policy==="practiced"&&available[policy]&&<p>Practice used {available[policy].practice_budget} episodes per training seed. {available[policy].practice_method==="Noise-space SAC"?"The actor chooses input noise for a frozen Flow generator. ":""} Validation selected the checkpoint at {available[policy].practice_episodes} episodes{available[policy].practice_episodes===0?", which is the base policy":""}.</p>}<p>MuJoCo steps the same physical model used for training. ONNX Runtime runs the learned policy locally. Proposed paths show tip commands before contact. Noise-conditioned policies show alternative samples; deterministic policies show one path. The monitor compares feature novelty and action spread with thresholds from successful runs. A sustained alarm slows the arm, then a scripted helper takes over for the rest of the episode. Calibration applies to ordinary Flow execution; delayed or modified execution can change its false-alarm rate.</p><p>The safety filter measures every robot-link capsule against the human capsules. Barrier solves a constrained projection each control step. Classic scales down speed with distance. Along path brakes in the requested direction and replans after a sustained stop. Its emergency filter may change direction at very close distance. Dragged hands move at the assumed speed bound. An infeasible constraint commands a stop and is shown explicitly. The prediction assumes bounded tracking error, which a forceful push on the arm can exceed. This is a simulation study, not a certified safety function.</p><p>Focus the scene and use the arrow keys to move the object. Hold Control with the arrow keys to move the hand. Hold Shift with the arrow keys to push the arm. Image-input policies are shown as recorded rollouts on the Learning page.</p><a href="?view=speed">Explore policy speed</a></details>
 
   </>;
@@ -317,7 +322,7 @@ export function Live(props:{task:string;setTask:(x:string)=>void;policy:string;s
  useEffect(()=>{let active=true;setModelError(false);void fetch(`${import.meta.env.BASE_URL}models/available.json`).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(active)setModels(data);}).catch(()=>{if(active)setModelError(true);});return()=>{active=false;};},[attempt]);
  useEffect(()=>{const media=matchMedia("(max-width:700px)");const changed=()=>setPhone(media.matches);media.addEventListener("change",changed);return()=>media.removeEventListener("change",changed);},[]);
  const task=props.task==="insert"?"insert":"push";
- if(phone||recorded)return <section className="mobile-video"><p className="eyebrow">RECORDED MANIPULATION</p><h1>A learned skill, in motion.</h1><p>This recorded {task==="insert"?"insertion":"pushing"} episode uses the trained Flow policy. It does not respond to live controls.</p>{props.task==="shared"&&<p>The shared workspace needs the live laptop view. This recording shows pushing without a person.</p>}<label className="picker">Recorded task<select value={task} onChange={event=>props.setTask(event.target.value)}><option value="push">Push the T</option><option value="insert">Insert the peg</option></select></label><video key={task} src={`${import.meta.env.BASE_URL}media/${task}-flow-50.mp4`} poster={`${import.meta.env.BASE_URL}media/${task}-flow-50.png`} controls muted playsInline loop preload="metadata" aria-label="Recorded learned manipulation"/><p className="phone-note">{phone?"Open on a laptop to interact.":"Use the video controls to play this recorded episode."}</p><p>Explore the charts to compare learning, speed, and behavior around people.</p>{!phone&&<button onClick={()=>setRecorded(false)}>Return to the live workspace</button>}</section>;
+ if(phone||recorded)return <section className="mobile-video"><p className="eyebrow">RECORDED MANIPULATION</p><h1>A learned skill, in motion.</h1><p>This recorded {task==="insert"?"insertion":"pushing"} episode uses the trained Flow policy. It does not respond to live controls.</p>{props.task==="shared"&&<p>The shared workspace needs the live laptop view. This recording shows pushing without a person.</p>}<label className="picker">Recorded task<select value={task} onChange={event=>props.setTask(event.target.value)}><option value="push">Push the T</option><option value="insert">Insert the peg</option></select></label><video key={task} src={`${import.meta.env.BASE_URL}media/${task}-flow-50.mp4`} poster={`${import.meta.env.BASE_URL}media/${task}-flow-50.png`} controls muted playsInline loop preload="metadata" aria-label="Recorded learned manipulation"/><p className="phone-note">{phone?"Open on a laptop to interact.":"Use the video controls to play this recorded episode."}</p><p>Explore the charts to compare learning, speed, and behavior around people. <a href="?view=how">Read the guide to the project and its results.</a></p>{!phone&&<button onClick={()=>setRecorded(false)}>Return to the live workspace</button>}</section>;
  const available=models[task]??{};
  const requested=["bc","act","flow","flow-long","student","practiced"].includes(props.policy)?props.policy:"flow";
  const policy=Object.keys(available).length&&!available[requested]?"flow":requested;

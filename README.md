@@ -2,7 +2,9 @@
 
 A simulated collaborative robot arm learns precise manipulation skills from a few dozen demonstrations and runs them in real time in your browser. A failure monitor and a separation filter make it aware of its own mistakes and of a person reaching into its workspace.
 
-**Live site:** https://eigenreza.github.io/cobot-skill-learning/
+**[Open the live workspace](https://eigenreza.github.io/cobot-skill-learning/)** · [About, controls and guided experiments](https://eigenreza.github.io/cobot-skill-learning/?view=how)
+
+On a laptop, drag the task object, add inference delay or move a person into the workspace. The physics and trained policy run on your device. On a phone, the site shows recorded episodes and the same result pages.
 
 ![A learned policy moves the arm while a hand enters the shared workspace.](web/public/media/live.gif)
 
@@ -22,33 +24,67 @@ A simulated collaborative robot arm learns precise manipulation skills from a fe
 
 Intervals resample training seeds and episodes; paired differences preserve matching episodes. Latency intervals resample recorded calls on one CPU thread from one trained checkpoint. Here pp means percentage points. Browser parity is an observed maximum.
 
+## Reading the results
+
+The tables describe frozen simulation evaluations, not the episodes you happen to play in the browser. A trajectory is one successful expert demonstration; an evaluation episode is one task attempt. Training seeds identify independently trained models. Check the task, input type, demonstration count and execution settings before comparing studies.
+
+
+- **Learning depends on the task.** ACT is the stronger Push policy in the compact table below; Diffusion and Flow are stronger on Insert. A larger demonstration set does not improve every trained model. Read the intervals and the per-seed outcomes alongside the mean.
+
+- **Fast generation is useful when skill is retained.** The solver and integer-model comparisons report paired accuracy differences as well as inference cost. An interval containing zero does not establish a gain or prove equivalence. Timed model calls on named hardware are distinct from browser rendering speed and the full control loop.
+
+- **Delay tolerance depends on scheduling.** The Speed study delays availability of a new action chunk and uses the long-horizon policy. Real-time chunking conditions generation on motion already queued. The actuator-delay sweep on Robustness delays executed commands and answers a different question.
+
+- **An alarm is fallible.** Detection uses failed episodes; false alarms use successful episodes. Lead time is measured only for failures with an alarm. The score measures calibrated novelty and disagreement, not a probability of failure.
+
+- **Separation and completion must be read together.** Along path mainly brakes in the requested direction, while Barrier can redirect it. The [safety results](https://eigenreza.github.io/cobot-skill-learning/?view=safety) retain the original endpoint beside moving-only violations and extended-time completion. Those secondary metrics answer different questions; none establishes certified safety.
+
+- **Practice did not establish a gain.** Validation selected the original policy at every noise-space budget, so those points reuse the same frozen evaluation. The live Practiced option belongs to the separate residual-practice study. A flat selected-policy curve does not mean every trained checkpoint behaved identically.
+
+Bracketed intervals describe uncertainty in the estimate across the declared sampling units. Paired comparisons preserve matching episodes. They are more informative about a difference than overlap between two separate intervals. Conditional metrics report their eligible sample counts; small samples are marked rather than treated as reliable estimates. The [evaluation protocol](docs/evaluation.md) gives the exact rules.
+
 ## The question
 
 How much expert data does a precise skill need, and what changes when the policy learns from practice, runs with a delay, or shares its workspace with a person?
 
 ## How it works
 
-Scripted experts produce varied successful trajectories in MuJoCo. Behavior cloning and ACT learn commands directly. Diffusion and Flow generate action chunks from noise. A one-step student learns to approximate a selected Flow teacher.
+Scripted experts produce varied successful trajectories in MuJoCo. Behavior cloning predicts commands directly; ACT predicts action chunks. Diffusion and Flow generate chunks from noise. A chunk is a short sequence of future tool commands, and replanning closes the feedback loop as the scene changes. Settings and checkpoints are selected on validation episodes before frozen evaluation.
 
 ```mermaid
 flowchart LR
-    A[Expert trajectories] --> B[Imitation policies]
-    B --> C[Practice and helper corrections]
-    B --> D[One-step distillation]
-    B --> E[ONNX export]
-    C --> E
-    D --> E
-    E --> F[Browser control]
-    F --> G[Failure monitor]
-    F --> H[Separation filter]
-    G --> I[MuJoCo physics]
-    H --> I
-    I --> F
+    A[Expert trajectories] --> B[Train and select policies]
+    B --> C[Frozen evaluation]
+    B --> D[ONNX export]
+    D --> E[Policy predicts a chunk]
+    J[Simulator observations] --> E
+    E --> F[Action scheduler]
+    F --> G[Optional monitor intervention]
+    G --> H[Optional separation filter]
+    H --> I[MuJoCo physics]
+    I --> J
 ```
 
-The browser runs MuJoCo WebAssembly and ONNX Runtime locally. You can move the task object, push the arm, or bring a hand into its path. The monitor compares observation novelty and action disagreement with calibrated thresholds. The barrier filter changes commands to preserve predicted separation under stated assumptions.
+The browser runs MuJoCo WebAssembly and ONNX Runtime locally. It observes tool, object and goal poses, joint position and velocity, and the preceding command. The policy uses current and previous observations. The scheduler decides which command is available at each control tick. The loop targets 20 Hz; actual control and frame rates are displayed separately and depend on the device. Model weights remain fixed while you interact.
 
-The tasks are pushing a T-shaped block into a target and inserting a peg into a tight fixture. Camera-input policies are evaluated separately and shown in recorded rollouts. The live workspace uses state input.
+The monitor compares observation novelty and sampled action disagreement with calibrated thresholds. If enabled, a sustained alarm slows the arm and then hands the episode to a scripted helper. The separation filter modifies commands before physics executes them, under the [stated geometry, motion and tracking assumptions](docs/safety.md). A displayed bubble alone does not enable filtering. Proposed path lines show commands before contact and safety edits, rather than guaranteed trajectories.
+
+Residual practice, noise-space practice, helper corrections and one-step distillation are separate offline studies, not required stages of every policy. The live helper does not add training data or update weights. Camera-input policies are evaluated separately and shown in recorded rollouts; the live workspace uses state input and floating-point models.
+
+## Explore the workspace
+
+Start with the [About guide](https://eigenreza.github.io/cobot-skill-learning/?view=how#experiments), which opens each experiment with explicit settings and explains what to watch.
+
+| Try | Inspect | Interpret |
+|---|---|---|
+| Push with ACT; drag the T away from the green target | Position, angle, recovery and final status | A fixed learned policy can respond to a changed state; recovery is not guaranteed. |
+| Insert with Flow (long chunks); compare Wait, Switch and Real-time chunking at the same delay | Pauses and changes when a new chunk arrives | This illustrates scheduling. Use the frozen Speed curves to assess success across episodes. |
+| Shared space; move the forearm and compare filters | Separation, slowing, stopping and task progress | Distance protection and task completion are separate outcomes. A person can approach a stopped arm. |
+| Standard Flow with the failure monitor; perturb the object or arm | Doubt threshold, Unsure and Asking for help | The monitor can miss failures or raise false alarms. Recorded Doubt examples include both. |
+
+Drag the object to move the T or insertion fixture. Shift + drag applies a force to the robot. Drag the person's arm to move it. Drag the background to orbit, scroll to zoom, and use Top view or Reset view to orient yourself. With the scene focused, arrow keys move the object, Control + arrows move the person, and Shift + arrows apply a short force.
+
+Reset episode returns to the standard pose; Random start chooses another. Stochastic policies can produce different motion from the same pose. The visit counter is not a benchmark: your disturbances, selected settings and one exported checkpoint differ from the frozen evaluation protocol.
 
 ## Measured task success
 
