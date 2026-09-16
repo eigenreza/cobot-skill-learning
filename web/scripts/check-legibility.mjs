@@ -10,15 +10,15 @@ try{
  page.on("pageerror",e=>report.errors.push(String(e)));
  const state=()=>page.$eval("canvas",node=>({...node.dataset}));
  const button=async text=>{const buttons=await page.$$("button");for(const button of buttons)if(await button.evaluate(node=>node.textContent)===text){await button.click();return;}throw Error("Button missing: "+text);};
- await page.goto(address+"?task=push&policy=act&backend=wasm&play=0",{waitUntil:"networkidle0"});
- await page.waitForSelector("canvas[data-policy]",{timeout:60000});await pause(350);
+ await page.goto(address+"?task=push&policy=act&backend=wasm&play=0",{waitUntil:"domcontentloaded"});
+ await page.waitForSelector("canvas[data-policy]",{timeout:60000});await page.waitForFunction(()=>!document.querySelector(".workspace-loading"),{timeout:60000});await pause(350);
  check("Push keeps ACT as its default",await page.$eval("#policy",node=>node.value)==="act");
  check("ACT has no on-scene doubt element",await page.$(".viewport .doubt-readout")===null);
  check("Unavailable features are explained in the panel",(await page.$eval(".feature-note",node=>node.textContent)).includes("Doubt and the failure monitor need standard Flow."));
  check("First visit shows three guide steps",(await page.$$(".scene-guide li")).length===3);
  await page.focus(".scene-guide button");await page.keyboard.press("Enter");
  check("Guide dismisses by keyboard",await page.$(".scene-guide")===null);
- await page.reload({waitUntil:"networkidle0"});await page.waitForSelector("canvas[data-policy]",{timeout:60000});await pause(350);
+ await page.reload({waitUntil:"domcontentloaded"});await page.waitForSelector("canvas[data-policy]",{timeout:60000});await page.waitForFunction(()=>!document.querySelector(".workspace-loading"),{timeout:60000});await pause(350);
  check("Guide remains dismissed on reload",await page.$(".scene-guide")===null);
  const push=await state();
  const object=push.object.split(",").map(Number),goal=push.goal.split(",").map(Number);
@@ -46,7 +46,7 @@ try{
  // Storage can be denied without preventing dismissal during this visit.
  const blocked=await browser.newPage();await blocked.setViewport({width:1366,height:768});
  await blocked.evaluateOnNewDocument(()=>Object.defineProperty(window,"localStorage",{get(){throw new DOMException("Unavailable","SecurityError");}}));
- await blocked.goto(address+"?task=push&policy=act&backend=wasm&play=0",{waitUntil:"networkidle0"});await blocked.waitForSelector(".scene-guide button",{timeout:60000});await blocked.click(".scene-guide button");
+ await blocked.goto(address+"?task=push&policy=act&backend=wasm&play=0",{waitUntil:"domcontentloaded"});await blocked.waitForSelector(".scene-guide button",{timeout:60000});await blocked.click(".scene-guide button");
  check("Guide dismisses with storage unavailable",await blocked.$(".scene-guide")===null);await blocked.close();
  check("No new script errors",report.errors.length===0);
 }catch(error){report.failure=String(error);process.exitCode=1;}

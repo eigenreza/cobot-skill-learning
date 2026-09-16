@@ -7,10 +7,10 @@ const report={checks:[],errors:[]};
 try{
  const page=await browser.newPage();page.on("pageerror",error=>report.errors.push(String(error)));page.setDefaultTimeout(30000);
  const check=(label,value)=>{if(!value)throw Error(label);report.checks.push(label);};
- const open=async(query="")=>{await page.goto(address+"?"+query,{waitUntil:"networkidle0"});};
+ const open=async(query="")=>{const view=new URLSearchParams(query).get("view"),live=!view||view==="live";await page.goto(address+"?"+query,{waitUntil:live?"domcontentloaded":"networkidle0"});if(live)await page.waitForSelector("main h1");};
  const click=async(text,selector="button")=>{const nodes=await page.$$(selector);for(const node of nodes)if(await node.evaluate(n=>n.textContent.trim())===text){await node.click();return;}throw Error("Missing control: "+text);};
  const heading=title=>page.waitForFunction(value=>document.querySelector("h1")?.textContent===value,{},title);
- const ready=()=>page.waitForSelector("canvas[data-policy]");
+ const ready=async()=>{await page.waitForSelector("canvas[data-policy]");await page.waitForFunction(()=>!document.querySelector(".workspace-loading"));};
  await page.setViewport({width:1366,height:768});await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"}]);
  await open("task=insert&policy=flow&delay=200&execution=rtc&backend=wasm");await ready();
  await click("Learning","header nav button");await heading("Learning");await click("Speed","header nav button");await heading("Speed");
