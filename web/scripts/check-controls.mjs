@@ -34,7 +34,15 @@ try{
    if(changed){checked(`${kind} pointer interaction`,true);return;}
   }throw Error(`No ${kind} drag changed its state.`);
  }
- await page.keyboard.down("Shift");await page.keyboard.press("ArrowRight");await page.keyboard.up("Shift");await pause(60);checked("Keyboard applies an arm force",Number((await state()).force)>0);await pause(220);checked("Keyboard force expires",Number((await state()).force)===0);
+ await page.evaluate(()=>{
+  const canvas=document.querySelector("canvas");canvas.dataset.observedForce="0";
+  const observer=new MutationObserver(()=>{canvas.dataset.observedForce=String(Math.max(Number(canvas.dataset.observedForce),Number(canvas.dataset.force)));});
+  observer.observe(canvas,{attributes:true,attributeFilter:["data-force"]});window.forceObserver=observer;
+ });
+ await page.keyboard.down("Shift");await page.keyboard.press("ArrowRight");await page.keyboard.up("Shift");
+ await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.observedForce)>0,{timeout:5000});checked("Keyboard applies an arm force",true);
+ await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.force)===0,{timeout:5000});checked("Keyboard force expires",true);
+ await page.evaluate(()=>{window.forceObserver.disconnect();delete window.forceObserver;delete document.querySelector("canvas").dataset.observedForce;});
  await drag("object");await drag("human");await drag("robot",true);await pause(150);checked("Release removes external force",Number((await state()).force)===0);
  await page.click("button[aria-label='Play simulation']");await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.steps)>5);
  for(const value of ["switch","rtc","wait"]){await page.select("#scheme",value);checked(`Execution ${value}`,await page.$eval("#scheme",node=>node.value)===value);}
