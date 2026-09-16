@@ -21,8 +21,9 @@ try{
  await page.screenshot({path:"../runs/phone-check.png",fullPage:true});
  await page.setViewport({width:1440,height:1000,deviceScaleFactor:1});
  await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"}]);
- await page.goto(address+"?backend=wasm",{waitUntil:"networkidle0"});
- await page.waitForSelector("canvas[data-steps]",{timeout:60000});
+ await page.goto(address+"?backend=wasm",{waitUntil:"domcontentloaded"});
+ await page.waitForSelector("canvas[data-policy][data-steps]",{timeout:60000});
+ await page.waitForFunction(()=>!document.querySelector(".workspace-loading"),{timeout:60000});
  await new Promise(resolve=>setTimeout(resolve,1200));
  const paused=await page.$eval("canvas",node=>Number(node.dataset.steps)===0);
  if(!paused)throw Error("Reduced motion did not pause the simulation.");
