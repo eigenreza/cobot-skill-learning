@@ -39,8 +39,19 @@ try{
  const hidden=await state();await pause(2200);const held=await state();
  check("Hidden physics is paused",held.steps===hidden.steps);check("Hidden rendering is paused",held.frames===hidden.frames);
  check("Hidden page clears slow-device warning",!(await page.$eval(".status-bar",node=>node.textContent)).includes("Running slower"));
- await page.bringToFront();await pause(250);const resumed=await state();
- check("Visible page resumes without time catch-up",Number(resumed.steps)>Number(held.steps)&&Number(resumed.steps)-Number(held.steps)<=6);
+ await page.evaluate(()=>{
+  window.resumeSample=null;
+  const visible=()=>{
+   if(document.hidden)return;document.removeEventListener("visibilitychange",visible);
+   const canvas=document.querySelector("canvas"),started=performance.now(),steps=Number(canvas.dataset.steps);
+   const observer=new MutationObserver(()=>{const delta=Number(canvas.dataset.steps)-steps;if(delta>0){window.resumeSample={steps:delta,milliseconds:performance.now()-started};observer.disconnect();}});
+   observer.observe(canvas,{attributes:true,attributeFilter:["data-steps"]});
+  };
+  document.addEventListener("visibilitychange",visible);
+ });
+ await page.bringToFront();await page.waitForFunction(()=>window.resumeSample,{timeout:5000});
+ const resumed=await page.evaluate(()=>{const value=window.resumeSample;delete window.resumeSample;return value;});report.resume=resumed;
+ check("Visible page resumes without time catch-up",resumed.steps>0&&resumed.steps<=Math.ceil(resumed.milliseconds/50)+1);
  check("Visible return starts fresh slow-device sampling",!(await page.$eval(".status-bar",node=>node.textContent)).includes("Running slower"));
  await other.close();
  // Storage can be denied without preventing dismissal during this visit.
