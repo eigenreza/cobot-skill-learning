@@ -1,0 +1,1 @@
+export function Footer(){return <footer><span>Developed by Reza Azad Gholami</span><nav aria-label="More information"><a href="https://github.com/eigenreza/cobot-skill-learning">GitHub</a><a href="?view=how">How it works</a><a href="?view=reproduce">Reproduce</a></nav><small>MuJoCo and Panda model: Apache 2.0 · Project: MIT</small></footer>;}

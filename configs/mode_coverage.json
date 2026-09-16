@@ -1,0 +1,29 @@
+{
+  "task": "push",
+  "split": "evaluation",
+  "episodes": 100,
+  "samples_per_pose": 64,
+  "lateral_threshold_m": 0.002,
+  "approach_behind_m": 0.11,
+  "approach_height_m": 0.07,
+  "solvers": [
+    {
+      "family": "flow",
+      "steps": 1
+    },
+    {
+      "family": "flow",
+      "steps": 8
+    },
+    {
+      "family": "student",
+      "steps": 1
+    }
+  ],
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "interpretation": "Conditional lateral choices in commanded paths from a centered approach state; not physical task completion."
+}

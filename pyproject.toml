@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cobot-skill-learning"
+version = "0.1.0"
+description = "Learning and execution of manipulation policies in simulation"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Reza Azad Gholami"}]
+license = "MIT"
+
+[project.scripts]
+cobot = "cobot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cobot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100

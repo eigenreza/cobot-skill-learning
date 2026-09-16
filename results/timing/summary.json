@@ -1,0 +1,3121 @@
+{
+  "rows": [
+    {
+      "runtime": "Python",
+      "model": "insert-flow-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 0.6479,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.1146,
+        "low": 0.1142,
+        "high": 0.116,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.42553699999999994,
+        "low": 0.3752,
+        "high": 0.4635,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "insert-flow-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 3.4995,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.6729499999999999,
+        "low": 0.4961,
+        "high": 0.7091025000000001,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.568924,
+        "low": 1.511966,
+        "high": 1.6159319999999988,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "insert-flow-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 25.0175,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 73.0296,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.1628,
+          "low": 0.1428,
+          "high": 0.1848
+        },
+        "p99": {
+          "value": 6.356322999999996,
+          "low": 0.6226959750000001,
+          "high": 37.2888
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 92.6034,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 19.9999,
+          "low": 19.9953,
+          "high": 20.0001
+        },
+        "p99": {
+          "value": 21.65938399999998,
+          "low": 20.5104,
+          "high": 26.4131
+        }
+      },
+      "missed_periods": 6,
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.34355,
+        "low": 0.31944875,
+        "high": 0.3799,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.0403619999999991,
+        "low": 0.7840181999999992,
+        "high": 4.2946,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "insert-flow-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 3.6675,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 1.0591,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.1684,
+          "low": 0.14245,
+          "high": 0.18925
+        },
+        "p99": {
+          "value": 0.577341,
+          "low": 0.5233029999999999,
+          "high": 0.6
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 20.8536,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0001,
+          "low": 19.9999,
+          "high": 20.0047
+        },
+        "p99": {
+          "value": 20.476208,
+          "low": 20.437373450000003,
+          "high": 20.493602
+        }
+      },
+      "missed_periods": 0,
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 1.12805,
+        "low": 1.0169,
+        "high": 1.2258,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 2.454727,
+        "low": 2.300019,
+        "high": 2.8385969999999974,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "insert-student-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 0.0882,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.0324,
+        "low": 0.0322,
+        "high": 0.0324,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.06481099999999998,
+        "low": 0.053304,
+        "high": 0.078,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "insert-student-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 1.0768,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.1594,
+        "low": 0.1335,
+        "high": 0.1751,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.3683449999999999,
+        "low": 0.3363,
+        "high": 0.4027,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "insert-student-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 14.2279,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 24.7823,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.16275,
+          "low": 0.1375925,
+          "high": 0.1932
+        },
+        "p99": {
+          "value": 4.513708999999997,
+          "low": 0.550744775,
+          "high": 8.473
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 44.5622,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0001,
+          "low": 20.0,
+          "high": 20.0045
+        },
+        "p99": {
+          "value": 20.63314,
+          "low": 20.4422,
+          "high": 28.473
+        }
+      },
+      "missed_periods": 1,
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.18064999999999998,
+        "low": 0.16954874999999997,
+        "high": 0.19345125,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.3884719999999998,
+        "low": 0.3439729999999999,
+        "high": 0.602,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "insert-student-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 15.4791,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 11.6948,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.14889999999999998,
+          "low": 0.13395,
+          "high": 0.1638025
+        },
+        "p99": {
+          "value": 0.580799,
+          "low": 0.5013229999999999,
+          "high": 0.6325971999999952
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 31.5514,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0016,
+          "low": 20.0,
+          "high": 20.0076
+        },
+        "p99": {
+          "value": 20.490758,
+          "low": 20.4302124,
+          "high": 20.6238
+        }
+      },
+      "missed_periods": 0,
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.30405,
+        "low": 0.28435,
+        "high": 0.32630125,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.581521,
+        "low": 0.5551767000000001,
+        "high": 0.8172289999999975,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "push-flow-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 0.7339,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.151,
+        "low": 0.1353,
+        "high": 0.16285124999999998,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.36500299999999997,
+        "low": 0.24468237499999992,
+        "high": 0.4296209999999997,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "push-flow-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 1.8443,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.63215,
+        "low": 0.6136962499999999,
+        "high": 0.6931499999999999,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.572012,
+        "low": 1.493172,
+        "high": 1.6219269999999997,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "push-flow-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 75.1385,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 56.2782,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.2011,
+          "low": 0.18130000000000002,
+          "high": 0.2193
+        },
+        "p99": {
+          "value": 8.28475099999998,
+          "low": 0.8019327,
+          "high": 22.8026
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 75.1465,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 19.9999,
+          "low": 19.9924,
+          "high": 20.0056
+        },
+        "p99": {
+          "value": 22.512183999999998,
+          "low": 20.47959665,
+          "high": 32.258376
+        }
+      },
+      "missed_periods": 5,
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.35295,
+        "low": 0.3265975,
+        "high": 0.3817,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.5508369999999982,
+        "low": 0.6892259999999999,
+        "high": 6.55,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "push-flow-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 7.0315,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 29.2689,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.18964999999999999,
+          "low": 0.1683975,
+          "high": 0.21420749999999997
+        },
+        "p99": {
+          "value": 4.765238999999989,
+          "low": 0.573314,
+          "high": 16.20672914999951
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 48.8473,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0,
+          "low": 19.9965,
+          "high": 20.0007
+        },
+        "p99": {
+          "value": 20.664232000000002,
+          "low": 20.4753,
+          "high": 34.7105
+        }
+      },
+      "missed_periods": 3,
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 1.2316500000000001,
+        "low": 1.1363,
+        "high": 1.291,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 2.305933,
+        "low": 2.202317,
+        "high": 2.414545,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "push-student-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 0.3271,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.0665,
+        "low": 0.0659,
+        "high": 0.0669,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.1196,
+        "low": 0.10611587499999998,
+        "high": 0.13701299999999988,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Python",
+      "model": "push-student-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 0.4107,
+      "load": "No project training or rollout evaluation",
+      "jitter": null,
+      "intervals": null,
+      "missed_periods": null,
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.13790000000000002,
+        "low": 0.12994875,
+        "high": 0.1507025,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.33490099999999995,
+        "low": 0.257011,
+        "high": 0.37360699999999997,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "push-student-401",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 5.6991,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 44.962,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.18595,
+          "low": 0.16069625,
+          "high": 0.207
+        },
+        "p99": {
+          "value": 7.048856999999984,
+          "low": 0.8037,
+          "high": 25.174263999999955
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 62.3015,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0,
+          "low": 19.9999,
+          "high": 20.0023
+        },
+        "p99": {
+          "value": 22.754218,
+          "low": 20.59274525,
+          "high": 43.80056399999989
+        }
+      },
+      "missed_periods": 6,
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.19019999999999998,
+        "low": 0.17095,
+        "high": 0.22250124999999998,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.0538459999999994,
+        "low": 0.7321499999999999,
+        "high": 2.0454,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "C++ at 50 Hz",
+      "model": "push-student-401",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7",
+      "calls": 1000,
+      "maximum_ms": 29.3354,
+      "load": "No project training or rollout evaluation",
+      "jitter": {
+        "status": "measured",
+        "calls": 1000,
+        "observed_max": 42.7068,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 0.15389999999999998,
+          "low": 0.1214,
+          "high": 0.17985
+        },
+        "p99": {
+          "value": 11.420776999999994,
+          "low": 3.4302439999999965,
+          "high": 29.4879
+        }
+      },
+      "intervals": {
+        "status": "measured",
+        "calls": 999,
+        "observed_max": 51.7224,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "p50": {
+          "value": 20.0001,
+          "low": 20.0,
+          "high": 20.0013025
+        },
+        "p99": {
+          "value": 26.11013199999999,
+          "low": 22.079709999999988,
+          "high": 40.632
+        }
+      },
+      "missed_periods": 6,
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.31615000000000004,
+        "low": 0.2991,
+        "high": 0.33465,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 3.562905999999999,
+        "low": 1.7296949999999982,
+        "high": 8.402791999999975,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "push-flow.onnx",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 0.7000000029802322,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.19999998807907104,
+        "low": 0.10000000894069672,
+        "high": 0.20000000298023224,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.5,
+        "low": 0.4000000059604645,
+        "high": 0.6000000089406967,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "push-flow-int8.onnx",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 3.7000000029802322,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.6000000089406967,
+        "low": 0.5999999940395355,
+        "high": 0.699999988079071,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 1.1999999882280827,
+        "low": 1.0,
+        "high": 1.8999999910593033,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "push-student.onnx",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 1.5999999940395355,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.09999999403953552,
+        "low": 0.09999999403953552,
+        "high": 0.10000000894069672,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.29999999701976776,
+        "low": 0.29999999701976776,
+        "high": 0.30000001192092896,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "push-student-int8.onnx",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 0.7999999970197678,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.20000000298023224,
+        "low": 0.20000000298023224,
+        "high": 0.29999999701976776,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.5999999940395355,
+        "low": 0.5,
+        "high": 0.6000000089406967,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "insert-flow.onnx",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 0.7000000029802322,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.20000000298023224,
+        "low": 0.20000000298023224,
+        "high": 0.20000000298023224,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.6000000089406967,
+        "low": 0.5,
+        "high": 0.6000000089406967,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "insert-flow-int8.onnx",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 6.4000000059604645,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.8999999910593033,
+        "low": 0.800000011920929,
+        "high": 0.9000000059604645,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 2.2000000029802322,
+        "low": 2.0,
+        "high": 2.4000000059604645,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "insert-student.onnx",
+      "precision": "FP32",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 1.0,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.10000000894069672,
+        "low": 0.09999999403953552,
+        "high": 0.10000000894069672,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.3010000117123118,
+        "low": 0.30000001192092896,
+        "high": 0.3999999910593033,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    },
+    {
+      "runtime": "Browser WASM",
+      "model": "insert-student-int8.onnx",
+      "precision": "INT8",
+      "hardware": "Intel Core i7-1165G7; NVIDIA GTX 1650 Ti Max-Q; Chrome/158.0.8127.108",
+      "calls": 1000,
+      "maximum_ms": 4.200000002980232,
+      "load": "No project training or rollout evaluation",
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "p50": {
+        "status": "measured",
+        "mean": 0.20000000298023224,
+        "low": 0.20000000298023224,
+        "high": 0.20000000298023224,
+        "episodes": 1000,
+        "training_seeds": 1
+      },
+      "p99": {
+        "status": "measured",
+        "mean": 0.5,
+        "low": 0.5,
+        "high": 0.5,
+        "episodes": 1000,
+        "training_seeds": 1
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "backend": "webgpu",
+      "model": "push-flow.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "push-flow-int8.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "push-student.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "push-student-int8.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "insert-flow.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "insert-flow-int8.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "insert-student.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    },
+    {
+      "backend": "webgpu",
+      "model": "insert-student-int8.onnx",
+      "reason": "Error: WebGPU is unavailable in this browser."
+    }
+  ],
+  "solvers": [
+    {
+      "training": {
+        "task": "insert",
+        "family": "diffusion",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "92e7020158d7aef524b8484e7e79dd0fd08b8731adb191bdfe12ea5fd1cfccd4",
+      "inputs_sha256": "6ef22c86d409ae270e56f3c25baccea24750ed7d23ee43411c2248d8281a5cfd",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.2082,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2296,
+              "low": 0.2162,
+              "high": 0.27765
+            },
+            "p99": {
+              "value": 0.968538,
+              "low": 0.8604289999999999,
+              "high": 1.1057
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.4923,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.42910000000000004,
+              "low": 0.4107,
+              "high": 0.47751374999999996
+            },
+            "p99": {
+              "value": 1.2787689999999998,
+              "low": 1.062,
+              "high": 1.439
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.2935,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.90675,
+              "low": 0.8159,
+              "high": 1.152
+            },
+            "p99": {
+              "value": 2.599289999999999,
+              "low": 2.04691115,
+              "high": 3.1262
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.8041,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.9952,
+              "low": 1.807775,
+              "high": 2.3066449999999996
+            },
+            "p99": {
+              "value": 5.533053,
+              "low": 4.4363459999999995,
+              "high": 6.0047
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 11.3873,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 3.98965,
+              "low": 3.6717400000000002,
+              "high": 4.4084025
+            },
+            "p99": {
+              "value": 9.303243999999998,
+              "low": 7.705793999999999,
+              "high": 10.6338
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 1,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.759,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.6051,
+              "low": 0.57794875,
+              "high": 0.7015049999999999
+            },
+            "p99": {
+              "value": 1.370452,
+              "low": 1.33361,
+              "high": 1.4341
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 2,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.8008,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.2331,
+              "low": 1.1595887500000002,
+              "high": 1.2878
+            },
+            "p99": {
+              "value": 3.3158239999999997,
+              "low": 3.0747201,
+              "high": 3.5326
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 4,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 16.6785,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.3302,
+              "low": 2.2245975,
+              "high": 2.4217
+            },
+            "p99": {
+              "value": 5.799633999999999,
+              "low": 5.4729335,
+              "high": 6.539268999999993
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 8,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 12.7136,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.54795,
+              "low": 4.3531,
+              "high": 4.739
+            },
+            "p99": {
+              "value": 10.42208,
+              "low": 9.818819,
+              "high": 10.7987
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 16,
+          "field_evaluations": 32,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 143.325,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 9.2639,
+              "low": 8.8557,
+              "high": 9.7922
+            },
+            "p99": {
+              "value": 22.089169999999992,
+              "low": 19.5006,
+              "high": 32.9855
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.6116,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2658,
+              "low": 0.232395,
+              "high": 0.302805
+            },
+            "p99": {
+              "value": 0.8197659999999998,
+              "low": 0.695239,
+              "high": 0.9041
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 2.9133,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.47215,
+              "low": 0.4445,
+              "high": 0.5325025
+            },
+            "p99": {
+              "value": 1.286422,
+              "low": 1.085706,
+              "high": 1.4993
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.9178,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.2502499999999999,
+              "low": 1.1136,
+              "high": 1.461
+            },
+            "p99": {
+              "value": 3.298553,
+              "low": 2.502927925,
+              "high": 3.571377
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.9602,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.3074500000000002,
+              "low": 1.95575,
+              "high": 2.5713025
+            },
+            "p99": {
+              "value": 5.663028999999999,
+              "low": 4.6989482,
+              "high": 6.022
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 47.9999,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.9576,
+              "low": 4.4272,
+              "high": 5.332573749999999
+            },
+            "p99": {
+              "value": 11.601156999999999,
+              "low": 9.4057628,
+              "high": 21.8567
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+      "inputs_sha256": "6ef22c86d409ae270e56f3c25baccea24750ed7d23ee43411c2248d8281a5cfd",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.8356,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.30935,
+              "low": 0.2996,
+              "high": 0.32495374999999993
+            },
+            "p99": {
+              "value": 0.744521,
+              "low": 0.631618,
+              "high": 0.8003549999999999
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.3952,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.53145,
+              "low": 0.44987249999999995,
+              "high": 0.56215125
+            },
+            "p99": {
+              "value": 1.0585009999999992,
+              "low": 0.9390559999999998,
+              "high": 1.2038
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 4.6065,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.07465,
+              "low": 1.0179825,
+              "high": 1.139525
+            },
+            "p99": {
+              "value": 2.6774899999999997,
+              "low": 2.323949,
+              "high": 3.1788
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 15.4911,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.1873,
+              "low": 2.12125,
+              "high": 2.2152037499999997
+            },
+            "p99": {
+              "value": 4.843407999999999,
+              "low": 4.3761456,
+              "high": 5.6463
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 14.9862,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.06675,
+              "low": 3.6229962500000004,
+              "high": 4.42825
+            },
+            "p99": {
+              "value": 9.306315999999999,
+              "low": 8.118410399999998,
+              "high": 9.552131999999997
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 1,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 8.3157,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.6548,
+              "low": 0.6168975,
+              "high": 0.7054374999999998
+            },
+            "p99": {
+              "value": 2.960530999999999,
+              "low": 2.0038949,
+              "high": 4.164
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 2,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.7208,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.91725,
+              "low": 0.84414625,
+              "high": 0.9920162499999999
+            },
+            "p99": {
+              "value": 2.909353999999999,
+              "low": 2.02075815,
+              "high": 3.3256
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 4,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 37.5191,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.3104,
+              "low": 2.18905,
+              "high": 2.49115
+            },
+            "p99": {
+              "value": 11.447597999999994,
+              "low": 5.4629,
+              "high": 23.837416999999903
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 8,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 13.2329,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.835,
+              "low": 4.41769875,
+              "high": 5.2022112499999995
+            },
+            "p99": {
+              "value": 11.992723,
+              "low": 10.862741349999997,
+              "high": 12.3121
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 16,
+          "field_evaluations": 32,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 23.9974,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 9.30985,
+              "low": 8.95191125,
+              "high": 9.889344999999999
+            },
+            "p99": {
+              "value": 20.093148,
+              "low": 19.042,
+              "high": 21.3317
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 7.0107,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.3262,
+              "low": 0.30665,
+              "high": 0.3477687499999999
+            },
+            "p99": {
+              "value": 1.6490659999999997,
+              "low": 1.0249949999999997,
+              "high": 2.081144999999997
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.7792,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.64735,
+              "low": 0.6015937499999999,
+              "high": 0.7436
+            },
+            "p99": {
+              "value": 1.545477,
+              "low": 1.420785875,
+              "high": 1.6068
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.4555,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.02845,
+              "low": 0.8864949999999999,
+              "high": 1.25885
+            },
+            "p99": {
+              "value": 3.071903,
+              "low": 2.360454,
+              "high": 3.261
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 8.4493,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.7584999999999997,
+              "low": 2.2436037499999997,
+              "high": 3.1646
+            },
+            "p99": {
+              "value": 4.816584999999999,
+              "low": 4.3527,
+              "high": 5.5789
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 66.3164,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 5.1888000000000005,
+              "low": 4.70958375,
+              "high": 5.71355
+            },
+            "p99": {
+              "value": 12.153502999999997,
+              "low": 10.588598974999998,
+              "high": 29.2711
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "80ecee31f86d774e6c676c28f8bab10b260812a134b224e8227719d1c2f0d8e8",
+      "inputs_sha256": "6ef22c86d409ae270e56f3c25baccea24750ed7d23ee43411c2248d8281a5cfd",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.5327,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2563,
+              "low": 0.2548,
+              "high": 0.2574
+            },
+            "p99": {
+              "value": 0.332802,
+              "low": 0.30204899999999996,
+              "high": 0.4367
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "push",
+        "family": "diffusion",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "e69e5ef6291ef83c9d82332bebd281c13ab08cd24814ca229dd31c9ed7f1fe2b",
+      "inputs_sha256": "fd98ee09be0f2bfda26fe6f85bafd1b2d303ca37d36e11f8209bb82db905a943",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.548,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.22035,
+              "low": 0.2181,
+              "high": 0.22580124999999998
+            },
+            "p99": {
+              "value": 0.5271889999999999,
+              "low": 0.4779484249999998,
+              "high": 0.656
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.6774,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.41105,
+              "low": 0.4076,
+              "high": 0.4156
+            },
+            "p99": {
+              "value": 1.1377729999999997,
+              "low": 0.789,
+              "high": 1.494
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.7709,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.80925,
+              "low": 0.8017,
+              "high": 0.8277512499999999
+            },
+            "p99": {
+              "value": 1.9845419999999998,
+              "low": 1.782154,
+              "high": 2.1562
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.3057,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.85735,
+              "low": 1.66055,
+              "high": 2.0025
+            },
+            "p99": {
+              "value": 4.958274,
+              "low": 4.036823,
+              "high": 5.5735
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 77.5613,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 3.9566,
+              "low": 3.5285975,
+              "high": 4.3224
+            },
+            "p99": {
+              "value": 15.210828999999999,
+              "low": 9.13558,
+              "high": 22.02790199999985
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 1,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 2.3774,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.5863,
+              "low": 0.5239,
+              "high": 0.6658999999999999
+            },
+            "p99": {
+              "value": 1.734101,
+              "low": 1.4858239499999994,
+              "high": 1.8534499999999996
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 2,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 9.1542,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.14555,
+              "low": 1.1228500000000001,
+              "high": 1.1674550000000001
+            },
+            "p99": {
+              "value": 2.9247009999999998,
+              "low": 2.0943,
+              "high": 3.978
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 4,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 12.8597,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.0189500000000002,
+              "low": 1.75188,
+              "high": 2.3527500000000003
+            },
+            "p99": {
+              "value": 5.191101999999999,
+              "low": 4.0707,
+              "high": 6.5303
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 8,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 12.3668,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.503500000000001,
+              "low": 4.15790625,
+              "high": 4.93880375
+            },
+            "p99": {
+              "value": 9.416292,
+              "low": 7.934676775,
+              "high": 10.3376
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 16,
+          "field_evaluations": 32,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 20.5525,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 9.18535,
+              "low": 8.9217,
+              "high": 9.4725
+            },
+            "p99": {
+              "value": 18.540690999999995,
+              "low": 17.788514250000002,
+              "high": 19.898
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.749,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2184,
+              "low": 0.2155,
+              "high": 0.2226
+            },
+            "p99": {
+              "value": 0.564314,
+              "low": 0.49470575,
+              "high": 0.6314
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.9412,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.56325,
+              "low": 0.46639624999999996,
+              "high": 0.6999124999999999
+            },
+            "p99": {
+              "value": 1.419852,
+              "low": 1.2382,
+              "high": 1.5865359999999995
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 13.8571,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.18235,
+              "low": 0.9858,
+              "high": 1.4469024999999998
+            },
+            "p99": {
+              "value": 3.078735999999999,
+              "low": 2.62356575,
+              "high": 3.4955
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.7961,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.4901,
+              "low": 2.0675499999999998,
+              "high": 2.8702574999999997
+            },
+            "p99": {
+              "value": 6.008512999999999,
+              "low": 4.993774999999999,
+              "high": 6.3613
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 13.4357,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.90385,
+              "low": 4.28615,
+              "high": 5.1147
+            },
+            "p99": {
+              "value": 10.543159999999999,
+              "low": 9.280319,
+              "high": 11.0667
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "241d6381285f7e482970d48a330617d7d5eee8dd96735f34f5d7d645b025514b",
+      "inputs_sha256": "fd98ee09be0f2bfda26fe6f85bafd1b2d303ca37d36e11f8209bb82db905a943",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.9647,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.33645,
+              "low": 0.3331,
+              "high": 0.33950125000000003
+            },
+            "p99": {
+              "value": 0.6559029999999993,
+              "low": 0.4183,
+              "high": 0.8441
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.2209,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.6557,
+              "low": 0.6219,
+              "high": 0.721
+            },
+            "p99": {
+              "value": 1.711217,
+              "low": 1.587911,
+              "high": 1.8273
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 2.9398,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.1108500000000001,
+              "low": 1.01588125,
+              "high": 1.1365500000000002
+            },
+            "p99": {
+              "value": 2.549458,
+              "low": 2.043611975,
+              "high": 2.82
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.1599,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.7110000000000003,
+              "low": 2.37989875,
+              "high": 3.1339375
+            },
+            "p99": {
+              "value": 5.721922,
+              "low": 5.3106100000000005,
+              "high": 5.9599
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 19.7983,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.71475,
+              "low": 4.5882,
+              "high": 4.95240625
+            },
+            "p99": {
+              "value": 12.127851999999999,
+              "low": 10.2661,
+              "high": 13.4987
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 1,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 5.4494,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.65465,
+              "low": 0.60755,
+              "high": 0.7551
+            },
+            "p99": {
+              "value": 1.795978,
+              "low": 1.5743967999999997,
+              "high": 1.9838
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 2,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 5.7239,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.3092000000000001,
+              "low": 1.13525,
+              "high": 1.5183512499999998
+            },
+            "p99": {
+              "value": 3.191895999999999,
+              "low": 3.0746,
+              "high": 3.6646609999999997
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 4,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 13.8476,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.4193,
+              "low": 2.2741,
+              "high": 2.5161049999999996
+            },
+            "p99": {
+              "value": 7.790486999999991,
+              "low": 7.2071,
+              "high": 10.152
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 8,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 59.0896,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 5.01875,
+              "low": 4.654882499999999,
+              "high": 5.424052499999999
+            },
+            "p99": {
+              "value": 13.366904,
+              "low": 12.050056149999998,
+              "high": 16.76100884999986
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 16,
+          "field_evaluations": 32,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 25.4092,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 8.9492,
+              "low": 8.124600000000001,
+              "high": 9.48022
+            },
+            "p99": {
+              "value": 18.363758999999998,
+              "low": 16.7905,
+              "high": 19.401117999999997
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.8965,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2479,
+              "low": 0.2449,
+              "high": 0.25215
+            },
+            "p99": {
+              "value": 0.6133249999999999,
+              "low": 0.5051369999999998,
+              "high": 0.7166819999999998
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.8514,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.44235,
+              "low": 0.4234,
+              "high": 0.5383562499999996
+            },
+            "p99": {
+              "value": 1.1678469999999999,
+              "low": 1.0681,
+              "high": 1.3014
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 4.2055,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.36075,
+              "low": 1.31445,
+              "high": 1.4241000000000001
+            },
+            "p99": {
+              "value": 3.462613,
+              "low": 3.2558272999999995,
+              "high": 3.6639419999999996
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 7.0682,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.61025,
+              "low": 2.5137,
+              "high": 2.73405
+            },
+            "p99": {
+              "value": 6.3763879999999995,
+              "low": 5.975092125,
+              "high": 6.5199
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 22.1497,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 5.1659500000000005,
+              "low": 4.98915,
+              "high": 5.4438699999999995
+            },
+            "p99": {
+              "value": 11.922965999999999,
+              "low": 10.898824,
+              "high": 13.1109
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "1fb01edbb03fbaa6477eed484c65c5f9008448c19d844dcee2bb585d16f70700",
+      "inputs_sha256": "e77fe7fb77cef93d6a574c93f00eff7ecea015376cd3f2f2b615e6aa383f3784",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 4.2552,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2609,
+              "low": 0.25299875,
+              "high": 0.2698075
+            },
+            "p99": {
+              "value": 0.7248499999999996,
+              "low": 0.5924027999999997,
+              "high": 1.3476
+            }
+          }
+        }
+      ]
+    },
+    {
+      "training": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "checkpoint_sha256": "a3fd5d1d5da15c4f1e545b78b5f584628492a2f40386f44df1d203c157b50523",
+      "inputs_sha256": "e77fe7fb77cef93d6a574c93f00eff7ecea015376cd3f2f2b615e6aa383f3784",
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "version": "2.9.1+cu128",
+      "threads": 1,
+      "load": "No project training or rollout evaluation",
+      "warmup": 100,
+      "conditions": [
+        {
+          "solver": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 7.8183,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2989,
+              "low": 0.2853,
+              "high": 0.3095
+            },
+            "p99": {
+              "value": 0.7596200000000001,
+              "low": 0.619521,
+              "high": 1.2346849999999985
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 11.0875,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.64405,
+              "low": 0.61625,
+              "high": 0.6924125
+            },
+            "p99": {
+              "value": 1.774533,
+              "low": 1.731489,
+              "high": 1.9221
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 3.4572,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.16185,
+              "low": 1.0808,
+              "high": 1.2554149999999997
+            },
+            "p99": {
+              "value": 2.9913689999999997,
+              "low": 2.796839,
+              "high": 3.0739
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 8.1542,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.18785,
+              "low": 1.9072,
+              "high": 2.4676524999999994
+            },
+            "p99": {
+              "value": 4.815544,
+              "low": 4.286128,
+              "high": 5.134
+            }
+          }
+        },
+        {
+          "solver": "euler",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 21.0028,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.521100000000001,
+              "low": 4.40472125,
+              "high": 4.6572
+            },
+            "p99": {
+              "value": 11.12202,
+              "low": 9.3438801,
+              "high": 12.285585974999993
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 1,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.6482,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.59395,
+              "low": 0.5640987500000001,
+              "high": 0.6248
+            },
+            "p99": {
+              "value": 1.2747899999999999,
+              "low": 1.1544175999999997,
+              "high": 1.3515
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 2,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 4.4304,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 1.2195,
+              "low": 1.18644875,
+              "high": 1.331855
+            },
+            "p99": {
+              "value": 2.8748859999999996,
+              "low": 2.7173439999999998,
+              "high": 3.0488
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 4,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 11.8776,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.4211,
+              "low": 2.3061274999999997,
+              "high": 2.5696
+            },
+            "p99": {
+              "value": 6.486441999999998,
+              "low": 5.822508999999999,
+              "high": 8.996584999999987
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 8,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 30.8293,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.655049999999999,
+              "low": 4.5435,
+              "high": 4.8330825
+            },
+            "p99": {
+              "value": 10.791214,
+              "low": 9.749521999999999,
+              "high": 12.6058
+            }
+          }
+        },
+        {
+          "solver": "heun",
+          "steps": 16,
+          "field_evaluations": 32,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 39.1573,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 8.87705,
+              "low": 8.18645,
+              "high": 9.4989225
+            },
+            "p99": {
+              "value": 18.200978000000003,
+              "low": 15.707061,
+              "high": 20.301828
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 1,
+          "field_evaluations": 1,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 0.9785,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.2264,
+              "low": 0.21134999999999998,
+              "high": 0.3041849999999998
+            },
+            "p99": {
+              "value": 0.660157,
+              "low": 0.585,
+              "high": 0.7028
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 2,
+          "field_evaluations": 2,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 1.4128,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.5882499999999999,
+              "low": 0.5832,
+              "high": 0.5931049999999999
+            },
+            "p99": {
+              "value": 1.2609,
+              "low": 1.1470414499999997,
+              "high": 1.2973719999999997
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 4,
+          "field_evaluations": 4,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 2.9231,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 0.94565,
+              "low": 0.8827,
+              "high": 1.0519500000000002
+            },
+            "p99": {
+              "value": 2.338413,
+              "low": 2.0759,
+              "high": 2.606138
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 8,
+          "field_evaluations": 8,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 6.6412,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 2.47315,
+              "low": 2.3787875,
+              "high": 2.5278275
+            },
+            "p99": {
+              "value": 5.642079,
+              "low": 5.4505985,
+              "high": 6.0637
+            }
+          }
+        },
+        {
+          "solver": "multistep",
+          "steps": 16,
+          "field_evaluations": 16,
+          "summary": {
+            "status": "measured",
+            "calls": 1000,
+            "observed_max": 12.9717,
+            "confidence": 0.95,
+            "resamples": 2000,
+            "block_size": 25,
+            "p50": {
+              "value": 4.86375,
+              "low": 4.62795,
+              "high": 4.991635
+            },
+            "p99": {
+              "value": 11.299727,
+              "low": 10.469142999999999,
+              "high": 11.450410999999999
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "student_speedups": [
+    {
+      "task": "push",
+      "count": 200,
+      "training_seed": 401,
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "threads": 1,
+      "teacher_steps": 8,
+      "student_steps": 1,
+      "inputs_sha256": "e77fe7fb77cef93d6a574c93f00eff7ecea015376cd3f2f2b615e6aa383f3784",
+      "teacher_checkpoint_sha256": "a3fd5d1d5da15c4f1e545b78b5f584628492a2f40386f44df1d203c157b50523",
+      "student_checkpoint_sha256": "1fb01edbb03fbaa6477eed484c65c5f9008448c19d844dcee2bb585d16f70700",
+      "teacher_p50": {
+        "value": 2.18785,
+        "low": 1.9072,
+        "high": 2.4676524999999994
+      },
+      "student_p50": {
+        "value": 0.2609,
+        "low": 0.25299875,
+        "high": 0.2698075
+      },
+      "speedup": {
+        "status": "measured",
+        "mean": 8.385779992334227,
+        "low": 7.289384112250974,
+        "high": 9.502268670337546,
+        "calls_per_policy": [
+          1000,
+          1000
+        ],
+        "training_seeds": 1,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "statistic": "teacher median divided by student median",
+        "bootstrap_unit": "independent circular blocks of calls within each timing run"
+      }
+    },
+    {
+      "task": "insert",
+      "count": 50,
+      "training_seed": 401,
+      "hardware": "Intel Core i7-1165G7",
+      "runtime": "PyTorch CPU",
+      "threads": 1,
+      "teacher_steps": 8,
+      "student_steps": 1,
+      "inputs_sha256": "6ef22c86d409ae270e56f3c25baccea24750ed7d23ee43411c2248d8281a5cfd",
+      "teacher_checkpoint_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+      "student_checkpoint_sha256": "80ecee31f86d774e6c676c28f8bab10b260812a134b224e8227719d1c2f0d8e8",
+      "teacher_p50": {
+        "value": 2.1873,
+        "low": 2.12125,
+        "high": 2.2152037499999997
+      },
+      "student_p50": {
+        "value": 0.2563,
+        "low": 0.2548,
+        "high": 0.2574
+      },
+      "speedup": {
+        "status": "measured",
+        "mean": 8.534139680062427,
+        "low": 8.268464861129372,
+        "high": 8.6487569037484,
+        "calls_per_policy": [
+          1000,
+          1000
+        ],
+        "training_seeds": 1,
+        "confidence": 0.95,
+        "resamples": 2000,
+        "block_size": 25,
+        "statistic": "teacher median divided by student median",
+        "bootstrap_unit": "independent circular blocks of calls within each timing run"
+      }
+    }
+  ],
+  "interval_method": "Circular block bootstrap over calls; block size 25, 2000 resamples, seed 7301."
+}

@@ -1,0 +1,30 @@
+{
+  "horizons_seconds": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "stop_thresholds_seconds": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "validation_episodes_per_seed": 30,
+  "critical_distance_m": 0.01,
+  "minimum_distance_m": 0.04,
+  "human_speed_bound_m_s": 0.25,
+  "endpoint_error_bound_m": 0.01,
+  "solver_steps": 8,
+  "execute": 4,
+  "primary_time_limit_seconds": 15,
+  "secondary_time_limit_seconds": 25,
+  "moving_threshold_m_s": 0.01,
+  "secondary_metrics": [
+    "Any protected-distance violation during a control interval with measured tool displacement speed strictly above 0.01 m/s, within the original 15 s endpoint. Distances are sampled before and after that interval.",
+    "Task completion by 25 s from the same rollout, continuing failures after 15 s without resetting."
+  ],
+  "selection": "Choose highest validation completion within 15 s among settings whose validation violation rate does not exceed the same-seed barrier baseline. If none qualifies, minimize violations then maximize completion. Remaining ties prefer longer horizon, then shorter stop threshold. Freeze this selection before evaluation.",
+  "promotion": "Paired hierarchical 95% interval for completion difference versus barrier must lie above zero; upper bound for violation-rate difference must be at most zero. Report all modes regardless of promotion.",
+  "baselines": "none, classic and barrier retain their fixed 0.5 s horizon. Extended baseline rollouts must exactly reproduce existing primary episode outcomes; secondary metrics do not replace primary endpoints.",
+  "optional_certify_select": false
+}

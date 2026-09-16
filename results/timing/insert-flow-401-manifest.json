@@ -1,0 +1,31 @@
+{
+  "training": {
+    "task": "insert",
+    "family": "flow",
+    "count": 50,
+    "seed": 401,
+    "batch_size": 128
+  },
+  "checkpoint_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+  "method": "static-per-channel-s8s8-qdq",
+  "calibration_inputs": 128,
+  "quantized_operators": [
+    "MatMul",
+    "Gemm"
+  ],
+  "calibration_split": "training",
+  "parity_max_absolute_error": 5.066394805908203e-07,
+  "quantization_max_absolute_error": 0.5526951551437378,
+  "error_inputs": 128,
+  "seed": 7301,
+  "models": {
+    "float.onnx": {
+      "sha256": "fbddf9544acda676aa0ff197df0e6605be9d75a870beacefb0d8f5961d4d5e79",
+      "bytes": 570821
+    },
+    "int8.onnx": {
+      "sha256": "209cd392bca5672d9cf3be668dec10a40bbb7ed0e3492d24863b57e5febd9122",
+      "bytes": 259677
+    }
+  }
+}

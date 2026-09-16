@@ -1,0 +1,33 @@
+{
+  "tasks": {
+    "physics_dt": 0.002,
+    "control_dt": 0.05,
+    "push_position_tolerance": 0.02,
+    "push_angle_tolerance": 0.17453292519943295,
+    "insertion_alignment_tolerance": 0.0015,
+    "insertion_angle_tolerance": 0.04,
+    "insertion_depth": 0.03,
+    "push_time_limit": 15.0,
+    "insert_time_limit": 12.0,
+    "max_speed": 0.15,
+    "peg_radius": 0.008,
+    "hole_half_width": 0.01
+  },
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "evaluation_episodes": 100,
+  "confidence": 0.95,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 7301,
+  "minimum_eligible_episodes": 30,
+  "solver_steps": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ]
+}

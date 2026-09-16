@@ -1,0 +1,31 @@
+{
+  "training": {
+    "task": "insert",
+    "family": "student",
+    "count": 50,
+    "seed": 401,
+    "batch_size": 128
+  },
+  "checkpoint_sha256": "80ecee31f86d774e6c676c28f8bab10b260812a134b224e8227719d1c2f0d8e8",
+  "method": "static-per-channel-s8s8-qdq",
+  "calibration_inputs": 128,
+  "quantized_operators": [
+    "MatMul",
+    "Gemm"
+  ],
+  "calibration_split": "training",
+  "parity_max_absolute_error": 7.748603820800781e-07,
+  "quantization_max_absolute_error": 0.15336322784423828,
+  "error_inputs": 128,
+  "seed": 7301,
+  "models": {
+    "float.onnx": {
+      "sha256": "c9a4e36725a4023504644e5a6b5933faec6e8ca90c19d26d4b48ca7e392d2ad9",
+      "bytes": 554267
+    },
+    "int8.onnx": {
+      "sha256": "36db311c240564c943b410e8516dddd031da5e3c8859aaf8ba40a0eb2403cc0d",
+      "bytes": 165684
+    }
+  }
+}

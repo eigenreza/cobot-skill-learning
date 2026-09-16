@@ -1,0 +1,2197 @@
+{
+  "runs": [
+    {
+      "id": "adaptation/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "926cf3197f4a6600fd44cf83830690e2c963ed24e03a9ec261c70d5c595fcf7e",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 374.2147898999974,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.25,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 0.0003,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 50000,
+        "perturbation": {
+          "mass_multiplier": 2.0
+        },
+        "base_sha256": "e2db1ef6f907a34d503adae5c5940664a1109a7b2006e94ab85c9e7b22be5e4d",
+        "code_sha256": "7e0cbd0f173a93ce4a3fbdace6b60445061599cbc72aed883878ecd227069ba2"
+      },
+      "provenance": {
+        "source_hash": "80cc70f57753f0d2d0060059f6426d25b0538d0e3845b970c703780dca5a727b",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "adaptation/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "b712e05531a1fa49c38daff6fe110eb07081e0cee5645a1d81043c20ffa7ad50",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 472.32796120014973,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.25,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 0.0003,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 50000,
+        "perturbation": {
+          "mass_multiplier": 2.0
+        },
+        "base_sha256": "241d6381285f7e482970d48a330617d7d5eee8dd96735f34f5d7d645b025514b",
+        "code_sha256": "7e0cbd0f173a93ce4a3fbdace6b60445061599cbc72aed883878ecd227069ba2"
+      },
+      "provenance": {
+        "source_hash": "7c3362b67b8e47af2a5cf4e3926287473941565967a0f40e2cace0140f4bae98",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "adaptation/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "b96582d756c8c1c502b98ae31d51a068f510b7ca85750552721220c2b616ff91",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 394.0574568999,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.25,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 0.0003,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 50000,
+        "perturbation": {
+          "mass_multiplier": 2.0
+        },
+        "base_sha256": "564b385767aba132fad2cb0c26940e0316ed1e8424a56bfee0b094997a19723e",
+        "code_sha256": "7e0cbd0f173a93ce4a3fbdace6b60445061599cbc72aed883878ecd227069ba2"
+      },
+      "provenance": {
+        "source_hash": "b2caec99257b8eeaa6606adf6410f8e27544b61029ab1d47f532cdd10fc36197",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "chunks/insert-flow-50-1601",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "7f05690515941d894f8a4bde6f255413ad96f98341a0d6c7d8e7976657aa0092",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 83.35991209960775,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "479e505ae53c58467e7ad77abe86499de7307ea3775baaa829b9a36158119a1a",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "chunks/insert-flow-50-401",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "f235a6a595082149e4ae05838784f734cae440f9102133e657e249122b117662",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 73.39248550121556,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "fb568fc267e24d6a0f7e3a5f5ad88833ab23afafe5e90294aff25a00aad82703",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "chunks/insert-flow-50-809",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "9db2809a3ee2235305c3fad288943a51839a5b107508e3e14f81e53c40dbd456",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 65.46806580018892,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "8d1274c4d65a4d9085425703bfa09ed57132b283279b17850cea575f3bf7950b",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "chunks/push-flow-50-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "b21adbd08e8b661c5652d622609bd07c802ac04aace2b942319a993682bbe111",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 93.3778962008073,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "fb568fc267e24d6a0f7e3a5f5ad88833ab23afafe5e90294aff25a00aad82703",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "chunks/push-flow-50-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "130ed4b40920592adf6a47fdd1cf660e7c5960900381ec194a45e973382b4dd4",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 62.7793135009706,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "69d39c9f019555d749c61cb0fc89f879c7d4372a6d96eae9d972b3463ca5b457",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "chunks/push-flow-50-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 16,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "f47d2bfce1c38d024c691e1a47cffe82eb55de6f882e79547991c7da0c735480",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 70.8120167007146,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128,
+        "horizon": 16
+      },
+      "provenance": {
+        "source_hash": "fb568fc267e24d6a0f7e3a5f5ad88833ab23afafe5e90294aff25a00aad82703",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/insert-1601",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "2b32776e6b369becd66db1d8521e2a15a157fd8533c7a1af80adf55735178e7f",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 234.66096849995665,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "8ba856bd519a1ba990916c2cae6983fcb8b4d060ff5ebb0a2b6ecc0e734f9fff",
+        "calibration_sha256": "28ed9554982ac2020f8d3b26d8e918c019271cd09be8e428273204aa59e2f43a",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "fdad22c5b44660c9182ee576801cc3883863d663b85135cbb4e54e7188c3c35b",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/insert-401",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "5a25f96933abf9567f30f4ecef2d68ec283410969d6d24ce8ea385e9fb4a9279",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 412.5200352999382,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+        "calibration_sha256": "d70326fd1aa6960e35cbcebc27b306d118e1ba2feae82ff736ec6c08443253fc",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "d6ed98014b2e6869b4075018c197c2c251af12397f9b417c25c67366be5ce14d",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/insert-809",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "a2de8e852cfb05c3704e9e8921fecac63a62c9ecac5b93b8a2df1255e1b54e0e",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 240.67897580005229,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "201e94bc14032222fb26ee8576f01606d7f9e7d24fc8ad4d4de083b3155cc8d3",
+        "calibration_sha256": "ca853e3294fbfd47e19ed81f1b088b708dd34e40d57143504017f007518e37f5",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "d6ed98014b2e6869b4075018c197c2c251af12397f9b417c25c67366be5ce14d",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "ae15d1d0ecdffe233996fb8fa0c6dfab77aa797c5f6453b009f30eeebdab0be1",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 741.4210461000912,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "e2db1ef6f907a34d503adae5c5940664a1109a7b2006e94ab85c9e7b22be5e4d",
+        "calibration_sha256": "ed8272decca7e63afb9aaa97fa8bedb81c06cdfd2008a66fe6fec96ef409f130",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "0911de75b326a583122779ce40efc913c91c6b85c95e5ffa36f8af2272dc9cf1",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "89d844c434091b1580297039a09f9c769a9b07485d39e7dd681288edf5d77952",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 821.4394059998449,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "241d6381285f7e482970d48a330617d7d5eee8dd96735f34f5d7d645b025514b",
+        "calibration_sha256": "d174fd7958475ee47857f45a29ef28523ca3508778418a8d03ff36df3070a293",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "0a6a9c94e390872f8aada11aac6f6979c5ea9b5e81749a448cd339880af418fc",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "help/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "553f2495b16693b9e4200f2733d0b96d425dd7a0c011ebda8429405c5c032cf1",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 455.5375570000615,
+      "duration_definition": "Recorded rollout and training wall time",
+      "settings": {
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644",
+        "method": "monitor-corrections",
+        "first_seed": 40000,
+        "episodes_per_update": 5,
+        "steps_per_update": 500,
+        "original_fraction": 0.5,
+        "learning_rate": 0.0001,
+        "ema_rate": 0.01,
+        "base_sha256": "564b385767aba132fad2cb0c26940e0316ed1e8424a56bfee0b094997a19723e",
+        "calibration_sha256": "500096e27b4d28f8537a94b761f4545b68574ff837a81b9e6f2bea65a6e7d1db",
+        "code_sha256": "d313c3d42b6f0058bb0b87b37ad1445be880cb0ccb76d64248b7fded941dafc4"
+      },
+      "provenance": {
+        "source_hash": "26b569961726a0f6f65c8a31d299e0a4ec5b65460e8bdc4e4f1de588bcb85d84",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-frozen/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "7542c7d048b2bc7c80e7d296246551b91bbe4b2fe6f31c2c1be6807ec4ca94f1",
+      "steps": 2000,
+      "practice_episodes": 0,
+      "training_seconds": 81.4062999910675,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": false,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 1e-05,
+        "initial_checkpoint_sha256": "3c470d699fcb22f3cf4366b0bd221f54303ed2231007fd2c7b98d3d8046d6100",
+        "code_sha256": "83450d076b1f283c295998c4ae02fa8f55f9e8b08fe703fe1ecf4ca5e1ee5bf3"
+      },
+      "provenance": {
+        "source_hash": "7daa6ac9824a0b774e450f4bcf09f0afdeefbca5c836f35279b31cc9b3774c89",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-frozen/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "b7540c814f9be84123f4a805280a3963ad2cbb64d0abb5b6492a257165e77882",
+      "steps": 2000,
+      "practice_episodes": 0,
+      "training_seconds": 74.69540210417472,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": false,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 1e-05,
+        "initial_checkpoint_sha256": "d8a205f0ca42adafa35771d0a608ddbfb54da4f854693db17375c6ad9df5013a",
+        "code_sha256": "83450d076b1f283c295998c4ae02fa8f55f9e8b08fe703fe1ecf4ca5e1ee5bf3"
+      },
+      "provenance": {
+        "source_hash": "7daa6ac9824a0b774e450f4bcf09f0afdeefbca5c836f35279b31cc9b3774c89",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-frozen/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "48784c6140097c750238e8f8c10389303d7bb5fed24bda5ebd24dff637941983",
+      "steps": 2000,
+      "practice_episodes": 0,
+      "training_seconds": 129.14449630258605,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": false,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 1e-05,
+        "initial_checkpoint_sha256": "19a39279d8eb9992ced3135d10d178c702dbf1e13b85d5aaf9fa1251120627a8",
+        "code_sha256": "83450d076b1f283c295998c4ae02fa8f55f9e8b08fe703fe1ecf4ca5e1ee5bf3"
+      },
+      "provenance": {
+        "source_hash": "7daa6ac9824a0b774e450f4bcf09f0afdeefbca5c836f35279b31cc9b3774c89",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-initial/push-flow-200-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "263d36aac92d160c4d002cdc47c97bd3b147bbe95a60574c0d8e6b7fd4bee010",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 146.02339669918,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "provenance": {
+        "source_hash": "cec1df5593c1a3229b50f838bdb1bc31da2658a49721e4ac2bc949521b94927d",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-initial/push-flow-200-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "178d0a7726c024839cc974b3f34b94be8adb73ede353642a17f45fc824716e43",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 137.1538967990782,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "provenance": {
+        "source_hash": "18200d6ae634f51360dc15706a5d2e336e1dfc1075eca23572acae282dae78ff",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-initial/push-flow-200-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "703ede3158ea0a9c20a88759a596c97f00a580f56bb826ca574e7f2aa02a524c",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 88.98860429905471,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "provenance": {
+        "source_hash": "c65a1261afa8c1f82a6f0b08881293862b541f6608b5d0556dc2d7b538530c04",
+        "training_code_sha256": "559fd15bef5c91e8723c1a255676992cad31b2e3cf74a72dc8b11c8f813d71ec",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-trainable/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "551f17882c6610781543d0c1120c203c8b74400fdeba8c373a014246dca1f61d",
+      "steps": 16000,
+      "practice_episodes": 0,
+      "training_seconds": 1028.0286198012036,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": true,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 3e-05,
+        "augmentation": {
+          "translation_pixels": 2,
+          "brightness": 0.1,
+          "contrast": 0.1
+        },
+        "initial_checkpoint_sha256": "263d36aac92d160c4d002cdc47c97bd3b147bbe95a60574c0d8e6b7fd4bee010",
+        "code_sha256": "e15eb29eb7de83e7714e5b4fb60e64fda656fccb3041cd50c332ea02ba585293"
+      },
+      "provenance": {
+        "source_hash": "cec1df5593c1a3229b50f838bdb1bc31da2658a49721e4ac2bc949521b94927d",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        },
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-trainable/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "8d6e0b592e639963715ad4fe716d5ca6345e93e0c8ee284dfa1680473a72a9d4",
+      "steps": 16000,
+      "practice_episodes": 0,
+      "training_seconds": 1525.2660626996221,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": true,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 3e-05,
+        "augmentation": {
+          "translation_pixels": 2,
+          "brightness": 0.1,
+          "contrast": 0.1
+        },
+        "initial_checkpoint_sha256": "178d0a7726c024839cc974b3f34b94be8adb73ede353642a17f45fc824716e43",
+        "code_sha256": "e15eb29eb7de83e7714e5b4fb60e64fda656fccb3041cd50c332ea02ba585293"
+      },
+      "provenance": {
+        "source_hash": "a683c8aec59909ea6740b292ffd0d4ca0de92368a984388128dd58fc23e6915b",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        },
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "image-trainable/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 200,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 898,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "ae62a576dcce2e622f8c78cebe7f413e6a0eef7a06091aec00085533705d5561",
+      "steps": 16000,
+      "practice_episodes": 0,
+      "training_seconds": 997.7141800008394,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "train_encoder": true,
+        "batch_size": 32,
+        "policy_learning_rate": 0.0001,
+        "encoder_learning_rate": 3e-05,
+        "augmentation": {
+          "translation_pixels": 2,
+          "brightness": 0.1,
+          "contrast": 0.1
+        },
+        "initial_checkpoint_sha256": "703ede3158ea0a9c20a88759a596c97f00a580f56bb826ca574e7f2aa02a524c",
+        "code_sha256": "e15eb29eb7de83e7714e5b4fb60e64fda656fccb3041cd50c332ea02ba585293"
+      },
+      "provenance": {
+        "source_hash": "cec1df5593c1a3229b50f838bdb1bc31da2658a49721e4ac2bc949521b94927d",
+        "data_manifest_sha256": "f66e00646c16562c6279dc8e7646d75ea8b406d71da00ade346c4dee2ec915c2"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        },
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "practice/insert-1601",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "9dac5c24021b1c561635fc978454e5c2d4190f6124d23e9a8ef724f9f264e592",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 200.14115149994905,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "8ba856bd519a1ba990916c2cae6983fcb8b4d060ff5ebb0a2b6ecc0e734f9fff",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "e2038e20add3db05d8d168e2b3c141f7efe7112f2d3faa3093c9afe8038632ae",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "practice/insert-401",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "f4d253c771d69ca1dd06faa38e0c73f4efa52701f87db578c383a098acc451c5",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 191.29460529997596,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "e2038e20add3db05d8d168e2b3c141f7efe7112f2d3faa3093c9afe8038632ae",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "practice/insert-809",
+      "configuration": {
+        "task": "insert",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "ad79b922f4bedf87a0b50c06105906031bed01742259dcdc10a3ee6ea31a46f4",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 194.31483470003877,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "201e94bc14032222fb26ee8576f01606d7f9e7d24fc8ad4d4de083b3155cc8d3",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "e2038e20add3db05d8d168e2b3c141f7efe7112f2d3faa3093c9afe8038632ae",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "practice/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "d066d2b88221cfa194e4502288ac3c7f565ea347b47bf1edd86ae61daf295924",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 481.13354570006777,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "e2db1ef6f907a34d503adae5c5940664a1109a7b2006e94ab85c9e7b22be5e4d",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "5989443b20b43a5832a7d95e4a0abc2017e89ac9e6817b349deea47a832f9e26",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "practice/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "1c5cd20937c898a31e2ec6ba4c96a300692f3035723dc9cc922b4e7bfcac830e",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 416.1424654000439,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "241d6381285f7e482970d48a330617d7d5eee8dd96735f34f5d7d645b025514b",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "fea25b52f3b6a65b52b64ef990fd3eb88d5f955328bf13d19443daac089cd073",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "practice/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "flow",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "flow",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "4569ab46467fa65a67a432bc876a512b73a1fca5b546194f3cf652d2e74ca1f1",
+      "steps": null,
+      "practice_episodes": 200,
+      "training_seconds": 479.1508841000614,
+      "duration_definition": "Recorded rollout and optimizer durations; excludes setup and checkpoint writes.",
+      "settings": {
+        "method": "residual-ppo",
+        "strength": 0.05,
+        "gamma": 0.99,
+        "lambda": 0.95,
+        "clip": 0.2,
+        "epochs": 10,
+        "batch_size": 256,
+        "episodes_per_update": 5,
+        "learning_rate": 3e-05,
+        "residual_penalty": 0.1,
+        "solver_steps": 8,
+        "execute": 4,
+        "first_seed": 40000,
+        "perturbation": {},
+        "base_sha256": "564b385767aba132fad2cb0c26940e0316ed1e8424a56bfee0b094997a19723e",
+        "code_sha256": "edb4b2333df40a9f885a6125970e390387f08fb2d064527907937616ceed3023"
+      },
+      "provenance": {
+        "source_hash": "e452a19694136b74606afc632c08157a5a0f043990edfe5b67bb6ceb9558ec0a",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 3e-05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": false
+        }
+      ]
+    },
+    {
+      "id": "student/insert-1601",
+      "configuration": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "b316b9b30de9f2cf3b207cf359e23f70f3207d352c33b3f9c6a7fdde8ded8af5",
+      "steps": 20000,
+      "practice_episodes": 0,
+      "training_seconds": 497.1777849013597,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "8ba856bd519a1ba990916c2cae6983fcb8b4d060ff5ebb0a2b6ecc0e734f9fff",
+        "pairs": 32768,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "bc_weight": 1.0,
+        "code_sha256": "58946f6fe7321b02d15772ef092dfe58b391c2bf2769fe4b92b73ab2530b2ad3"
+      },
+      "provenance": {
+        "source_hash": "60a300bcc9db5efa85b55d724bf06d09816dfd5baccb0c9d593be554cb6bac5b",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "student/insert-401",
+      "configuration": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "80ecee31f86d774e6c676c28f8bab10b260812a134b224e8227719d1c2f0d8e8",
+      "steps": 20000,
+      "practice_episodes": 0,
+      "training_seconds": 569.644688798784,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "0de3651d31c82007ef3da49ac9f651c5bbf90d653e4da208e40b20f6d6f323c2",
+        "pairs": 32768,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "bc_weight": 1.0,
+        "code_sha256": "58946f6fe7321b02d15772ef092dfe58b391c2bf2769fe4b92b73ab2530b2ad3"
+      },
+      "provenance": {
+        "source_hash": "3396fc905b648ce61b923d046edea6e7db5c8a5d02eb92f667031b68f7b0c790",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "student/insert-809",
+      "configuration": {
+        "task": "insert",
+        "family": "student",
+        "count": 50,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1650 Ti with Max-Q Design",
+      "checkpoint_sha256": "43b3a712d19cb17b23f8cec668e31156a85eb70e3000e8d84477b944657b3b84",
+      "steps": 20000,
+      "practice_episodes": 0,
+      "training_seconds": 593.6309369983937,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "201e94bc14032222fb26ee8576f01606d7f9e7d24fc8ad4d4de083b3155cc8d3",
+        "pairs": 32768,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "bc_weight": 1.0,
+        "code_sha256": "58946f6fe7321b02d15772ef092dfe58b391c2bf2769fe4b92b73ab2530b2ad3"
+      },
+      "provenance": {
+        "source_hash": "3396fc905b648ce61b923d046edea6e7db5c8a5d02eb92f667031b68f7b0c790",
+        "data_manifest_sha256": "d59f67dbc86f49802bf0ec462d94048916aa37ef26db3cdd7fe72f4bd16a1a5b"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "student/push-1601",
+      "configuration": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 1601,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "acdfcc88a56e58f78b6bd50789cd427939a32563fa0ba730439ac3319443c2e3",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 162.7635217027273,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "6cc0c3397800bc7fd68e32d14b7587fc1e82bc3d7bbb49f8590b04c863a37aeb",
+        "pairs": 16384,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "code_sha256": "42cb8ac349d004f7d3831b636215fe7327882526c1f9a2b3298c1648b7991983"
+      },
+      "provenance": {
+        "source_hash": "7daa6ac9824a0b774e450f4bcf09f0afdeefbca5c836f35279b31cc9b3774c89",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "student/push-401",
+      "configuration": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 401,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "1fb01edbb03fbaa6477eed484c65c5f9008448c19d844dcee2bb585d16f70700",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 167.15779750212096,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "a3fd5d1d5da15c4f1e545b78b5f584628492a2f40386f44df1d203c157b50523",
+        "pairs": 16384,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "code_sha256": "42cb8ac349d004f7d3831b636215fe7327882526c1f9a2b3298c1648b7991983"
+      },
+      "provenance": {
+        "source_hash": "23640f2cbd344d0a536d7aab51d8db41921fd9a8fac29493deb8dd717a9efd66",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    },
+    {
+      "id": "student/push-809",
+      "configuration": {
+        "task": "push",
+        "family": "student",
+        "count": 200,
+        "seed": 809,
+        "batch_size": 128
+      },
+      "policy": {
+        "family": "student",
+        "observation_dim": 56,
+        "horizon": 8,
+        "width": 192,
+        "latent_dim": 16,
+        "kl_weight": 0.01
+      },
+      "device": "cpu",
+      "hardware": "Intel Core i7-1165G7",
+      "checkpoint_sha256": "e9686a9f8df02f08011c5cc58b5b25a8116be48832d64bcd71c66073ed52000a",
+      "steps": 10000,
+      "practice_episodes": 0,
+      "training_seconds": 198.5658077923581,
+      "duration_definition": "Training-step durations excluding setup",
+      "settings": {
+        "teacher_sha256": "54d25fec4fd998fbfa5e1d59e8b024833e35ddf83148132be4f87e24a2e5670f",
+        "pairs": 16384,
+        "batch_size": 128,
+        "teacher_steps": 8,
+        "teacher_solver": "euler",
+        "anchor_weight": 1.0,
+        "consistency_weight": 0.1,
+        "code_sha256": "42cb8ac349d004f7d3831b636215fe7327882526c1f9a2b3298c1648b7991983"
+      },
+      "provenance": {
+        "source_hash": "23640f2cbd344d0a536d7aab51d8db41921fd9a8fac29493deb8dd717a9efd66",
+        "data_manifest_sha256": "dd1de58ae02ccd7870b5eb23788d0f6f1b4bda346a611b7ef4024f9debd5f644"
+      },
+      "optimizer": [
+        {
+          "lr": 0.0005,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0001,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "clips": [
+    {
+      "id": "push-flow-10",
+      "group": "learning",
+      "title": "10 demonstrations",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-10-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "push-flow-50",
+      "group": "learning",
+      "title": "50 demonstrations",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "push-flow-200",
+      "group": "learning",
+      "title": "200 demonstrations",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-200-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "push-delay-switch",
+      "group": "delay",
+      "title": "Switch, 300 ms delay",
+      "task": "push",
+      "checkpoint": "checkpoints/studies/chunks/push-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy",
+      "scheme": "switch",
+      "delay_ms": 300,
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request."
+    },
+    {
+      "id": "push-delay-rtc",
+      "group": "delay",
+      "title": "Real-time chunking, 300 ms delay",
+      "task": "push",
+      "checkpoint": "checkpoints/studies/chunks/push-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy",
+      "scheme": "rtc",
+      "delay_ms": 300,
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request."
+    },
+    {
+      "id": "insert-flow-10",
+      "group": "learning",
+      "title": "10 demonstrations",
+      "task": "insert",
+      "checkpoint": "checkpoints/main/insert/state-flow-10-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "insert-flow-50",
+      "group": "learning",
+      "title": "50 demonstrations",
+      "task": "insert",
+      "checkpoint": "checkpoints/main/insert/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "insert-flow-200",
+      "group": "learning",
+      "title": "200 demonstrations",
+      "task": "insert",
+      "checkpoint": "checkpoints/main/insert/state-flow-200-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "insert-delay-switch",
+      "group": "delay",
+      "title": "Switch, 300 ms delay",
+      "task": "insert",
+      "checkpoint": "checkpoints/studies/chunks/insert-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy",
+      "scheme": "switch",
+      "delay_ms": 300,
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request."
+    },
+    {
+      "id": "insert-delay-rtc",
+      "group": "delay",
+      "title": "Real-time chunking, 300 ms delay",
+      "task": "insert",
+      "checkpoint": "checkpoints/studies/chunks/insert-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "policy",
+      "scheme": "rtc",
+      "delay_ms": 300,
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request."
+    },
+    {
+      "id": "push-safety-none",
+      "group": "safety",
+      "title": "None filter",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "safety",
+      "mode": "none"
+    },
+    {
+      "id": "push-safety-classic",
+      "group": "safety",
+      "title": "Classic filter",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "safety",
+      "mode": "classic"
+    },
+    {
+      "id": "push-safety-barrier",
+      "group": "safety",
+      "title": "Barrier filter",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "safety",
+      "mode": "barrier"
+    },
+    {
+      "id": "push-image-flow-200",
+      "group": "image",
+      "title": "Flow with camera input, 200 demonstrations",
+      "task": "push",
+      "checkpoint": "checkpoints/studies/image-trainable/push-401/last.pt",
+      "seed": 30000,
+      "kind": "policy"
+    },
+    {
+      "id": "push-doubt-caught",
+      "group": "doubt",
+      "title": "Push: Failure with an alarm",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30008,
+      "kind": "monitor",
+      "calibration": "runs/calibration/push-flow-50-401.json",
+      "selection": "First evaluation seed in this outcome category for training seed 401."
+    },
+    {
+      "id": "push-doubt-missed",
+      "group": "doubt",
+      "title": "Push: Failure without an alarm",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30026,
+      "kind": "monitor",
+      "calibration": "runs/calibration/push-flow-50-401.json",
+      "selection": "First evaluation seed in this outcome category for training seed 401."
+    },
+    {
+      "id": "push-doubt-success",
+      "group": "doubt",
+      "title": "Push: Successful task",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "monitor",
+      "calibration": "runs/calibration/push-flow-50-401.json",
+      "selection": "First evaluation seed in this outcome category for training seed 401."
+    },
+    {
+      "id": "insert-doubt-missed",
+      "group": "doubt",
+      "title": "Insert: Failure without an alarm",
+      "task": "insert",
+      "checkpoint": "checkpoints/main/insert/state-flow-50-401/last.pt",
+      "seed": 30059,
+      "kind": "monitor",
+      "calibration": "runs/calibration/insert-flow-50-401.json",
+      "selection": "First evaluation seed in this outcome category for training seed 401."
+    },
+    {
+      "id": "insert-doubt-success",
+      "group": "doubt",
+      "title": "Insert: Successful task",
+      "task": "insert",
+      "checkpoint": "checkpoints/main/insert/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "monitor",
+      "calibration": "runs/calibration/insert-flow-50-401.json",
+      "selection": "First evaluation seed in this outcome category for training seed 401."
+    },
+    {
+      "id": "push-safety-path",
+      "group": "safety",
+      "title": "Along-path braking",
+      "task": "push",
+      "checkpoint": "checkpoints/main/push/state-flow-50-401/last.pt",
+      "seed": 30000,
+      "kind": "path",
+      "mode": "path",
+      "selection": "Fixed evaluation seed 30000; validation-selected horizon and stop threshold."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "monitor": {
+    "rule": "either",
+    "window": 1,
+    "alpha": 0.1,
+    "episodes": 100,
+    "offset": 100,
+    "split": "calibration",
+    "selection_split": "validation"
+  },
+  "helper_monitor": {
+    "rule": "both",
+    "window": 5,
+    "alpha": 0.05,
+    "episodes": 200,
+    "offset": 0,
+    "split": "calibration"
+  },
+  "practice": {
+    "push": {
+      "selected_episodes": {
+        "0": 0,
+        "25": 25,
+        "50": 25,
+        "100": 25,
+        "200": 25
+      },
+      "selection_split": "validation",
+      "validation_episodes_per_seed": 20,
+      "training_episodes": 200,
+      "strength": 0.05,
+      "learning_rate": 3e-05,
+      "residual_penalty": 0.1
+    },
+    "insert": {
+      "selected_episodes": {
+        "0": 0,
+        "25": 0,
+        "50": 0,
+        "100": 0,
+        "200": 0
+      },
+      "selection_split": "validation",
+      "validation_episodes_per_seed": 20,
+      "training_episodes": 200,
+      "strength": 0.05,
+      "learning_rate": 3e-05,
+      "residual_penalty": 0.1
+    }
+  },
+  "help": {
+    "push": {
+      "selected_episodes": {
+        "0": 0,
+        "25": 25,
+        "50": 25,
+        "100": 25,
+        "200": 25
+      },
+      "selection_split": "validation",
+      "validation_episodes_per_seed": 20,
+      "training_episodes": 200
+    }
+  },
+  "student": {
+    "insert": {
+      "steps": 20000,
+      "pairs": 32768,
+      "bc_weight": 1.0,
+      "teacher_count": 50,
+      "selection_split": "validation",
+      "validation_episodes_per_seed": 30,
+      "device": "cuda"
+    }
+  },
+  "delay": {
+    "horizon": 16,
+    "execute": 4,
+    "count": 50,
+    "steps": 10000,
+    "selection_split": "validation",
+    "validation_episodes_per_seed": 20
+  },
+  "vision": {
+    "family": "flow",
+    "count": 200,
+    "initial_steps": 10000,
+    "steps": 16000,
+    "augmentation": true,
+    "encoder_learning_rate": 3e-05,
+    "policy_learning_rate": 0.0001,
+    "selection_split": "validation",
+    "validation_episodes_per_seed": 20
+  }
+}

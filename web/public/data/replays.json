@@ -1,0 +1,178 @@
+{
+  "clips": [
+    {
+      "id": "push-flow-10",
+      "group": "learning",
+      "title": "10 demonstrations",
+      "task": "push",
+      "video": "media/push-flow-10.mp4",
+      "record": "media/push-flow-10.json"
+    },
+    {
+      "id": "push-flow-50",
+      "group": "learning",
+      "title": "50 demonstrations",
+      "task": "push",
+      "video": "media/push-flow-50.mp4",
+      "record": "media/push-flow-50.json"
+    },
+    {
+      "id": "push-flow-200",
+      "group": "learning",
+      "title": "200 demonstrations",
+      "task": "push",
+      "video": "media/push-flow-200.mp4",
+      "record": "media/push-flow-200.json"
+    },
+    {
+      "id": "push-delay-switch",
+      "group": "delay",
+      "title": "Switch, 300 ms delay",
+      "task": "push",
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request.",
+      "video": "media/push-delay-switch.mp4",
+      "record": "media/push-delay-switch.json"
+    },
+    {
+      "id": "push-delay-rtc",
+      "group": "delay",
+      "title": "Real-time chunking, 300 ms delay",
+      "task": "push",
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request.",
+      "video": "media/push-delay-rtc.mp4",
+      "record": "media/push-delay-rtc.json"
+    },
+    {
+      "id": "insert-flow-10",
+      "group": "learning",
+      "title": "10 demonstrations",
+      "task": "insert",
+      "video": "media/insert-flow-10.mp4",
+      "record": "media/insert-flow-10.json"
+    },
+    {
+      "id": "insert-flow-50",
+      "group": "learning",
+      "title": "50 demonstrations",
+      "task": "insert",
+      "video": "media/insert-flow-50.mp4",
+      "record": "media/insert-flow-50.json"
+    },
+    {
+      "id": "insert-flow-200",
+      "group": "learning",
+      "title": "200 demonstrations",
+      "task": "insert",
+      "video": "media/insert-flow-200.mp4",
+      "record": "media/insert-flow-200.json"
+    },
+    {
+      "id": "insert-delay-switch",
+      "group": "delay",
+      "title": "Switch, 300 ms delay",
+      "task": "insert",
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request.",
+      "video": "media/insert-delay-switch.mp4",
+      "record": "media/insert-delay-switch.json"
+    },
+    {
+      "id": "insert-delay-rtc",
+      "group": "delay",
+      "title": "Real-time chunking, 300 ms delay",
+      "task": "insert",
+      "selection": "Fixed evaluation seed 30000; 16-action chunks with four executed per request.",
+      "video": "media/insert-delay-rtc.mp4",
+      "record": "media/insert-delay-rtc.json"
+    },
+    {
+      "id": "push-safety-none",
+      "group": "safety",
+      "title": "None filter",
+      "task": "push",
+      "mode": "none",
+      "video": "media/push-safety-none.mp4",
+      "record": "media/push-safety-none.json"
+    },
+    {
+      "id": "push-safety-classic",
+      "group": "safety",
+      "title": "Classic filter",
+      "task": "push",
+      "mode": "classic",
+      "video": "media/push-safety-classic.mp4",
+      "record": "media/push-safety-classic.json"
+    },
+    {
+      "id": "push-safety-barrier",
+      "group": "safety",
+      "title": "Barrier filter",
+      "task": "push",
+      "mode": "barrier",
+      "video": "media/push-safety-barrier.mp4",
+      "record": "media/push-safety-barrier.json"
+    },
+    {
+      "id": "push-image-flow-200",
+      "group": "image",
+      "title": "Flow with camera input, 200 demonstrations",
+      "task": "push",
+      "video": "media/push-image-flow-200.mp4",
+      "record": "media/push-image-flow-200.json"
+    },
+    {
+      "id": "push-doubt-caught",
+      "group": "doubt",
+      "title": "Push: Failure with an alarm",
+      "task": "push",
+      "selection": "First evaluation seed in this outcome category for training seed 401.",
+      "video": "media/push-doubt-caught.mp4",
+      "record": "media/push-doubt-caught.json"
+    },
+    {
+      "id": "push-doubt-missed",
+      "group": "doubt",
+      "title": "Push: Failure without an alarm",
+      "task": "push",
+      "selection": "First evaluation seed in this outcome category for training seed 401.",
+      "video": "media/push-doubt-missed.mp4",
+      "record": "media/push-doubt-missed.json"
+    },
+    {
+      "id": "push-doubt-success",
+      "group": "doubt",
+      "title": "Push: Successful task",
+      "task": "push",
+      "selection": "First evaluation seed in this outcome category for training seed 401.",
+      "video": "media/push-doubt-success.mp4",
+      "record": "media/push-doubt-success.json"
+    },
+    {
+      "id": "insert-doubt-missed",
+      "group": "doubt",
+      "title": "Insert: Failure without an alarm",
+      "task": "insert",
+      "selection": "First evaluation seed in this outcome category for training seed 401.",
+      "video": "media/insert-doubt-missed.mp4",
+      "record": "media/insert-doubt-missed.json"
+    },
+    {
+      "id": "insert-doubt-success",
+      "group": "doubt",
+      "title": "Insert: Successful task",
+      "task": "insert",
+      "selection": "First evaluation seed in this outcome category for training seed 401.",
+      "video": "media/insert-doubt-success.mp4",
+      "record": "media/insert-doubt-success.json"
+    },
+    {
+      "id": "push-safety-path",
+      "group": "safety",
+      "title": "Along-path braking",
+      "task": "push",
+      "mode": "path",
+      "selection": "Fixed evaluation seed 30000; validation-selected horizon and stop threshold.",
+      "video": "media/push-safety-path.mp4",
+      "record": "media/push-safety-path.json"
+    }
+  ]
+}

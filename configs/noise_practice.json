@@ -1,0 +1,39 @@
+{
+  "method": "noise-space-sac",
+  "task": "push",
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "budgets": [
+    0,
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "first_practice_seed": 40000,
+  "validation_episodes": 30,
+  "noise_bound": 1.5,
+  "width": 128,
+  "layers": 3,
+  "learning_rate": 0.0003,
+  "batch_size": 256,
+  "gamma": 0.99,
+  "tau": 0.005,
+  "updates_per_transition": 5,
+  "initial_alpha": 0.1,
+  "target_entropy": 0.0,
+  "warmup_episodes": 25,
+  "replay_capacity": 50000,
+  "checkpoint_every": 25,
+  "solver_steps": 8,
+  "execute": 4,
+  "workers": 3,
+  "selection": "At each budget choose the highest aggregate validation success among budget-zero base and saved budget checkpoints no later than that budget. Ties choose fewer practice episodes. Use one shared checkpoint budget across all training seeds.",
+  "evaluation": "Deterministic actor mean; budget zero retains the original Gaussian-noise Flow sampler. One frozen evaluation per unique selected checkpoint across three seeds and 100 episodes each.",
+  "reward": "Existing finite-episode shaped reward: success indicator plus 0.99 times next task potential minus current potential, with zero terminal potential.",
+  "promotion": "Paired 95% interval for selected completion minus the budget-zero base excludes zero above; all budget results remain reported."
+}

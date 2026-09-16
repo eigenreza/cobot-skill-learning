@@ -1,0 +1,936 @@
+{
+  "id": "solver/push-state-flow-50-1601-euler-4",
+  "training": {
+    "task": "push",
+    "family": "flow",
+    "count": 50,
+    "seed": 1601,
+    "batch_size": 128
+  },
+  "condition": {
+    "kind": "solver",
+    "episodes": 100,
+    "solver": "euler",
+    "steps": 4,
+    "input": "state"
+  },
+  "source_sha256": "2a4098abbd85ffecf0bb84ee908ac0a051149c3e3cddcab22d776c2e169c7f0a",
+  "settings": {
+    "split": "evaluation",
+    "episodes": 100,
+    "solver": "euler",
+    "steps": 4,
+    "execute": 4,
+    "record": false,
+    "scheme": null,
+    "delay_ms": 0
+  },
+  "provenance": {
+    "evaluation_code_sha256": "2f8c79091e93b21c680b20d3a904d220aecdc4897807c4f08c9fca12ff48fd59",
+    "checkpoint_sha256": "e2db1ef6f907a34d503adae5c5940664a1109a7b2006e94ab85c9e7b22be5e4d",
+    "source_hash": "dbf58c4b89cfa15c1a83369a7b7ce9fb413b61e7321c94a5b08cd39d4bd19286"
+  },
+  "episodes": [
+    {
+      "seed": 30000,
+      "success": true,
+      "steps": 134,
+      "seconds": 6.7,
+      "success_seconds": 6.7,
+      "jerk": 21.794896539963204,
+      "peak_contact_force": 2.479282832828492
+    },
+    {
+      "seed": 30001,
+      "success": true,
+      "steps": 106,
+      "seconds": 5.300000000000001,
+      "success_seconds": 5.300000000000001,
+      "jerk": 14.417520447092674,
+      "peak_contact_force": 3.098290119146457
+    },
+    {
+      "seed": 30002,
+      "success": true,
+      "steps": 147,
+      "seconds": 7.3500000000000005,
+      "success_seconds": 7.3500000000000005,
+      "jerk": 26.914003329433157,
+      "peak_contact_force": 3.054422634576839
+    },
+    {
+      "seed": 30003,
+      "success": true,
+      "steps": 116,
+      "seconds": 5.800000000000001,
+      "success_seconds": 5.800000000000001,
+      "jerk": 16.084146749890436,
+      "peak_contact_force": 3.0560675594356153
+    },
+    {
+      "seed": 30004,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 26.20346492859646,
+      "peak_contact_force": 2.3609104611612306
+    },
+    {
+      "seed": 30005,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 55.086253183436,
+      "peak_contact_force": 3.7071141371437526
+    },
+    {
+      "seed": 30006,
+      "success": true,
+      "steps": 127,
+      "seconds": 6.3500000000000005,
+      "success_seconds": 6.3500000000000005,
+      "jerk": 12.85163111685916,
+      "peak_contact_force": 3.0184509678978073
+    },
+    {
+      "seed": 30007,
+      "success": true,
+      "steps": 225,
+      "seconds": 11.25,
+      "success_seconds": 11.25,
+      "jerk": 11.742377461723562,
+      "peak_contact_force": 2.677774837327784
+    },
+    {
+      "seed": 30008,
+      "success": true,
+      "steps": 178,
+      "seconds": 8.9,
+      "success_seconds": 8.9,
+      "jerk": 15.019465971787138,
+      "peak_contact_force": 2.6609281082110576
+    },
+    {
+      "seed": 30009,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 90.81730300942304,
+      "peak_contact_force": 42.61359711537068
+    },
+    {
+      "seed": 30010,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 39.91862050135038,
+      "peak_contact_force": 3.5667878912209274
+    },
+    {
+      "seed": 30011,
+      "success": true,
+      "steps": 160,
+      "seconds": 8.0,
+      "success_seconds": 8.0,
+      "jerk": 12.862378940287776,
+      "peak_contact_force": 2.8689513189658857
+    },
+    {
+      "seed": 30012,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 43.492570775240615,
+      "peak_contact_force": 3.443076653059297
+    },
+    {
+      "seed": 30013,
+      "success": true,
+      "steps": 119,
+      "seconds": 5.95,
+      "success_seconds": 5.95,
+      "jerk": 14.020681818172788,
+      "peak_contact_force": 2.4711217838432713
+    },
+    {
+      "seed": 30014,
+      "success": true,
+      "steps": 148,
+      "seconds": 7.4,
+      "success_seconds": 7.4,
+      "jerk": 16.82184405805261,
+      "peak_contact_force": 2.7060282442689054
+    },
+    {
+      "seed": 30015,
+      "success": true,
+      "steps": 116,
+      "seconds": 5.800000000000001,
+      "success_seconds": 5.800000000000001,
+      "jerk": 10.392742935861257,
+      "peak_contact_force": 2.790206033100952
+    },
+    {
+      "seed": 30016,
+      "success": true,
+      "steps": 131,
+      "seconds": 6.550000000000001,
+      "success_seconds": 6.550000000000001,
+      "jerk": 27.086424703687296,
+      "peak_contact_force": 3.064904873174397
+    },
+    {
+      "seed": 30017,
+      "success": true,
+      "steps": 184,
+      "seconds": 9.200000000000001,
+      "success_seconds": 9.200000000000001,
+      "jerk": 19.29088158006359,
+      "peak_contact_force": 3.0272067487902405
+    },
+    {
+      "seed": 30018,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 126.13034001836296,
+      "peak_contact_force": 5.54877037677868
+    },
+    {
+      "seed": 30019,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 118.41121524512808,
+      "peak_contact_force": 3.425601538399735
+    },
+    {
+      "seed": 30020,
+      "success": true,
+      "steps": 154,
+      "seconds": 7.7,
+      "success_seconds": 7.7,
+      "jerk": 25.947005896476906,
+      "peak_contact_force": 2.9433328348873764
+    },
+    {
+      "seed": 30021,
+      "success": true,
+      "steps": 165,
+      "seconds": 8.25,
+      "success_seconds": 8.25,
+      "jerk": 12.835883706024628,
+      "peak_contact_force": 2.813914767170094
+    },
+    {
+      "seed": 30022,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 14.220116101956567,
+      "peak_contact_force": 2.7067814492380706
+    },
+    {
+      "seed": 30023,
+      "success": true,
+      "steps": 129,
+      "seconds": 6.45,
+      "success_seconds": 6.45,
+      "jerk": 10.932856464811225,
+      "peak_contact_force": 2.99243819686194
+    },
+    {
+      "seed": 30024,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 161.72351443156998,
+      "peak_contact_force": 46.12906458596202
+    },
+    {
+      "seed": 30025,
+      "success": true,
+      "steps": 117,
+      "seconds": 5.8500000000000005,
+      "success_seconds": 5.8500000000000005,
+      "jerk": 29.064875532777023,
+      "peak_contact_force": 2.812510299053257
+    },
+    {
+      "seed": 30026,
+      "success": true,
+      "steps": 171,
+      "seconds": 8.55,
+      "success_seconds": 8.55,
+      "jerk": 11.788260673451077,
+      "peak_contact_force": 3.0394384802841032
+    },
+    {
+      "seed": 30027,
+      "success": true,
+      "steps": 118,
+      "seconds": 5.9,
+      "success_seconds": 5.9,
+      "jerk": 11.50493855609364,
+      "peak_contact_force": 2.5769057207604606
+    },
+    {
+      "seed": 30028,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 252.40842613283127,
+      "peak_contact_force": 7.633586881330852
+    },
+    {
+      "seed": 30029,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 122.7775927275069,
+      "peak_contact_force": 38.33801096427351
+    },
+    {
+      "seed": 30030,
+      "success": true,
+      "steps": 198,
+      "seconds": 9.9,
+      "success_seconds": 9.9,
+      "jerk": 13.186215303626547,
+      "peak_contact_force": 2.905421725963309
+    },
+    {
+      "seed": 30031,
+      "success": true,
+      "steps": 200,
+      "seconds": 10.0,
+      "success_seconds": 10.0,
+      "jerk": 15.791378445419902,
+      "peak_contact_force": 3.468226760735394
+    },
+    {
+      "seed": 30032,
+      "success": true,
+      "steps": 159,
+      "seconds": 7.95,
+      "success_seconds": 7.95,
+      "jerk": 18.072501559938992,
+      "peak_contact_force": 3.1289317150684703
+    },
+    {
+      "seed": 30033,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 14.83758520237399,
+      "peak_contact_force": 2.0773257023702403
+    },
+    {
+      "seed": 30034,
+      "success": true,
+      "steps": 142,
+      "seconds": 7.1000000000000005,
+      "success_seconds": 7.1000000000000005,
+      "jerk": 9.106351919466173,
+      "peak_contact_force": 3.0654230080067615
+    },
+    {
+      "seed": 30035,
+      "success": true,
+      "steps": 127,
+      "seconds": 6.3500000000000005,
+      "success_seconds": 6.3500000000000005,
+      "jerk": 10.287628741882875,
+      "peak_contact_force": 2.233809817214634
+    },
+    {
+      "seed": 30036,
+      "success": true,
+      "steps": 227,
+      "seconds": 11.350000000000001,
+      "success_seconds": 11.350000000000001,
+      "jerk": 15.520614258807036,
+      "peak_contact_force": 2.3819327997076245
+    },
+    {
+      "seed": 30037,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 104.31431559124067,
+      "peak_contact_force": 5.675188531940378
+    },
+    {
+      "seed": 30038,
+      "success": true,
+      "steps": 160,
+      "seconds": 8.0,
+      "success_seconds": 8.0,
+      "jerk": 15.412079773955297,
+      "peak_contact_force": 3.052478377795422
+    },
+    {
+      "seed": 30039,
+      "success": true,
+      "steps": 114,
+      "seconds": 5.7,
+      "success_seconds": 5.7,
+      "jerk": 6.784308874143224,
+      "peak_contact_force": 2.451326342244375
+    },
+    {
+      "seed": 30040,
+      "success": true,
+      "steps": 112,
+      "seconds": 5.6000000000000005,
+      "success_seconds": 5.6000000000000005,
+      "jerk": 43.438740526957204,
+      "peak_contact_force": 3.2113993401662713
+    },
+    {
+      "seed": 30041,
+      "success": true,
+      "steps": 158,
+      "seconds": 7.9,
+      "success_seconds": 7.9,
+      "jerk": 7.422443489465093,
+      "peak_contact_force": 2.5684187359719406
+    },
+    {
+      "seed": 30042,
+      "success": true,
+      "steps": 126,
+      "seconds": 6.300000000000001,
+      "success_seconds": 6.300000000000001,
+      "jerk": 40.70543654647733,
+      "peak_contact_force": 3.2203340317355744
+    },
+    {
+      "seed": 30043,
+      "success": true,
+      "steps": 160,
+      "seconds": 8.0,
+      "success_seconds": 8.0,
+      "jerk": 19.747830820742823,
+      "peak_contact_force": 2.6575539182504517
+    },
+    {
+      "seed": 30044,
+      "success": true,
+      "steps": 157,
+      "seconds": 7.8500000000000005,
+      "success_seconds": 7.8500000000000005,
+      "jerk": 27.01599425467292,
+      "peak_contact_force": 2.963165943564375
+    },
+    {
+      "seed": 30045,
+      "success": true,
+      "steps": 242,
+      "seconds": 12.100000000000001,
+      "success_seconds": 12.100000000000001,
+      "jerk": 12.053209786939654,
+      "peak_contact_force": 2.623217840244203
+    },
+    {
+      "seed": 30046,
+      "success": true,
+      "steps": 168,
+      "seconds": 8.4,
+      "success_seconds": 8.4,
+      "jerk": 16.465893901517436,
+      "peak_contact_force": 2.7382982241584206
+    },
+    {
+      "seed": 30047,
+      "success": true,
+      "steps": 163,
+      "seconds": 8.15,
+      "success_seconds": 8.15,
+      "jerk": 20.43340684259352,
+      "peak_contact_force": 2.525351746883418
+    },
+    {
+      "seed": 30048,
+      "success": true,
+      "steps": 134,
+      "seconds": 6.7,
+      "success_seconds": 6.7,
+      "jerk": 16.39422965109568,
+      "peak_contact_force": 2.8677182657287634
+    },
+    {
+      "seed": 30049,
+      "success": true,
+      "steps": 178,
+      "seconds": 8.9,
+      "success_seconds": 8.9,
+      "jerk": 13.730971574126189,
+      "peak_contact_force": 2.849083335539653
+    },
+    {
+      "seed": 30050,
+      "success": true,
+      "steps": 178,
+      "seconds": 8.9,
+      "success_seconds": 8.9,
+      "jerk": 22.479370510440035,
+      "peak_contact_force": 3.121669346395837
+    },
+    {
+      "seed": 30051,
+      "success": true,
+      "steps": 179,
+      "seconds": 8.950000000000001,
+      "success_seconds": 8.950000000000001,
+      "jerk": 14.703996942172262,
+      "peak_contact_force": 2.5418194407089096
+    },
+    {
+      "seed": 30052,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 287.18701331616063,
+      "peak_contact_force": 40.921576314031725
+    },
+    {
+      "seed": 30053,
+      "success": true,
+      "steps": 166,
+      "seconds": 8.3,
+      "success_seconds": 8.3,
+      "jerk": 18.57936504954428,
+      "peak_contact_force": 2.8129443311381204
+    },
+    {
+      "seed": 30054,
+      "success": true,
+      "steps": 178,
+      "seconds": 8.9,
+      "success_seconds": 8.9,
+      "jerk": 10.41525528664117,
+      "peak_contact_force": 2.518144772647191
+    },
+    {
+      "seed": 30055,
+      "success": true,
+      "steps": 129,
+      "seconds": 6.45,
+      "success_seconds": 6.45,
+      "jerk": 19.208452627746244,
+      "peak_contact_force": 2.975641982918723
+    },
+    {
+      "seed": 30056,
+      "success": true,
+      "steps": 156,
+      "seconds": 7.800000000000001,
+      "success_seconds": 7.800000000000001,
+      "jerk": 14.454407790489283,
+      "peak_contact_force": 2.9171528281928305
+    },
+    {
+      "seed": 30057,
+      "success": true,
+      "steps": 141,
+      "seconds": 7.050000000000001,
+      "success_seconds": 7.050000000000001,
+      "jerk": 10.667022853015762,
+      "peak_contact_force": 2.475783160029824
+    },
+    {
+      "seed": 30058,
+      "success": true,
+      "steps": 240,
+      "seconds": 12.0,
+      "success_seconds": 12.0,
+      "jerk": 9.423712832582202,
+      "peak_contact_force": 2.688194033037112
+    },
+    {
+      "seed": 30059,
+      "success": true,
+      "steps": 135,
+      "seconds": 6.75,
+      "success_seconds": 6.75,
+      "jerk": 12.097476053899507,
+      "peak_contact_force": 2.453239461389815
+    },
+    {
+      "seed": 30060,
+      "success": true,
+      "steps": 119,
+      "seconds": 5.95,
+      "success_seconds": 5.95,
+      "jerk": 6.236900978847724,
+      "peak_contact_force": 2.893814228721451
+    },
+    {
+      "seed": 30061,
+      "success": true,
+      "steps": 126,
+      "seconds": 6.300000000000001,
+      "success_seconds": 6.300000000000001,
+      "jerk": 13.487271915381433,
+      "peak_contact_force": 2.318390272640926
+    },
+    {
+      "seed": 30062,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 64.90768699137078,
+      "peak_contact_force": 38.76884430864028
+    },
+    {
+      "seed": 30063,
+      "success": true,
+      "steps": 134,
+      "seconds": 6.7,
+      "success_seconds": 6.7,
+      "jerk": 15.446879972246643,
+      "peak_contact_force": 2.4722775110810553
+    },
+    {
+      "seed": 30064,
+      "success": true,
+      "steps": 185,
+      "seconds": 9.25,
+      "success_seconds": 9.25,
+      "jerk": 17.032401513988162,
+      "peak_contact_force": 2.942729310730301
+    },
+    {
+      "seed": 30065,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 116.33214033348662,
+      "peak_contact_force": 28.3097859164865
+    },
+    {
+      "seed": 30066,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 108.47277424931681,
+      "peak_contact_force": 4.975647589461454
+    },
+    {
+      "seed": 30067,
+      "success": true,
+      "steps": 239,
+      "seconds": 11.950000000000001,
+      "success_seconds": 11.950000000000001,
+      "jerk": 9.83775010554584,
+      "peak_contact_force": 2.6397688813447076
+    },
+    {
+      "seed": 30068,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 36.77758665383278,
+      "peak_contact_force": 4.841203406421767
+    },
+    {
+      "seed": 30069,
+      "success": true,
+      "steps": 144,
+      "seconds": 7.2,
+      "success_seconds": 7.2,
+      "jerk": 18.909284837210656,
+      "peak_contact_force": 3.141037998756064
+    },
+    {
+      "seed": 30070,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 273.0900537719909,
+      "peak_contact_force": 63.052263935858534
+    },
+    {
+      "seed": 30071,
+      "success": true,
+      "steps": 159,
+      "seconds": 7.95,
+      "success_seconds": 7.95,
+      "jerk": 16.829258514546392,
+      "peak_contact_force": 2.5489131834131915
+    },
+    {
+      "seed": 30072,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 82.90072428182364,
+      "peak_contact_force": 10.61781564854203
+    },
+    {
+      "seed": 30073,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 19.112134255338354,
+      "peak_contact_force": 2.313534294247798
+    },
+    {
+      "seed": 30074,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 182.5766970331039,
+      "peak_contact_force": 6.3902315323510885
+    },
+    {
+      "seed": 30075,
+      "success": true,
+      "steps": 152,
+      "seconds": 7.6000000000000005,
+      "success_seconds": 7.6000000000000005,
+      "jerk": 25.310394935361295,
+      "peak_contact_force": 4.234807329342415
+    },
+    {
+      "seed": 30076,
+      "success": true,
+      "steps": 138,
+      "seconds": 6.9,
+      "success_seconds": 6.9,
+      "jerk": 13.408171873783866,
+      "peak_contact_force": 2.477861767227661
+    },
+    {
+      "seed": 30077,
+      "success": true,
+      "steps": 146,
+      "seconds": 7.300000000000001,
+      "success_seconds": 7.300000000000001,
+      "jerk": 29.530243565536157,
+      "peak_contact_force": 2.961802953300305
+    },
+    {
+      "seed": 30078,
+      "success": true,
+      "steps": 163,
+      "seconds": 8.15,
+      "success_seconds": 8.15,
+      "jerk": 35.257272790304505,
+      "peak_contact_force": 2.9024000485999224
+    },
+    {
+      "seed": 30079,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 128.89965201949133,
+      "peak_contact_force": 4.763282517498927
+    },
+    {
+      "seed": 30080,
+      "success": true,
+      "steps": 177,
+      "seconds": 8.85,
+      "success_seconds": 8.85,
+      "jerk": 14.781075381306941,
+      "peak_contact_force": 2.7439666407295564
+    },
+    {
+      "seed": 30081,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 276.4032506749615,
+      "peak_contact_force": 46.101647414308715
+    },
+    {
+      "seed": 30082,
+      "success": true,
+      "steps": 160,
+      "seconds": 8.0,
+      "success_seconds": 8.0,
+      "jerk": 24.02694980440388,
+      "peak_contact_force": 2.904992525198812
+    },
+    {
+      "seed": 30083,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 387.5436806782626,
+      "peak_contact_force": 47.252050932918344
+    },
+    {
+      "seed": 30084,
+      "success": true,
+      "steps": 147,
+      "seconds": 7.3500000000000005,
+      "success_seconds": 7.3500000000000005,
+      "jerk": 21.65540628531029,
+      "peak_contact_force": 2.6520648789825847
+    },
+    {
+      "seed": 30085,
+      "success": true,
+      "steps": 118,
+      "seconds": 5.9,
+      "success_seconds": 5.9,
+      "jerk": 8.159923741458558,
+      "peak_contact_force": 3.2887702134763037
+    },
+    {
+      "seed": 30086,
+      "success": true,
+      "steps": 151,
+      "seconds": 7.550000000000001,
+      "success_seconds": 7.550000000000001,
+      "jerk": 17.087056319077774,
+      "peak_contact_force": 2.63397890602387
+    },
+    {
+      "seed": 30087,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 274.3889825641461,
+      "peak_contact_force": 50.97163850344754
+    },
+    {
+      "seed": 30088,
+      "success": true,
+      "steps": 181,
+      "seconds": 9.05,
+      "success_seconds": 9.05,
+      "jerk": 20.468496338699264,
+      "peak_contact_force": 3.5551618360129438
+    },
+    {
+      "seed": 30089,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 212.19690504719694,
+      "peak_contact_force": 7.478928551797738
+    },
+    {
+      "seed": 30090,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 352.20426346154676,
+      "peak_contact_force": 63.74180737988946
+    },
+    {
+      "seed": 30091,
+      "success": true,
+      "steps": 214,
+      "seconds": 10.700000000000001,
+      "success_seconds": 10.700000000000001,
+      "jerk": 11.862717133347154,
+      "peak_contact_force": 2.2862231664358363
+    },
+    {
+      "seed": 30092,
+      "success": true,
+      "steps": 151,
+      "seconds": 7.550000000000001,
+      "success_seconds": 7.550000000000001,
+      "jerk": 16.33773855928699,
+      "peak_contact_force": 2.375848845011826
+    },
+    {
+      "seed": 30093,
+      "success": true,
+      "steps": 134,
+      "seconds": 6.7,
+      "success_seconds": 6.7,
+      "jerk": 23.249748734470636,
+      "peak_contact_force": 4.720931868398437
+    },
+    {
+      "seed": 30094,
+      "success": true,
+      "steps": 107,
+      "seconds": 5.3500000000000005,
+      "success_seconds": 5.3500000000000005,
+      "jerk": 21.569790239660403,
+      "peak_contact_force": 2.6806725634156927
+    },
+    {
+      "seed": 30095,
+      "success": true,
+      "steps": 130,
+      "seconds": 6.5,
+      "success_seconds": 6.5,
+      "jerk": 8.157003735621496,
+      "peak_contact_force": 2.1736950323368873
+    },
+    {
+      "seed": 30096,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 66.05851468633534,
+      "peak_contact_force": 4.625468882831972
+    },
+    {
+      "seed": 30097,
+      "success": true,
+      "steps": 186,
+      "seconds": 9.3,
+      "success_seconds": 9.3,
+      "jerk": 15.39476825628314,
+      "peak_contact_force": 2.725404448355537
+    },
+    {
+      "seed": 30098,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 219.8290505886834,
+      "peak_contact_force": 6.6177625932219915
+    },
+    {
+      "seed": 30099,
+      "success": false,
+      "steps": 300,
+      "seconds": 15.0,
+      "success_seconds": null,
+      "jerk": 41.6765401306351,
+      "peak_contact_force": 25.878388198951928
+    }
+  ],
+  "input": "state"
+}
