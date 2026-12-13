@@ -11,7 +11,7 @@ export function App(){
   const [view,setView]=useState(initial.view),[task,taskState]=useState(initial.task),[policy,policyState]=useState(initial.policy),[revision,setRevision]=useState(0);
   useEffect(()=>{const restore=()=>{replaceQuery(normalizeQuery(location.search));const next=currentRoute();setView(next.view);taskState(next.task);policyState(next.policy);setRevision(value=>value+1);};window.addEventListener("popstate",restore);return()=>window.removeEventListener("popstate",restore);},[]);
   useEffect(()=>{const title=view==="how"?"About":view[0].toUpperCase()+view.slice(1);document.title=`${title} | Cobot skill learning`;},[view]);
-  function update(key:string,value:string){const next=new URLSearchParams(location.search);next.set(key,value);replaceQuery(normalizeQuery(next.toString()));}
+  function update(key:string,value:string){const next=new URLSearchParams(location.search);next.set(key,value);if(key==="task"||key==="policy")next.delete("experiment");replaceQuery(normalizeQuery(next.toString()));}
   const setTask=(value:string)=>{taskState(value);update("task",value);};
   const setPolicy=(value:string)=>{policyState(value);update("policy",value);};
   function select(value:string){if(value===view)return;const next=normalizeQuery(location.search);next.set("view",value);history.pushState(null,"",`?${next}`);setView(value);window.scrollTo(0,0);requestAnimationFrame(()=>document.getElementById("main")?.focus({preventScroll:true}));}

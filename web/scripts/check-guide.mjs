@@ -24,6 +24,9 @@ try{
   await open(links[i].slice(1)+"&backend=wasm");await ready();
   const actual=await page.evaluate(()=>({task:document.querySelector('#task').value,policy:document.querySelector('#policy').value,safety:document.querySelector('#safety').value,scheme:document.querySelector('#scheme').value,delay:document.querySelector('#delay').value,monitor:document.querySelector('.control-panel input[type="checkbox"]').checked,paused:!!document.querySelector('[aria-label="Play simulation"]'),steps:Number(document.querySelector('canvas').dataset.steps)}));
   check(`Starting point ${i+1} loads its advertised configuration, paused`,Object.entries(expected[i]).every(([key,value])=>actual[key]===value)&&actual.paused&&actual.steps===0);
+  check(`Starting point ${i+1} keeps instructions beside the selected example`,await page.evaluate(()=>!!document.querySelector('.workspace-starts a[aria-current]')&&!!document.querySelector('.experiment-prompt')&&document.querySelector('.page-intro').textContent.includes('Press Play')));
+  check(`Starting point ${i+1} keeps Play visible without scrolling`,await page.$eval('[aria-label="Play simulation"]',n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}));
+  if(i>0)check(`Starting point ${i+1} opens its relevant settings`,await page.$eval(['#timing-options','#safety-options','#monitor-options'][i-1],n=>n.open));
   await page.click('[aria-label="Play simulation"]');await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.steps)>12);
   check(`Starting point ${i+1} runs the actual learned policy`,true);
   await page.click('[aria-label="Pause simulation"]');
@@ -31,9 +34,31 @@ try{
  }
  await open("view=live&task=push&policy=act&play=0&bubble=1&safety=Off&backend=wasm");await ready();
  check("The bubble does not imply an active safety filter",(await page.$eval('.distance-readout',n=>n.textContent)).includes("Safety filter off"));
+ check("Default settings are grouped without hiding task and policy",await page.evaluate(()=>[...document.querySelectorAll('.control-group')].every(n=>!n.open)&&document.querySelector('#task').getBoundingClientRect().height>0&&document.querySelector('#policy').getBoundingClientRect().height>0));
+ await page.focus('#timing-options>summary');await page.keyboard.press('Enter');await page.focus('#delay');await page.keyboard.press('End');
+ check("Keyboard opens Timing and changes the delay",await page.$eval('#delay',n=>n.value)==='300');
+ await page.click('#timing-options>summary');await page.click('#safety-options>summary');
+ check("Closed settings retain their values through another control update",await page.$eval('#timing-options',n=>!n.open&&n.querySelector('summary').textContent.includes('300 ms')));
+ await page.click('.workspace-starts a[href*="experiment=delay"]');await ready();
+ await page.focus('.experiment-prompt summary');await page.keyboard.press('Enter');
+ check("What to watch opens by keyboard and links to measured results",await page.$eval('.experiment-prompt details',n=>n.open&&n.querySelector('a').href.includes('view=speed')));
+ await page.focus('#delay');await page.keyboard.press('End');await page.reload({waitUntil:'domcontentloaded'});await ready();
+ check("Shared addresses retain the experiment guidance and changed setting",await page.evaluate(()=>new URLSearchParams(location.search).get('experiment')==='delay'&&document.querySelector('#delay').value==='300'&&!!document.querySelector('.experiment-prompt')));
+ await page.click('.experiment-prompt summary');await page.click('.restart-example');await ready();
+ check("Reset this experiment restores its controls and paused start",await page.evaluate(()=>document.querySelector('#delay').value==='200'&&document.querySelector('#scheme').value==='rtc'&&!!document.querySelector('[aria-label="Play simulation"]')&&Number(document.querySelector('canvas').dataset.steps)===0));
+ await page.select('#policy','act');await ready();
+ check("A manual policy change clears guidance for the previous example",await page.evaluate(()=>!new URLSearchParams(location.search).has('experiment')&&!document.querySelector('.experiment-prompt')&&!document.querySelector('.workspace-starts a[aria-current]')));
+ await page.select('#task','push');await ready();
  await page.select('#task','insert');await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.task==='insert'&&!document.querySelector('.workspace-loading'));
  check("Insertion instructions name the movable fixture",(await page.$eval('.page-intro',n=>n.textContent)).includes("Drag the hole fixture"));
  const axe=await readFile(require.resolve("axe-core/axe.min.js"),"utf8");
+ for(const width of [768,1024,1366]){
+  await page.setViewport({width,height:768});await open('view=live&play=0&backend=wasm');await ready();
+  await page.$$eval('.control-group,.overlay-options',nodes=>nodes.forEach(n=>{n.open=true;}));await page.addScriptTag({content:axe});
+  const result=await page.evaluate(async()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,violations:(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id),links:[...document.querySelectorAll('.workspace-starts nav a')].map(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,height:r.height};})}));
+  check(`Expanded live controls at ${width}: no overflow or accessibility violations`,!result.overflow&&!result.violations.length&&result.links.length===4&&result.links.every(r=>r.left>=0&&r.right<=width&&r.height>=34));
+  await page.screenshot({path:`../runs/workspace-${width}.png`,fullPage:true});
+ }
  for(const width of [320,375,700,768,1024,1366,1920]){
   await page.setViewport({width,height:900});await open("view=how");await page.waitForSelector('.key-results tbody tr');
   await page.$$eval('.guide-disclosure',nodes=>nodes.forEach(n=>n.open=true));await page.addScriptTag({content:axe});

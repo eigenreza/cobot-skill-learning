@@ -30,6 +30,7 @@ try{
  await page.keyboard.press("Tab");const skip=await page.evaluate(()=>document.activeElement.textContent);if(!skip.includes("Skip"))throw Error("Skip link is not first in keyboard order.");
  await page.focus('[aria-label="Play simulation"]');await page.keyboard.press("Enter");
  await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.steps)>10,{timeout:30000});
+ await page.focus("#timing-options>summary");await page.keyboard.press("Enter");
  await page.focus("#delay");await page.keyboard.press("ArrowRight");const delay=await page.$eval("#delay",node=>Number(node.value));if(delay!==25)throw Error("Delay slider keyboard check failed.");
  await page.focus("canvas");await page.keyboard.press("ArrowRight");await page.keyboard.down("Control");await page.keyboard.press("ArrowLeft");await page.keyboard.up("Control");
  report.checks.push({view:"live",width:1440,reducedMotionPaused:paused,keyboardPlay:true,keyboardDelay:delay});

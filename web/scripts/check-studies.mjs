@@ -45,6 +45,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.policy==='flow-noisy'&&!document.querySelector('.workspace-loading'));
   check('Recovery link loads the selected model paused',await page.$('[aria-label="Play simulation"]')!==null&&await page.$eval('canvas',n=>Number(n.dataset.steps))===0);
   check('Noisy Flow supports real-time chunking without borrowing standard Flow calibration',await page.evaluate(()=>!document.querySelector('#scheme option[value="rtc"]').disabled&&['Failure monitor','Doubt gauge'].every(text=>{const label=[...document.querySelectorAll('label')].find(n=>n.textContent.trim()===text);return label.querySelector('input').disabled&&!label.querySelector('input').checked;})));
+  await page.click('#timing-options>summary');
   await page.select('#scheme','rtc');await page.click('[aria-label="Play simulation"]');await page.waitForFunction(()=>Number(document.querySelector('canvas')?.dataset.steps)>12);
   check('Noisy Flow advances the live physics with real-time chunking',true);await page.click('[aria-label="Pause simulation"]');
   await page.select('#task','insert');await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.task==='insert'&&!document.querySelector('.workspace-loading'));

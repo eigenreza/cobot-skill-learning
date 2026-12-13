@@ -2,7 +2,8 @@ const choices:Record<string,readonly string[]>={
   view:["live","learning","speed","doubt","safety","robustness","how","reproduce"],
   task:["push","insert","shared"],policy:["bc","act","flow","flow-long","flow-noisy","student","practiced"],
   measure:["success","jerk"],speed:["solver","delay","hardware"],filter:["none","classic","barrier","path"],
-  execution:["wait","switch","rtc"],safety:["Off","Classic","Barrier","Path"],demonstrations:["50","200"]
+  execution:["wait","switch","rtc"],safety:["Off","Classic","Barrier","Path"],demonstrations:["50","200"],
+  experiment:["recovery","delay","separation","alarm"]
 };
 export function normalizeQuery(search:string){
   const query=new URLSearchParams(search);

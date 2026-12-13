@@ -30,6 +30,7 @@ try{
  check("Task change reframes the workspace",(await state()).camera!==push.camera);
  check("Insert progress describes the hole",(await page.$eval(".task-progress",node=>node.textContent)).includes("from the hole"));
  await page.select("#task","push");await page.waitForFunction(()=>document.querySelector("canvas")?.dataset.policy==="act",{timeout:60000});await pause(350);
+ if(!await page.$eval("#monitor-options",node=>node.open))await page.click("#monitor-options>summary");
  await button("Show doubt (switch to Flow)");await page.waitForSelector(".viewport .doubt-readout",{timeout:60000});
  check("One-click doubt loads Flow",await page.$eval("#policy",node=>node.value)==="flow");
  // A real tab switch must stop both simulation and rendering, without catch-up.

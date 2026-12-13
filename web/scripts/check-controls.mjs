@@ -45,6 +45,7 @@ try{
  await page.evaluate(()=>{window.forceObserver.disconnect();delete window.forceObserver;delete document.querySelector("canvas").dataset.observedForce;});
  await drag("object");await drag("human");await drag("robot",true);await pause(150);checked("Release removes external force",Number((await state()).force)===0);
  await page.click("button[aria-label='Play simulation']");await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.steps)>5);
+ for(const selector of ["#timing-options","#safety-options","#monitor-options",".overlay-options"]){if(!await page.$eval(selector,n=>n.open))await page.click(selector+">summary");}
  for(const value of ["switch","rtc","wait"]){await page.select("#scheme",value);checked(`Execution ${value}`,await page.$eval("#scheme",node=>node.value)===value);}
  for(const value of ["Classic","Barrier","Path","Off"]){await page.select("#safety",value);checked(`Safety ${value}`,await page.$eval("#safety",node=>node.value)===value);}
  for(const label of ["Failure monitor","Possible next moves","Doubt gauge","Safety bubble"]){await page.evaluate(text=>{const label=[...document.querySelectorAll("label")].find(node=>node.textContent.trim()===text);label.querySelector("input").click();},label);checked(`${label} toggles`,true);}
@@ -52,6 +53,7 @@ try{
  // Keyboard input follows the same range behavior on every supported browser.
  await page.focus("#delay");await page.keyboard.press("End");checked("Delay reaches its maximum",await page.$eval("#delay",node=>node.value)==="300");
  await page.reload({waitUntil:"domcontentloaded"});await page.waitForSelector("#delay");checked("Live settings survive a shared URL",await page.$eval("#delay",node=>node.value)==="300");
+ await page.click(".overlay-options>summary");
  await page.evaluate(()=>{const label=[...document.querySelectorAll("label")].find(node=>node.textContent.trim()==="Possible next moves");const box=label.querySelector("input");if(!box.checked)box.click();});
  for(const task of ["push","insert"]){
   await page.select("#task",task);

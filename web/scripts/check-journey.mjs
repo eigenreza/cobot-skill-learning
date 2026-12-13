@@ -47,7 +47,9 @@ try{
  check("Small samples withhold intervals without discarding episode counts",await page.$$eval('.metric',nodes=>nodes.filter(n=>n.querySelector('strong').textContent==='Too few').length===2&&nodes.filter(n=>n.querySelector('strong').textContent==='Too few').every(n=>n.textContent.includes('Estimate withheld')&&!n.textContent.includes('95% interval'))));
  await open("play=0&backend=wasm");await ready();
  check("Episode resets are immediately visible without scrolling controls",await page.$eval('.reset-row',n=>{const box=n.getBoundingClientRect(),panel=n.parentElement.getBoundingClientRect();return box.top>=panel.top&&box.bottom<=panel.bottom;}));
+ await page.click('#timing-options>summary');
  await page.select('#scheme','switch');check("Execution explanation follows its selector",await page.$eval('#execution-help',n=>n.textContent.includes('time-aligned')));
+ await page.click('#safety-options>summary');
  await page.select('#safety','Path');check("Safety explanation follows its selector",await page.$eval('#safety-help',n=>n.textContent.includes('requested direction')));
  const axe=await readFile(require.resolve("axe-core/axe.min.js"),"utf8");
  for(const width of [320,375,700,768,1366]){

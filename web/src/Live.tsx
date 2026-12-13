@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState} from "react";
-import {Experiments} from "./Guide";
+import {useEffect,useRef,useState,type ReactNode} from "react";
+import {Experiments,WorkspaceStarts,experiments} from "./Guide";
 
 import type {Physics} from "./physics";
 
@@ -17,10 +17,17 @@ import {taskProgress,statusIcons,canShowDoubt,guideDismissed,dismissGuide,browse
 
 
 type ModelInfo={file:string;bytes:number;sha256:string;horizon:number;execute:number;practice_episodes?:number;practice_budget?:number;practice_method?:string;noise_std?:number;demonstrations?:number};
+function ControlGroup({id,label,value,reveal=false,children}:{id:string;label:string;value:string;reveal?:boolean;children:ReactNode}){
+  const [open,setOpen]=useState(reveal);
+  useEffect(()=>{if(reveal)setOpen(true);},[reveal]);
+  return <details id={id} className="control-group" open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary><span>{label}</span><small>{value}</small></summary><div className="control-group-content">{children}</div></details>;
+}
+
 function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setTask:(x:string)=>void;policy:string;setPolicy:(x:string)=>void;available:Record<string,ModelInfo>}) {
 
   const host=useRef<HTMLDivElement>(null);
   const parameters=new URLSearchParams(location.search);
+  const experiment=experiments.find(item=>item.id===parameters.get("experiment")&&item.task===task&&item.policy===policy);
 
   const runtime=useRef<{physics:Physics;scene:RobotScene;policy?:BrowserPolicy;rtc?:BrowserPolicy;density?:BrowserPolicy}|undefined>(undefined);
 
@@ -220,9 +227,11 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
   return <>
 
-    <div className="page-intro"><div><p className="eyebrow">LEARNED MANIPULATION</p><h1>A skill you can interrupt.</h1></div>
+    <div className="page-intro"><div><p className="eyebrow">LEARNED MANIPULATION</p><h1>{experiment?.title??"A skill you can interrupt."}</h1></div>
 
-    <p>A frozen policy controls this simulated arm on your device. {task==="insert"?"Drag the hole fixture to move the goal":"Drag the blue T to change the task"}, push the arm with Shift + drag, or move the person. <a href="?view=how">About: what to try and how to read it</a></p></div>
+    <p>{experiment?experiment.prompt:<>A frozen policy controls this simulated arm on your device. {task==="insert"?"Drag the hole fixture to move the goal":"Drag the blue T to change the task"}, push the arm with Shift + drag, or move the person.</>} <a href="?view=how">About: what to try and how to read it</a></p></div>
+
+    <WorkspaceStarts active={experiment}/>
 
     <div className="workspace">
 
@@ -236,14 +245,14 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
           <div className={`task-progress${readout.success?" done":""}`} aria-label="Task progress"><span>{readout.progress}</span><small>{readout.progressDetail}</small></div>
           {!humanInteracted&&readout.humanVisible&&<div className="human-label" style={{left:readout.humanX,top:readout.humanY}}>Person's arm, drag it <span aria-hidden="true">↗</span></div>}
           {guideOpen&&task!=="insert"&&<aside className="scene-guide" aria-label="First visit guide">
-            <ol><li>Watch the arm push the T onto the green target.</li><li>Drag the T somewhere else.</li><li>Drag the person's arm into its way and turn on the Barrier safety filter.</li></ol>
+            <ol><li>Watch the arm push the T onto the green target.</li><li>Drag the T somewhere else.</li><li>Drag the person's arm into its way. Open Safety filter and choose Barrier.</li></ol>
             <button onClick={()=>{dismissGuide(browserStorage());setGuideOpen(false);}}>Got it</button>
           </aside>}
         </>}
 
         {(loading||error)&&<div className="workspace-loading" role="status">{error?<><p>{error}</p><button onClick={()=>setAttempt(value=>value+1)}>Retry workspace</button><button onClick={()=>location.reload()}>Reload page</button></>:<><div className="loading-symbol"/>{loading}</>}</div>}
 
-        <div className="scene-tools"><button disabled={!!loading||!!error} onClick={()=>setPlaying(!playing)} aria-label={playing?"Pause simulation":"Play simulation"}>{playing?"Pause":"Play"}</button><button onClick={()=>runtime.current?.scene.resetView()}>Reset view</button><button onClick={()=>runtime.current?.scene.resetView(true)}>Top view</button></div>
+        <div className="scene-tools"><button onClick={()=>runtime.current?.scene.resetView()}>Reset view</button><button onClick={()=>runtime.current?.scene.resetView(true)}>Top view</button></div>
 
         <div className="scene-caption">Drag an object to change the task. Drag the background to orbit.</div>
 
@@ -260,8 +269,8 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
       <aside className="control-panel" aria-label="Simulation controls">
 
-        <div className="panel-heading"><h2>Try it yourself</h2><span>STATE INPUT</span></div>
-        <div className="reset-row"><button onClick={()=>reset()}>Reset episode</button><button onClick={()=>reset(true)}>Random start</button></div>
+        <div className="panel-heading"><h2>Try it yourself</h2><button className="play-control" disabled={!!loading||!!error} onClick={()=>setPlaying(!playing)} aria-label={playing?"Pause simulation":"Play simulation"}>{playing?"Pause":"Play"}</button></div>
+        <div className="reset-row"><button onClick={()=>reset()} title="Restore the standard pose without changing your settings">Reset episode</button><button onClick={()=>reset(true)} title="Try another pose with the same settings">Random start</button></div>
 
         <label htmlFor="task">Task</label><select id="task" value={task} onChange={e=>{const v=e.target.value;setTask(v);setPolicy(v==="push"?"act":"flow");if(v==="push"&&scheme==="rtc")setScheme("wait");if(v==="shared")setSafety("Barrier");}}><option value="push">Push the T</option><option value="insert">Insert the peg</option><option value="shared">Shared space</option></select>
 
@@ -273,6 +282,7 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
         <p id="policy-help" className="control-help">{({bc:"Baseline predicts one command at a time.",act:"ACT predicts a chunk of future actions from demonstrations.",flow:"Flow generates action chunks from sampled noise.","flow-long":"Flow predicts longer chunks to keep more commands queued.","flow-noisy":"Flow learned from recovery demonstrations collected with perturbed expert commands.",student:"One-step generates a chunk in one network call, learned from Flow.",practiced:"Practiced uses the checkpoint selected after offline practice."} as Record<string,string>)[policy]} <a href="?view=how#policies">Policy guide</a> · <a href="?view=how#controls">Controls explained</a></p>
 
+        <ControlGroup id="timing-options" label="Timing" value={`${delay} ms · ${{wait:"Wait",switch:"Switch",rtc:"Real-time",ensemble:"Ensemble"}[scheme]}`} reveal={delay>0||scheme!=="wait"}>
         <div className="range-heading"><label htmlFor="delay">Inference delay</label><output htmlFor="delay">{delay} ms</output></div>
 
         <input id="delay" aria-describedby="delay-help" type="range" min="0" max="300" step="25" value={delay} onChange={e=>setDelay(Number(e.target.value))}/>
@@ -281,17 +291,24 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
         <label htmlFor="scheme">Execution</label><select id="scheme" aria-describedby="execution-help" value={scheme} onChange={e=>setScheme(e.target.value as ExecutionScheme)}><option value="wait">Wait</option><option value="switch">Switch</option><option value="rtc" disabled={!["flow","flow-long","flow-noisy"].includes(policy)}>Real-time chunking{!["flow","flow-long","flow-noisy"].includes(policy)?" (requires Flow)":""}</option></select>
         <p id="execution-help" className="control-help">{scheme==="wait"?"Holds position while a new chunk is generated.":scheme==="switch"?"Uses queued commands, then switches to the new time-aligned chunk.":"Uses queued commands and conditions the new chunk on that motion."}</p>
 
-        <div className="panel-divider"/>
+        </ControlGroup>
+
+        <ControlGroup id="safety-options" label="Safety filter" value={safety==="Path"?"Along path":safety} reveal={safety!=="Off"}>
 
         <label htmlFor="safety">Safety filter</label><select id="safety" aria-describedby="safety-help" value={safety} onChange={e=>setSafety(e.target.value as SafetyMode)}><option>Off</option><option>Classic</option><option>Barrier</option><option value="Path">Along path</option></select>
         <p id="safety-help" className="control-help">{({Off:"Commands are unfiltered. The bubble alone does not enable protection.",Classic:"Slows the command as separation decreases.",Barrier:"Adjusts command speed and direction for separation.",Path:"Brakes along the requested direction; can redirect in an emergency."} as Record<string,string>)[safety]}</p>
 
+        </ControlGroup>
+
+        <ControlGroup id="monitor-options" label="Failure monitor" value={policy!=="flow"?"Requires Flow":monitor?"On":"Off"} reveal={policy==="flow"&&monitor}>
         <label className="check"><input type="checkbox" checked={policy==="flow"&&monitor} onChange={e=>setMonitor(e.target.checked)} disabled={policy!=="flow"}/>Failure monitor</label>
         {policy==="flow"&&<p className="control-help">A sustained alarm slows the arm, then a scripted helper takes over. The doubt gauge can stay visible with this intervention off.</p>}
 
         {policy!=="flow"&&<p className="feature-note">Doubt and the failure monitor need standard Flow.{!["flow-long","flow-noisy"].includes(policy)&&" Real-time chunking needs a Flow policy."}<br/><button onClick={()=>{setDoubt(true);setPolicy("flow");}}>Show doubt (switch to Flow)</button></p>}
 
-        <details className="overlay-options" open><summary>Show on the scene</summary>
+        </ControlGroup>
+
+        <details className="overlay-options"><summary>Show on the scene</summary>
 
           <label className="check"><input type="checkbox" checked={paths} onChange={e=>setPaths(e.target.checked)}/>Possible next moves</label>
 
