@@ -55,13 +55,13 @@ try{
  await page.evaluate(()=>{const label=[...document.querySelectorAll("label")].find(node=>node.textContent.trim()==="Possible next moves");const box=label.querySelector("input");if(!box.checked)box.click();});
  for(const task of ["push","insert"]){
   await page.select("#task",task);
-  for(const family of ["bc","act","flow","flow-long","student","practiced"]){
+  for(const family of ["bc","act","flow","flow-long","flow-noisy","student","practiced"]){
    if(!await page.$(`#policy option[value='${family}']`))continue;
    const enabled=await page.$eval(`#policy option[value='${family}']`,node=>!node.disabled);if(!enabled)continue;
    await page.select("#policy",family);await page.waitForFunction((task,family)=>document.querySelector("canvas")?.dataset.task===task&&document.querySelector("canvas")?.dataset.policy===family,{timeout:60000},task,family);
    await page.waitForFunction(()=>Number(document.querySelector("canvas")?.dataset.steps)>3,{timeout:60000});
    const deterministicPractice=family==="practiced"&&models[task][family].practice_method==="Noise-space SAC";
-   const expectedPaths=!deterministicPractice&&["flow","flow-long","student","practiced"].includes(family)?4:1;
+   const expectedPaths=!deterministicPractice&&["flow","flow-long","flow-noisy","student","practiced"].includes(family)?4:1;
    await page.waitForFunction(count=>Number(document.querySelector("canvas")?.dataset.pathCount)===count,{timeout:30000},expectedPaths);
    checked(`${task} ${family} draws ${expectedPaths} predicted paths`,true);
    checked(`${task} ${family} controls physics`,true);

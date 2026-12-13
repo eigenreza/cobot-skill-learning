@@ -41,3 +41,49 @@ Pinned Python and JavaScript dependencies describe the measured software. The pu
 Local audit and verification commands accept external exclude files through `--exclude-file`. CI checks a public checkout and needs no local exclusions.
 
 Changing a covered file invalidates that inventory. The signature supplies integrity evidence for the audited tree, while the executable tests verify its behavior. See [reproduction](reproduce.md) for the commands and [third-party notices](../THIRD_PARTY.md) for licenses.
+
+## Integer computation graph
+
+The integer-arithmetic study emulates every network operation after input quantization with integer values. This follows the arithmetic boundary in [quantized continuous controllers](references.md#integer-controllers). It is separate from ONNX Runtime's quantize/dequantize comparison. The models are two-step Flow for insertion and ACT for pushing.
+
+Training histories set activation ranges. Weights use symmetric per-output-channel scales for linear layers; other learned tensors use one scale. The sweep packs weights into eight, six or four bits. Activations are clamped to signed eight-bit ranges, while softmax probabilities use an unsigned eight-bit range. Matrix products accumulate in 64-bit integers. Fixed integer multipliers rescale their outputs, with overflow checks before multiplication. The emulator does not claim that this accumulator width is necessary on other hardware.
+
+SiLU and GELU use lookup tables indexed by quantized input. Softmax subtracts the largest score, looks up integer exponentials, and normalizes with integer division. Layer normalization uses integer centering, an integer square root and integer division. Biases and nonlinear lookup tables are included in the separate buffer-memory count. Flow computes its observation features once and reuses them in both velocity evaluations.
+
+Let a layer contain $n$ quantized values $q_i$ with input scale $a$. Define $c_i=nq_i-\sum_jq_j$. The normalization denominator is the integer square root of $n\sum_i c_i^2+\epsilon n^4/a^2$, with the constant term rounded during compilation. Dividing $nc_i$ by this denominator approximates the normalized value before its learned scale and bias. Tests compare this operation with floating-point layer normalization, including nearly constant inputs where $\epsilon$ matters.
+
+If four-bit post-training quantization misses the declared validation margin, one fixed refinement fits the frozen float model's actions on training histories. Quantized weights and activations appear in its forward computation, while a straight-through gradient supplies derivatives. Activation ranges remain frozen. The refined weights are compiled back to the integer graph before evaluation. No evaluation episode changes calibration, refinement or precision selection.
+
+Only observation normalization, input quantization and final action conversion use floating-point arithmetic at the environment boundary. Packed weight storage and multiply-accumulates describe the emulated inference graph. They do not measure hardware synthesis, accelerator resources or accelerator timing.
+
+## Integer-arithmetic emulation
+
+<!-- integer-results:start -->
+| Policy / task | Weight bits | Refinement | Validation completion |
+|---|---:|---|---:|
+| FLOW / insert | Float | No | 98.9% |
+| FLOW / insert | 8 | No | 78.9% |
+| FLOW / insert | 6 | No | 67.8% |
+| FLOW / insert | 4 | No | 54.4% |
+| FLOW / insert | 4 | Yes | 84.4% |
+| ACT / push | Float | No | 92.2% |
+| ACT / push | 8 | No | 93.3% |
+| ACT / push | 6 | No | 92.2% |
+| ACT / push | 4 | No | 76.7% |
+| ACT / push | 4 | Yes | 95.6% |
+
+Validation selects the lowest integer weight precision within two percentage points of float. One fixed quantization-aware refinement is tried only when four-bit post-training quantization misses that margin.
+
+| Policy / task | Selected weight bits | Within validation margin | Float completion | Integer completion | Paired change | Packed weights (kB) | Other typed buffers (kB) | Multiply-accumulates per chunk |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| FLOW / insert | 4 | No | 99.0% [97.3, 100.0] | 85.0% [78.7, 90.7] | -14.0 pp [-20.3, -8.7] | 68.352 | 32.488 | 225792 |
+| ACT / push | 4 | Yes | 91.0% [87.0, 94.3] | 91.7% [88.3, 95.0] | 0.7 pp [-3.3, 4.3] | 93.024 | 59.232 | 1075712 |
+
+Frozen estimates use three training seeds, 100 paired episodes per seed and hierarchical 95% intervals. All intermediate activations have eight-bit ranges. This is integer-arithmetic emulation on CPU, without hardware synthesis or accelerator timing.
+
+A kB is 1,000 bytes. Weight storage is the packed payload. Other typed buffers include biases, integer rescaling coefficients, lookup tables, constants and input normalization. Archive/text overhead and temporary emulator arrays are excluded. Multiply-accumulates count dense and attention matrix products; scalar rescaling, normalization and lookups are excluded. If no precision meets the validation margin, the selected integer is a reported comparison and float remains the retained policy.
+
+The fixed refinement used 6 training runs and 766.9 seconds of timed updates on Intel Core i7-1165G7, two single-thread CPU workers. Post-training calibration uses training histories only.
+
+![Selected integer-arithmetic comparison](../results/figures/integer-arithmetic.png)
+<!-- integer-results:end -->

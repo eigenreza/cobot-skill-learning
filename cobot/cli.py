@@ -80,16 +80,53 @@ def main():
     matrix = sub.add_parser("train-matrix")
     matrix.add_argument("--config", type=Path, default=Path("configs/training_matrix.json"))
     matrix.add_argument("--max-hours", type=float, default=10)
-    noise_export = sub.add_parser("export-noise-actor")
-    noise_export.add_argument("checkpoint", type=Path)
-    noise_export.add_argument("output", type=Path)
-    extension_collect = sub.add_parser("collect-extension")
-    extension_collect.add_argument("study", choices=["noise"])
-    extension_collect.add_argument("folder", type=Path)
+    camera_train = sub.add_parser("train-camera")
+    camera_train.add_argument("output", type=Path)
+    camera_train.add_argument("config", type=Path)
+    camera_train.add_argument("--seed", type=int, default=401)
+    camera_train.add_argument("--device", default="cuda")
+    camera_train.add_argument("--max-steps", type=int)
+    camera_eval = sub.add_parser("evaluate-camera")
+    camera_eval.add_argument("checkpoint", type=Path)
+    camera_eval.add_argument("output", type=Path)
+    camera_eval.add_argument("--split", choices=["validation", "evaluation"], default="validation")
+    camera_eval.add_argument("--episodes", type=int, default=30)
+    camera_eval.add_argument("--shift", type=float, default=0.)
+    camera_eval.add_argument("--device", default="cpu")
     path_results = sub.add_parser("collect-path-results")
     path_results.add_argument("folder", type=Path)
     extension_report = sub.add_parser("report-extensions")
     extension_report.add_argument("--check", action="store_true")
+    integer_calibration = sub.add_parser("calibrate-integer")
+    integer_calibration.add_argument("checkpoint", type=Path)
+    integer_calibration.add_argument("output", type=Path)
+    integer_calibration.add_argument("--samples", type=int, default=1024)
+    integer_refinement = sub.add_parser("refine-integer")
+    integer_refinement.add_argument("checkpoint", type=Path)
+    integer_refinement.add_argument("calibration", type=Path)
+    integer_refinement.add_argument("output", type=Path)
+    integer_refinement.add_argument("--device", default="cpu")
+    integer_eval = sub.add_parser("evaluate-integer")
+    integer_eval.add_argument("model", type=Path)
+    integer_eval.add_argument("metadata", type=Path)
+    integer_eval.add_argument("output", type=Path)
+    integer_eval.add_argument("--split", choices=["validation", "evaluation"], default="validation")
+    integer_eval.add_argument("--episodes", type=int, default=30)
+    noisy_data = sub.add_parser("noisy-data")
+    noisy_data.add_argument("noise_std", type=float)
+    noisy_data.add_argument("--count", type=int, default=200)
+    noisy_data.add_argument("--root", type=Path, default=Path("data/noisy"))
+    noise_train = sub.add_parser("practice-noise")
+    noise_train.add_argument("checkpoint", type=Path)
+    noise_train.add_argument("output", type=Path)
+    noise_train.add_argument("--config", type=Path, default=Path("configs/noise_practice.json"))
+    noise_train.add_argument("--episodes", type=int, default=2000)
+    noise_eval = sub.add_parser("evaluate-noise")
+    noise_eval.add_argument("checkpoint", type=Path)
+    noise_eval.add_argument("output", type=Path)
+    noise_eval.add_argument("--split", choices=["validation", "evaluation"], default="validation")
+    noise_eval.add_argument("--episodes", type=int, default=30)
+    noise_eval.add_argument("--record", action="store_true")
     path_eval = sub.add_parser("evaluate-path-safety")
     path_eval.add_argument("checkpoint", type=Path)
     path_eval.add_argument("output", type=Path)
@@ -193,17 +230,26 @@ def main():
     figure_parser = sub.add_parser("figures")
     figure_parser.add_argument("--check", action="store_true")
     sub.add_parser("export-browser")
+    noisy_live = sub.add_parser("stage-noisy-live")
+    noisy_live.add_argument("folder", type=Path)
     sub.add_parser("collect-results")
     study = sub.add_parser("study")
-    study.add_argument("name", choices=["safety", "noise"])
+    study.add_argument("name", choices=["safety", "noise", "noisy", "camera", "integer"])
     study.add_argument("--folder", type=Path)
     study.add_argument("--workers", type=int, default=3)
     study.add_argument("--device", default="cpu")
+    noise_export = sub.add_parser("export-noise-actor")
+    noise_export.add_argument("checkpoint", type=Path)
+    noise_export.add_argument("output", type=Path)
     extension_record = sub.add_parser("record-extension")
-    extension_record.add_argument("kind", choices=["path"])
+    extension_record.add_argument("kind", choices=["path", "camera", "noise"])
     extension_record.add_argument("checkpoint", type=Path)
     extension_record.add_argument("output", type=Path)
     extension_record.add_argument("--seed", type=int, default=30000)
+    extension_record.add_argument("--source-record", type=Path)
+    extension_collect = sub.add_parser("collect-extension")
+    extension_collect.add_argument("study", choices=["noise", "noisy", "camera", "integer"])
+    extension_collect.add_argument("folder", type=Path)
     report=sub.add_parser("report")
     report.add_argument("--check",action="store_true")
     sub.add_parser("safety-fixtures")
@@ -256,22 +302,31 @@ def main():
         from .experiments import train_matrix
         train_matrix(args.config, args.max_hours)
         return 0
+    if args.command == "train-camera":
+        from .camera_training import train_camera
+        train_camera(args.output, args.config, args.seed, args.device, args.max_steps)
+        return 0
+    if args.command == "evaluate-camera":
+        from .camera_training import evaluate_camera
+        evaluate_camera(args.checkpoint, args.output, args.split, args.episodes, args.shift, args.device)
+        return 0
     if args.command == "record-extension":
         from .extension_recording import record_extension
-        record_extension(args.kind, args.checkpoint, args.output, args.seed)
+        record_extension(args.kind, args.checkpoint, args.output, args.seed, args.source_record)
+        return 0
+    if args.command == "export-noise-actor":
+        from .noise_export import export_noise_actor
+        print(json.dumps(export_noise_actor(args.checkpoint, args.output)))
         return 0
     if args.command == "study":
         import importlib
         module = importlib.import_module(".study_" + args.name, __package__)
         module.execute(args.folder, args.workers, args.device)
         return 0
-    if args.command == "export-noise-actor":
-        from .noise_export import export_noise_actor
-        print(json.dumps(export_noise_actor(args.checkpoint, args.output)))
-        return 0
     if args.command == "collect-extension":
-        from .extension_collect import collect_noise_study
-        print(json.dumps(collect_noise_study(args.folder)))
+        from .extension_collect import collect_noise_study, collect_noisy_study, collect_camera_study, collect_integer_study
+        functions = {"noise": collect_noise_study, "noisy": collect_noisy_study, "camera": collect_camera_study, "integer": collect_integer_study}
+        print(json.dumps(functions[args.study](args.folder)))
         return 0
     if args.command == "collect-path-results":
         from .extension_reporting import collect_path_study
@@ -280,6 +335,30 @@ def main():
     if args.command == "report-extensions":
         from .extension_reporting import render_extensions
         render_extensions(check=args.check)
+        return 0
+    if args.command == "calibrate-integer":
+        from .integer_study import calibrate_integer
+        calibrate_integer(args.checkpoint, args.output, args.samples)
+        return 0
+    if args.command == "refine-integer":
+        from .integer_study import refine_integer
+        refine_integer(args.checkpoint, args.calibration, args.output, device=args.device)
+        return 0
+    if args.command == "evaluate-integer":
+        from .integer_study import evaluate_integer
+        evaluate_integer(args.model, args.metadata, args.output, args.split, args.episodes)
+        return 0
+    if args.command == "noisy-data":
+        from .noisy_experts import generate_noisy_experts
+        generate_noisy_experts(args.noise_std, args.count, args.root)
+        return 0
+    if args.command == "practice-noise":
+        from .noise_practice import noise_practice
+        noise_practice(args.checkpoint, args.output, args.config, args.episodes)
+        return 0
+    if args.command == "evaluate-noise":
+        from .noise_practice import evaluate_noise_practice
+        evaluate_noise_practice(args.checkpoint, args.output, args.split, args.episodes, args.record)
         return 0
     if args.command == "evaluate-path-safety":
         from .path_safety import evaluate_path_safety
@@ -354,6 +433,10 @@ def main():
     if args.command == "time-solvers":
         from .latency import time_solvers
         time_solvers(args.checkpoint,args.output,args.calls,args.load)
+        return 0
+    if args.command == "stage-noisy-live":
+        from .noisy_promotion import stage_noisy_live
+        print(json.dumps(stage_noisy_live(args.folder)))
         return 0
     if args.command == "export-browser":
         from .site_assets import export_browser_models

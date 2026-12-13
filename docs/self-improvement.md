@@ -32,7 +32,7 @@ Soft actor-critic learns from stored transitions. Two value networks estimate th
 
 Each transition executes the same prefix of a Flow chunk as the base policy. The reward and finite-episode terminal rule are the residual study's rules. Warm-up episodes count toward the practice budget. The replay buffer, optimizer state and random-number state are saved for exact recovery.
 
-At each budget, validation chooses one checkpoint budget across all training seeds. Ties favor the earlier checkpoint. The base sampler is an eligible choice. Frozen evaluation uses the learned actor's mean; budget zero retains the original Gaussian sampler. Each selected checkpoint is evaluated once, even if several budgets select it. Insertion has no headroom for this study, so noise-space practice is measured on pushing only.
+At each budget, validation chooses one checkpoint budget across all training seeds. Ties favor the earlier checkpoint. The base sampler is an eligible choice. Frozen evaluation uses the learned actor's mean; budget zero retains the original Gaussian sampler. Each selected checkpoint is evaluated once, even if several budgets select it. Noise-space practice is evaluated on pushing.
 
 ## Asking for corrections
 
@@ -53,7 +53,7 @@ All methods retain checkpoints at fixed episode budgets. Their complete curves a
 ## Practice in input noise
 
 <!-- noise-results:start -->
-Validation retained the original Flow sampler at every budget. The curve reuses its single frozen evaluation; no trained noise actor replaced it.
+Checkpoint zero denotes the original Flow sampler. Repeated checkpoint selections share one frozen evaluation.
 
 | Practice budget per seed | Selected checkpoint, episodes | Completion | Paired change from base |
 |---:|---:|---:|---:|
@@ -66,7 +66,7 @@ Validation retained the original Flow sampler at every budget. The curve reuses 
 
 All intervals are hierarchical 95% intervals across three training seeds and 100 evaluation episodes per seed. Budgets that select the same checkpoint share one frozen evaluation.
 
-The retained training sequences contain 6000 episodes in total and 73882.2 simulated seconds. The frozen base weights stayed unchanged. Insertion has no useful headroom for this practice study and is not run.
+The retained training sequences contain 6000 episodes in total and 73882.2 simulated seconds. The frozen base weights stayed unchanged. This practice study evaluates pushing.
 
 Recovery recomputed 37 completed episodes and at most 3 partial episodes outside those retained sequences. Discarded-work duration was not recorded.
 

@@ -13,11 +13,12 @@ def spawned_folder():
     return str(study_safety.BASE)
 
 
-@pytest.mark.parametrize("name", ["safety", "noise"])
+@pytest.mark.parametrize("name", ["safety", "noise", "noisy", "camera", "integer"])
 def test_study_entry_preserves_stage_runner(name, monkeypatch, tmp_path):
     module = importlib.import_module("cobot.study_" + name)
     stage_runner = module.run
     monkeypatch.setattr(module, "initialize", lambda folder: None)
+    monkeypatch.setattr(module, "SEEDS", [], raising=False)
     monkeypatch.setattr(module, "main", lambda: (str(module.BASE), module.WORKERS, module.DEVICE))
     for key in ["BASE", "WORKERS", "DEVICE"]:
         monkeypatch.setattr(module, key, getattr(module, key))

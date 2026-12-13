@@ -55,3 +55,88 @@ def collect_noise_study(folder, root=Path("results")):
     document["hardware"] = "Intel Core i7-1165G7, three single-thread CPU workers"
     write_json(Path(root) / "extensions/noise-practice.json", document)
     return {split: len(document[split]) for split in ["validation", "evaluation"]}
+
+
+def collect_noisy_study(folder, root=Path("results")):
+    folder, selection, document = begin(folder, "noisy-experts")
+    document["selection"] = selection["choices"]
+    document["training_runs"] = []
+    import torch
+    config = read_json("configs/noisy_experts.json")
+    for level in config["noise_standard_deviations"]:
+        for count in config["counts"]:
+            for seed in SEEDS:
+                training = folder / "training" / f"{level}-{count}-{seed}"
+                path = training / "last.pt"
+                checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+                document["training_runs"].append({"noise_std": level, **read_json(training / "metrics.json"),
+                    "checkpoint_sha256": digest(path), "data_manifest_sha256": checkpoint["data_manifest_sha256"],
+                    "training_code_sha256": checkpoint["training_code_sha256"], "optimizer": checkpoint["optimizer_config"]})
+    document["datasets"] = []
+    for level in read_json("configs/noisy_experts.json")["noise_standard_deviations"]:
+        data = folder / "data" / str(level) / "push"
+        document["datasets"].append({"noise_std": level, "manifest": read_json(data / "manifest.json"),
+                                      "attempts": read_json(data / "attempts.json")["attempts"]})
+    for split in ["validation", "evaluation"]:
+        for item in read_json(folder / (split + "-plan.json"))["conditions"]:
+            path = item.get("reuse", item["output"])
+            if item.get("mode"):
+                settings = read_json(path)["settings"]
+            else:
+                settings = {"split": split, "episodes": item["episodes"], "perturbation": item["perturbation"], "steps": 8, "execute": 4}
+            settings = {**settings, "noise_std": item["noise_std"], "count": item["count"],
+                        "source": item["group"], "condition": item["condition_key"]}
+            group = f"{item['group']}-{item['noise_std']}-{item['count']}-{item['condition_key']}"
+            add(document, split, path, group, settings)
+    write_json(Path(root) / "extensions/noisy-experts.json", document)
+    return {split: len(document[split]) for split in ["validation", "evaluation"]}
+
+
+def collect_camera_study(folder, root=Path("results")):
+    folder, selection, document = begin(folder, "camera-recipe")
+    document["selection"] = {"epoch": selection["epoch"]}
+    document["budget"] = read_json("configs/camera_budget.json")
+    document["training_runs"] = []
+    for seed in SEEDS:
+        run = read_json(folder / "training" / str(seed) / "metrics.json")
+        document["training_runs"].append(run)
+    for split in ["validation", "evaluation"]:
+        for item in read_json(folder / (split + "-plan.json"))["conditions"]:
+            source = "original" if item.get("original") else "reference"
+            settings = {"split": split, "episodes": 30 if split == "validation" else 100,
+                        "source": source, "camera_shift_m": item["shift"], "epoch": item.get("epoch"), "steps": 8, "execute": 4}
+            group = f"{source}-{item.get('epoch')}-{item['shift']}"
+            add(document, split, item["args"]["output"], group, settings)
+    for seed in SEEDS:
+        add(document, "evaluation", Path(root) / f"episodes/image-trainable/push-{seed}.json", "original-None-0",
+            {"split": "evaluation", "episodes": 100, "source": "original", "camera_shift_m": 0, "epoch": None, "steps": 8, "execute": 4})
+    write_json(Path(root) / "extensions/camera-recipe.json", document)
+    return {split: len(document[split]) for split in ["validation", "evaluation"]}
+
+
+def collect_integer_study(folder, root=Path("results")):
+    folder, selection, document = begin(folder, "integer-arithmetic")
+    document["selection"] = selection["choices"]
+    document["calibrations"] = []
+    document["refinement_runs"] = [read_json(path) for path in sorted((folder / "refinement").glob("*/metrics.json"))]
+    document["hardware"] = "Intel Core i7-1165G7, two single-thread CPU workers"
+    for model in read_json("configs/integer_arithmetic.json")["models"]:
+        for seed in SEEDS:
+            document["calibrations"].append(read_json(folder / "calibration" / f"{model['task']}-{model['family']}-{seed}" / "calibration.json"))
+    for split in ["validation", "evaluation"]:
+        for item in read_json(folder / (split + "-plan.json"))["conditions"]:
+            raw = read_json(item["args"]["output"])
+            settings = {"split": split, "episodes": 30 if split == "validation" else 100,
+                        "weight_bits": item["bits"], "refinement": item["refined"],
+                        "steps": 2 if item["family"] == "flow" else 8, "execute": 4}
+            group = f"{item['task']}-{item['family']}-{item['bits']}-{item['refined']}"
+            add(document, split, item["args"]["output"], group, settings, {"precision": raw.get("precision")})
+    for model in read_json("configs/integer_arithmetic.json")["models"]:
+        task, family = model["task"], model["family"]
+        for seed in SEEDS:
+            relative = f"episodes/solver/insert-state-flow-50-{seed}-euler-2.json" if family == "flow" else f"episodes/main/push/state-act-50-{seed}.json"
+            add(document, "evaluation", Path(root) / relative, f"{task}-{family}-0-False",
+                {"split": "evaluation", "episodes": 100, "weight_bits": 0, "refinement": False,
+                 "steps": model["solver_steps"], "execute": 4}, {"precision": None})
+    write_json(Path(root) / "extensions/integer-arithmetic.json", document)
+    return {split: len(document[split]) for split in ["validation", "evaluation"]}

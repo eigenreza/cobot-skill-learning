@@ -12,6 +12,8 @@ def selected_settings():
 
 
 def browser_checkpoint(task, family):
+    if family == "flow-noisy":
+        return Path(f"checkpoints/studies/noisy-experts/{task}-401/last.pt")
     if family == "practiced":
         noise = selected_settings().get("noise_practice", {}).get(task, {})
         if noise.get("promote"):
@@ -42,7 +44,7 @@ def model_manifest():
     result = {}
     for task in ["push", "insert"]:
         result[task] = {}
-        for family in ["bc", "act", "flow", "flow-long", "student", "practiced"]:
+        for family in ["bc", "act", "flow", "flow-long", "flow-noisy", "student", "practiced"]:
             file = folder/f"{task}-{family}.onnx"
             if not file.exists():
                 continue
@@ -53,6 +55,11 @@ def model_manifest():
             result[task][family] = {"file": file.name, "bytes": file.stat().st_size, "sha256": digest,
                                     "checkpoint_sha256": metadata.get("checkpoint_sha256"),
                                     "horizon": metadata.get("training", {}).get("horizon", 8), "execute": 4}
+            if family == "flow-noisy":
+                promotion = read_json("configs/noisy_promotion.json")
+                if promotion["checkpoint_sha256"] != metadata.get("checkpoint_sha256"):
+                    raise ValueError("Noisy browser model differs from its promotion record.")
+                result[task][family].update(noise_std=promotion["noise_std"], demonstrations=promotion["count"])
             if family == "practiced":
                 result[task][family]["practice_episodes"] = metadata.get("practice_episodes")
                 result[task][family]["practice_budget"] = metadata.get("practice_budget", selected_settings().get("practice", {}).get(task, {}).get("training_episodes", 200))
@@ -69,7 +76,7 @@ def export_browser_models():
     seed_everything(7301)
     reports = {}
     for task in ["push", "insert"]:
-        for family in ["bc", "act", "flow", "flow-long", "student", "practiced"]:
+        for family in ["bc", "act", "flow", "flow-long", "flow-noisy", "student", "practiced"]:
             checkpoint = browser_checkpoint(task, family)
             if not checkpoint.exists():
                 continue
@@ -78,7 +85,7 @@ def export_browser_models():
             output = Path(f"web/public/models/{task}-{family}.onnx")
             digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
             metadata = read_json(output.with_suffix(".json")) if output.with_suffix(".json").exists() else {}
-            if family in {"flow", "flow-long"}:
+            if family in {"flow", "flow-long", "flow-noisy"}:
                 realtime = output.with_name(f"{task}-{family}-rtc.onnx")
                 details = read_json(realtime.with_suffix(".json")) if realtime.with_suffix(".json").exists() else {}
                 if not realtime.exists() or details.get("checkpoint_sha256") != digest:
@@ -154,7 +161,7 @@ def write_policy_fixtures():
                     samples.append({"noise": noise[0].tolist(), "actions": policy.sample(observation, noise)[0].tolist()})
                     previous = current
             models.append({"file": metadata["file"], "sha256": metadata["sha256"], "samples": samples})
-            if family in {"flow", "flow-long"}:
+            if family in {"flow", "flow-long", "flow-noisy"}:
                 from .execution import prefix_weights
                 from .realtime import RealtimePolicy
                 wrapper = RealtimePolicy(policy)
@@ -276,6 +283,8 @@ def check_site_assets(complete=False):
     expected = {(task, family) for task in ["push", "insert"] for family in ["bc", "act", "flow", "student", "practiced"]}
     if selected_settings().get("delay", {}).get("horizon", 8) != 8:
         expected.update((task, "flow-long") for task in ["push", "insert"])
+    if Path("configs/noisy_promotion.json").exists():
+        expected.add(("push", "flow-noisy"))
     actual = {(task, family) for task, entries in available.items() for family in entries}
     if complete and len(read_json("results/training.json")["runs"]) != len(read_json("configs/training_matrix.json")["runs"]):
         raise ValueError("The main training records are incomplete.")
@@ -296,7 +305,7 @@ def check_site_assets(complete=False):
     checked = {model["file"]: model["sha256"] for case in fixture["cases"] for model in case["models"]}
     expected_checks = {row["file"]: row["sha256"] for entries in available.values() for row in entries.values()}
     for task, entries in available.items():
-        for family in ["flow", "flow-long"]:
+        for family in ["flow", "flow-long", "flow-noisy"]:
             if family in entries:
                 name = f"{task}-{family}-rtc.onnx"
                 expected_checks[name] = read_json(folder/"models"/name.replace(".onnx", ".json"))["sha256"]

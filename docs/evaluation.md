@@ -104,3 +104,19 @@ All state-input policy families use the same frozen evaluation episodes. The thr
 <!-- variation:start -->
 ACT varies strongly across training seeds at 200 push trajectories (95% interval 28.7 to 83.3%), so data-count comparisons use the stated intervals.
 <!-- variation:end -->
+
+## Additional fixed studies
+
+Records in `results/extensions/` retain the validation choices and their frozen comparisons. These studies use the same training seeds and episode split as the main results. Validation uses a fixed prefix of the reserved validation seeds. Final settings use the full frozen evaluation set. The report recomputes every choice from validation records and rejects incomplete or mismatched episode groups.
+
+The path-filter study preserves the original completion and violation endpoints. Its secondary outcomes are violations while the tool moves faster than 1 cm/s and completion by 25 s. The extended endpoint continues the original episode. It does not replace the 15 s primary outcome. All original baseline episode outcomes must agree exactly with the existing records.
+
+The recovery-data study compares each selected noise level with the original policy at the same trajectory count. The camera study compares the spatial encoder with the trainable MobileNet condition at the same data count. Integer emulation uses the original two-step Flow insertion and ACT pushing endpoints. Existing identical frozen cells are reused. Missing conditions are evaluated once after validation selection.
+
+A paired interval for conditional task-time change includes only episodes successful under both compared settings. Nominal costs, failed validation margins and unfavorable perturbation outcomes remain in their study tables. A gain enters the headline results only when its paired interval excludes zero in the stated direction.
+
+## Recovery-data perturbations
+
+The noise-injected demonstration comparison covers both declared trajectory counts. The noise level maximizes average validation completion over nominal and predeclared perturbed conditions. Ties favor nominal completion, then the smaller noise level. Frozen evaluation includes ordinary conditions, every actuator-delay, state-noise, friction, mass and size setting, and both Barrier and Along-path safety cells. The [complete table](tasks-and-data.md#training-on-recoveries) retains every condition.
+
+The lead actuator-delay comparison delays executed commands after generation. It differs from the inference-delay scheduling study and the live inference-delay control. A live noisy-trained Flow option uses the fixed representative training seed and floating-point export after numerical checks. The initial Push policy changes only if a paired frozen comparison clearly favors the selected noisy model over ACT.

@@ -68,7 +68,7 @@ One-step students generate a chunk in one network call. Each is compared with it
 
 Speedups use matched PyTorch inputs on Intel Core i7-1165G7, with one CPU thread and 1000 timed calls per model. Their intervals describe repeated calls from one trained pair per task. Success intervals include all training seeds. Here pp means percentage points.
 
-Two solver steps already retain insertion success, so the student's speedup is not needed to retain task performance at this network size.
+The solver-call comparison evaluates integration steps without distilling a new policy. The student comparison instead measures a separately trained one-step model.
 <!-- student:end -->
 
 ## Computer vision
@@ -78,3 +78,51 @@ The vision encoder turns RGB pixels into spatial features. The image policy comb
 The trainable-encoder Flow policy uses two hundred trajectories. It begins with ten thousand frozen-feature policy updates, followed by sixteen thousand joint encoder and policy updates. Both frames of each observation receive the same random translation and brightness/contrast transform. Validation selects the refinement checkpoint. This comparison changes data count, update count and augmentation together, so it does not isolate the effect of training the encoder.
 
 See [evaluation](evaluation.md) for the fixed comparisons and uncertainty intervals. The live browser uses state-input policies. Camera-input policies appear in recorded rollouts.
+
+## Spatial encoder and long camera training
+
+The reference-encoder comparison uses the image recipe from [Diffusion Policy](references.md#diffusion-policy) with the Flow action head. ResNet-18 begins without pretrained weights. GroupNorm replaces batch normalization, so normalization does not depend on other images in the minibatch. A learned projection forms 32 feature maps. Spatial softmax turns each map into a probability distribution over image positions, and its expected coordinates supply 32 keypoints.
+
+Each sample contains the current and preceding image. One random crop offset is shared by both frames, reducing each 96-pixel image to 84 pixels. Evaluation uses the centered crop. The encoder combines the visual coordinates with normalized joint state and the preceding command. Its input excludes privileged object, goal and tool coordinates.
+
+Training shuffles all frames from 200 trajectories once per epoch. AdamW updates the encoder and Flow head together. A cosine learning-rate schedule follows warm-up, and an exponential moving average supplies evaluation weights. The numerical recipe is fixed in `configs/camera_recipe.json`. The common budget in `configs/camera_budget.json` is 2,000 epochs per seed, with checkpoints at 100, 500, 1,000 and 2,000 epochs. All seeds follow the same 2,000-epoch cosine schedule. Validation selects one epoch shared by all training seeds before nominal and camera-shift evaluation.
+
+Checkpoints retain the optimizer, image ordering, random generators and moving-average weights. Hardware and software segments are recorded when training continues on another device. Exact recovery is tested on the same device; floating-point results across GPU architectures need not be bitwise identical. Camera policies are shown through recorded rollouts.
+
+## Recovery data for Flow
+
+The action model, optimizer and update count stay fixed when Flow learns from [noise-injected expert trajectories](tasks-and-data.md#expert-corrections-under-command-noise). The difference is which states the training data covers. Clean expert labels at disturbed states teach corrective commands. This differs from noise-space practice, which learns a separate actor while keeping the original Flow generator frozen.
+
+## Spatial camera features
+
+<!-- camera-results:start -->
+Validation selected the checkpoint at 100 complete data epochs. Camera policies remain recorded rollouts only.
+
+| Checkpoint, epochs | Nominal validation completion |
+|---:|---:|
+| 100 | 2.2% |
+| 500 | 0.0% |
+| 1000 | 0.0% |
+| 2000 | 0.0% |
+
+These validation scores choose the checkpoint. The following frozen comparison uses 200 trajectories for both encoders.
+
+| Camera shift (m) | Trainable MobileNet completion | Reference-encoder completion | Paired change |
+|---:|---:|---:|---:|
+| 0 | 28.7% [22.0, 36.0] | 0.0% [0.0, 0.0] | -28.7 pp [-36.0, -22.0] |
+| 0.03 | 24.3% [19.0, 30.7] | 0.0% [0.0, 0.0] | -24.3 pp [-30.7, -19.0] |
+| 0.06 | 14.0% [7.7, 21.0] | 0.0% [0.0, 0.0] | -14.0 pp [-21.0, -7.7] |
+| 0.09 | 1.7% [0.0, 4.3] | 0.0% [0.0, 0.0] | -1.7 pp [-4.3, 0.0] |
+
+All frozen estimates have hierarchical 95% intervals across three training seeds and 100 paired episodes per seed. Encoder architecture, augmentation, initialization and training duration differ; this comparison does not isolate one of those changes.
+
+| Training seed | Complete epochs | Update attempts | Skipped updates | Timed training (s) | Hardware segments |
+|---:|---:|---:|---:|---:|---|
+| 401 | 2000 | 970000 | 441 | 74195.7 | NVIDIA GeForce GTX 1650 Ti with Max-Q Design / Tesla T4 |
+| 809 | 2000 | 970000 | 408 | 60254.2 | Tesla T4 |
+| 1601 | 2000 | 970000 | 399 | 60540.1 | Tesla T4 |
+
+Training durations sum synchronized update attempts and exclude environment setup. Automatic loss scaling can skip an update to avoid nonfinite gradients. Skipped attempts remain in the epoch and timing counts. Saved optimizer and random state continue across the listed hardware segments.
+
+![Camera-policy comparison under shifts](../results/figures/camera-recipe.png)
+<!-- camera-results:end -->

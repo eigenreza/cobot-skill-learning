@@ -88,7 +88,33 @@ foreach ($seed in 401, 809, 1601) {
 }
 ```
 
-Kaggle's free GPU notebooks can run the same package in an isolated Python 3.11 environment. GPU availability and quota depend on the account. Keep the pinned environment for direct comparisons, copy outputs before a session ends, and resume from checkpoints. The measured training results use the laptop environment identified in their records.
+Kaggle's free GPU notebooks can run the same package in an isolated Python 3.11 environment. GPU availability and quota depend on the account. Use the pinned environment for direct comparisons. Copy outputs before a session ends so that a later session can resume from a saved checkpoint. The original state-policy runs used the laptop environment identified in their records. The camera extension records its laptop and Kaggle training segments separately.
+
+## Further studies
+
+The `study` command runs a complete fixed protocol, including validation-only selection and its frozen evaluation. Run these commands in order after the main and supplementary checkpoints exist:
+
+```powershell
+./run.ps1 study safety --workers 3
+./run.ps1 collect-path-results runs/extensions/safety
+./run.ps1 study noise --workers 3
+./run.ps1 collect-extension noise runs/extensions/noise
+./run.ps1 study noisy --workers 3 --device cuda
+./run.ps1 collect-extension noisy runs/extensions/noisy
+./run.ps1 study camera --workers 3 --device cuda
+./run.ps1 collect-extension camera runs/extensions/camera
+./run.ps1 study integer --workers 2 --device cpu
+./run.ps1 collect-extension integer runs/extensions/integer
+./run.ps1 report
+```
+
+Safety, noise-space practice and integer arithmetic use CPU workers. Noisy-expert and camera training use the selected device, then CPU evaluation workers. Each command saves training checkpoints, completed episodes, the selection record and source hashes. Repeat the same command after interruption; changing a scientific setting requires a separate output folder. The noisy-expert safety cells read the completed safety study from the sibling `safety` folder. With `--folder`, preserve that relationship.
+
+The fixed settings are in `configs/path_safety.json`, `noise_practice.json`, `noisy_experts.json`, `camera_recipe.json`, `camera_budget.json` and `integer_arithmetic.json`. Noise-space practice spends 2,000 episodes per training seed. Camera training visits the complete data for 2,000 epochs per seed and selects one shared epoch from 100, 500, 1,000 and 2,000. All seeds follow the same 2,000-epoch cosine learning-rate schedule.
+
+These are substantial training runs. Time a small sample on the intended hardware first. The camera command uses one GPU sequentially. On a free GPU notebook, `train-camera` can instead train individual seeds with `--max-steps 970000` and resume from each saved optimizer, scaler, EMA and random state. Use `configs/camera_recipe.json` unchanged. All seeds must reach the identical cap before validation. Keep the same pinned software and transfer all checkpoint files before the session ends.
+
+Result collection retains training costs and every declared evaluation condition. `report` rebuilds the tables from the compact records without training or access to checkpoints. `audit-records --complete` requires all five studies.
 
 ## Export and native timing
 
@@ -128,7 +154,7 @@ The report, figure and timing-report commands use committed compact records. Tim
 
 The browser model manifest records each file's size and hash. Its practice entries also distinguish the spent budget from the selected checkpoint.
 
-`configs/recordings.json` specifies each illustrative episode, including its checkpoint, seed and selection rule. Record one with `record`, adding `--kind monitor --calibration` or `--kind safety --mode barrier` as specified. The recorder calls the same rollout functions as evaluation and captures a frame at each control step.
+`configs/recordings.json` specifies each illustrative episode, including its checkpoint, seed and selection rule. Record one with `record`, adding `--kind monitor --calibration` or `--kind safety --mode barrier` as specified. Standard recordings call the same rollout functions as evaluation and capture a frame at each control step. The camera extension instead replays its saved frozen action trace, using the procedure below.
 
 ```powershell
 ./run.ps1 record checkpoints/main/push/state-flow-50-401/last.pt web/public/media/push-flow-50.mp4 --seed 30000
@@ -193,3 +219,19 @@ The fixed study trains three noise actors, selects checkpoints on validation and
 ```
 
 `export-noise-actor` exports a selected actor without changing its frozen generator. The live practiced policy is replaced only when the paired success interval establishes an improvement.
+
+## Export the recovery-trained live option
+
+After the noisy-demonstration study is collected, stage its validation-selected model. Staging checks its frozen model hash and the paired promotion criterion. It uses the fixed representative training seed, without selecting a seed from evaluation outcomes.
+
+```powershell
+./run.ps1 stage-noisy-live runs/extensions/noisy
+./run.ps1 export-browser
+./run.ps1 policy-fixtures
+```
+
+The export adds the FP32 noisy-trained Flow graph and its real-time chunking variant. Existing model files retain their checkpoint identities. The calibrated failure monitor remains specific to ordinary Flow; its thresholds are not reused for the recovery-trained policy. Run the browser numerical checks and collect their result before generating the final report. The live option serves FP32, so it does not use the integer-arithmetic emulator.
+
+## Record the camera comparison
+
+For the selected camera epoch, use `record-extension camera` with the seed-401 epoch checkpoint and fixed episode seed 30000 in `configs/recordings.json`. Pass its raw frozen evaluation file with `--source-record runs/extensions/camera/evaluation/<epoch>-401-0.json`. The camera clip replays the commands saved during that evaluated episode. The complete tool path and primary outcome are checked against the frozen record. It makes no new policy predictions. Then `posters` extracts preview images.

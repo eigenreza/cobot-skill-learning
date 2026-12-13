@@ -138,10 +138,14 @@ def summarize_extensions(root=Path("results")):
     path = root / "extensions/path-safety.json"
     if path.exists():
         report["path_safety"] = summarize_path(read_json(path), root)
-    path = root / "extensions/noise-practice.json"
-    if path.exists():
-        from .extension_summaries import summarize_noise
-        report["noise_practice"] = summarize_noise(read_json(path), root)
+    from .extension_summaries import summarize_noise, summarize_noisy, summarize_camera, summarize_integer
+    for name, key, function in [("noise-practice", "noise_practice", summarize_noise),
+                                 ("noisy-experts", "noisy_experts", summarize_noisy),
+                                 ("camera-recipe", "camera_recipe", summarize_camera),
+                                 ("integer-arithmetic", "integer_arithmetic", summarize_integer)]:
+        path = root / "extensions" / (name + ".json")
+        if path.exists():
+            report[key] = function(read_json(path), root)
     return report
 
 
@@ -175,9 +179,12 @@ def render_extensions(root=Path("results"), check=False):
                 raise ValueError("Additional study summary differs from its records.")
         else:
             write_json(path, report)
-    from .extension_tables import noise_table
+    from .extension_tables import noise_table, noisy_table, camera_table, integer_table
     blocks = [("path_safety", "docs/safety.md", "path-results", "Direction-preserving comparison", render_path_tables),
-              ("noise_practice", "docs/self-improvement.md", "noise-results", "Practice in input noise", noise_table)]
+              ("noise_practice", "docs/self-improvement.md", "noise-results", "Practice in input noise", noise_table),
+              ("noisy_experts", "docs/tasks-and-data.md", "noisy-results", "Training on recoveries", noisy_table),
+              ("camera_recipe", "docs/generative-policies.md", "camera-results", "Spatial camera features", camera_table),
+              ("integer_arithmetic", "docs/deployment.md", "integer-results", "Integer-arithmetic emulation", integer_table)]
     for key, filename, block, heading, render in blocks:
         if key not in report:
             continue
@@ -201,7 +208,7 @@ def render_extensions(root=Path("results"), check=False):
 
 def audit_extensions(root=Path("results"), complete=False):
     report = summarize_extensions(root)
-    required = {"path_safety", "noise_practice"}
+    required = {"path_safety", "noise_practice", "noisy_experts", "camera_recipe", "integer_arithmetic"}
     if complete and set(report) != required:
         raise ValueError("Additional study records do not cover every fixed protocol.")
     return {"studies": sorted(report), "coverage": {key: value["coverage"] for key, value in report.items()}, "checked": True}

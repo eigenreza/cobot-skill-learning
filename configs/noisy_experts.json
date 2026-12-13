@@ -1,0 +1,60 @@
+{
+  "task": "push",
+  "family": "flow",
+  "counts": [
+    50,
+    200
+  ],
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "noise_standard_deviations": [
+    0.05,
+    0.15,
+    0.3
+  ],
+  "noise_units": "normalized Cartesian command",
+  "labels": "Expert intended command at the perturbed state; added noise is stored separately from training labels.",
+  "collection": "First 200 successful training-pool trajectories per noise level; 50 is a nested prefix. Report all attempts and discards.",
+  "training_steps": 10000,
+  "batch_size": 128,
+  "solver_steps": 8,
+  "execute": 4,
+  "validation_episodes_per_seed": 30,
+  "validation_conditions": [
+    {},
+    {
+      "actuator_delay_ms": 100
+    },
+    {
+      "state_noise_std_m": 0.005
+    },
+    {
+      "friction_multiplier": 0.5
+    },
+    {
+      "mass_multiplier": 1.5
+    },
+    {
+      "size_multiplier": 1.15
+    }
+  ],
+  "selection": "For each count, maximize mean validation success over the six conditions and three training seeds. Ties prefer nominal success, then smaller noise. Freeze before any evaluation.",
+  "evaluation_episodes_per_seed": 100,
+  "evaluation_axes": [
+    "actuator_delay_ms",
+    "state_noise_std_m",
+    "friction_multiplier",
+    "mass_multiplier",
+    "size_multiplier"
+  ],
+  "evaluation_safety_modes": [
+    "barrier",
+    "path"
+  ],
+  "safety_settings": "Unchanged barrier and validation-selected path settings from the safety study.",
+  "comparison": "Matched original Flow at each trajectory count; reuse existing frozen cells with matching checkpoint and settings, run absent cells once.",
+  "promotion": "No general robustness claim from one successful perturbation. Show all paired intervals, including nominal cost."
+}

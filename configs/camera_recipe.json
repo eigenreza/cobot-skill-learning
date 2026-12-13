@@ -1,0 +1,36 @@
+{
+  "count": 200,
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "batch_size": 64,
+  "epochs": 2000,
+  "checkpoint_epochs": [
+    100,
+    500,
+    1000,
+    2000
+  ],
+  "learning_rate": 0.0001,
+  "warmup_steps": 500,
+  "checkpoint_steps": 1000,
+  "mixed_precision": true,
+  "encoder": "ResNet-18 without pretrained weights; GroupNorm with16channels per group;32spatial-softmax keypoints",
+  "inputs": "Two consecutive96x96RGB frames with the same random84x84crop and17joint/command values per frame; center crops at evaluation",
+  "ema": "Power-law decay, inverse gamma1, power0.75, maximum0.9999",
+  "validation_episodes_per_seed": 30,
+  "evaluation_episodes_per_seed": 100,
+  "selection": "One epoch shared across all three training seeds; highest aggregate nominal validation success, ties fewer epochs; frozen before evaluation.",
+  "camera_shift_m": [
+    0,
+    0.03,
+    0.06,
+    0.09
+  ],
+  "solver_steps": 8,
+  "execute": 4,
+  "compute": "Free Kaggle GPUs within the measured available quota; continue any remaining updates on the laptop GPU, without waiting for quota renewal.",
+  "scope": "Recorded camera rollouts only; no live-browser camera inference."
+}

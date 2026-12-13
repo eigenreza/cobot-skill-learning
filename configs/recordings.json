@@ -206,6 +206,17 @@
       "kind": "path",
       "mode": "path",
       "selection": "Fixed evaluation seed 30000; validation-selected horizon and stop threshold."
+    },
+    {
+      "id": "push-camera-spatial-200",
+      "group": "camera-recipe",
+      "title": "Flow with spatial camera features, 200 demonstrations: timed out",
+      "task": "push",
+      "checkpoint": "runs/extensions/camera/training/401/epoch-100.pt",
+      "seed": 30000,
+      "kind": "camera",
+      "source_record": "runs/extensions/camera/evaluation/100-401-0.json",
+      "selection": "First frozen evaluation episode 30000 for training seed 401; replay of its saved evaluated commands."
     }
   ]
 }

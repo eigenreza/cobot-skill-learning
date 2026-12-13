@@ -1,6 +1,6 @@
 # cobot-skill-learning
 
-A simulated collaborative robot arm learns precise manipulation skills from a few dozen demonstrations and runs them in real time in your browser. A failure monitor and a separation filter make it aware of its own mistakes and of a person reaching into its workspace.
+A simulated collaborative robot arm learns precise manipulation skills from a few dozen demonstrations and runs them in real time in your browser. The study measures task success under changed data, delayed commands and shared-workspace constraints, with a calibrated failure monitor.
 
 **[Open the live workspace](https://eigenreza.github.io/cobot-skill-learning/)** · [About, controls and guided experiments](https://eigenreza.github.io/cobot-skill-learning/?view=how)
 
@@ -18,30 +18,22 @@ On a laptop, drag the task object, add inference delay or move a person into the
 | Small integer models | On deployment evaluation episodes, INT8 Flow completes 98.3% [96.3, 99.7] of insertions versus float 99.3% [98.0, 100.0] (paired difference -1.0 pp [-2.7, 0.7]), and 79.3% [73.0, 85.7] of pushes versus 75.3% [69.0, 81.3] (paired difference 4.0 pp [-2.7, 10.7]). |
 | Tolerance to delay | Insertion success stays within five percentage points of each scheme's own zero-delay level up to 300 ms [300, 300] with real-time chunking, versus 50 ms [0, 50] when waiting for each new chunk. |
 | Knowing when it is failing | The monitor flags 89.6% [80.7, 97.3] of failed pushes a median 7.4 s [5.8, 8.8] before timeout, with false alarms in 13.5% [7.5, 19.7] of successful episodes. |
-| Sharing the workspace with a person | The barrier filter reduces episodes with a separation violation from 81% [77, 86] to 3% [1, 6], while completion falls from 75% [70, 80] to 19% [13, 25] (classic speed scaling: 28% [22, 33] violations and 64% [56, 71] completion). |
-| Browser equals Python | The largest observed browser-to-Python action difference is 1.34e-06 across 16 live FP32 graphs in normalized action units. |
+| Sharing the workspace with a person | By 15 s, Barrier reduces any separation violation from 81.3% [76.7, 85.7] to 3.3% [1.3, 5.7]. Completion changes from 75.0% [69.7, 80.3] to 18.7% [12.7, 25.3]. Classic, Barrier and Along path each record 0.0% [0.0, 0.0] violations while moving, versus 81.3% [76.7, 85.7] without a filter. Remaining violations occur at tool speeds at or below 1 cm/s. This sampled tool-speed measure is not a continuous-motion guarantee. |
+| Recovery from noisy demonstrations | With 50 noise-injected demonstrations, Flow completes 91.7% [86.7, 95.7] of ordinary pushes (paired change 16.7 pp [11.3, 22.0] from original Flow). With 100 ms actuator delay, it completes 88.0% [83.0, 92.7] (paired change 47.3 pp [39.7, 56.0]). |
+| Browser equals Python | The largest observed browser-to-Python action difference is 1.34e-06 across 18 live FP32 graphs in normalized action units. |
 <!-- findings:end -->
 
 Intervals resample training seeds and episodes; paired differences preserve matching episodes. Latency intervals resample recorded calls on one CPU thread from one trained checkpoint. Here pp means percentage points. Browser parity is an observed maximum.
 
+The recovery-data comparison follows [Laskey et al., DART (CoRL 2017)](https://proceedings.mlr.press/v78/laskey17a.html). It is an ablation over fixed isotropic noise levels, not DART's iterative noise optimization.
+
 ## Reading the results
 
-The tables describe frozen simulation evaluations, not the episodes you happen to play in the browser. A trajectory is one successful expert demonstration; an evaluation episode is one task attempt. Training seeds identify independently trained models. Check the task, input type, demonstration count and execution settings before comparing studies.
+The tables report frozen simulation evaluations. A trajectory is one successful expert demonstration; an evaluation episode is one task attempt. Training seeds identify independently trained models. Compare the task, input type, demonstration count and execution settings alongside the estimates.
 
+Paired confidence intervals preserve matching episodes and quantify uncertainty in a difference. Conditional metrics include their eligible sample counts: detection uses failed episodes, false alarms use successful episodes, and lead time uses failures with an alarm. The [evaluation protocol](docs/evaluation.md) defines the sampling and measurement rules.
 
-- **Learning depends on the task.** ACT is the stronger Push policy in the compact table below; Diffusion and Flow are stronger on Insert. A larger demonstration set does not improve every trained model. Read the intervals and the per-seed outcomes alongside the mean.
-
-- **Fast generation is useful when skill is retained.** The solver and integer-model comparisons report paired accuracy differences as well as inference cost. An interval containing zero does not establish a gain or prove equivalence. Timed model calls on named hardware are distinct from browser rendering speed and the full control loop.
-
-- **Delay tolerance depends on scheduling.** The Speed study delays availability of a new action chunk and uses the long-horizon policy. Real-time chunking conditions generation on motion already queued. The actuator-delay sweep on Robustness delays executed commands and answers a different question.
-
-- **An alarm is fallible.** Detection uses failed episodes; false alarms use successful episodes. Lead time is measured only for failures with an alarm. The score measures calibrated novelty and disagreement, not a probability of failure.
-
-- **Separation and completion must be read together.** Along path mainly brakes in the requested direction, while Barrier can redirect it. The [safety results](https://eigenreza.github.io/cobot-skill-learning/?view=safety) retain the original endpoint beside moving-only violations and extended-time completion. Those secondary metrics answer different questions; none establishes certified safety.
-
-- **Practice did not establish a gain.** Validation selected the original policy at every noise-space budget, so those points reuse the same frozen evaluation. The live Practiced option belongs to the separate residual-practice study. A flat selected-policy curve does not mean every trained checkpoint behaved identically.
-
-Bracketed intervals describe uncertainty in the estimate across the declared sampling units. Paired comparisons preserve matching episodes. They are more informative about a difference than overlap between two separate intervals. Conditional metrics report their eligible sample counts; small samples are marked rather than treated as reliable estimates. The [evaluation protocol](docs/evaluation.md) gives the exact rules.
+The Speed study delays a new action chunk; the Robustness study delays executed commands. Timed model calls, browser frame rate and control rate are separate measurements. Practice and helper corrections occur offline. The live Practiced option uses residual practice; noise-space practice instead trains an actor over a frozen policy's input noise.
 
 ## The question
 
@@ -69,7 +61,7 @@ The browser runs MuJoCo WebAssembly and ONNX Runtime locally. It observes tool, 
 
 The monitor compares observation novelty and sampled action disagreement with calibrated thresholds. If enabled, a sustained alarm slows the arm and then hands the episode to a scripted helper. The separation filter modifies commands before physics executes them, under the [stated geometry, motion and tracking assumptions](docs/safety.md). A displayed bubble alone does not enable filtering. Proposed path lines show commands before contact and safety edits, rather than guaranteed trajectories.
 
-Residual practice, noise-space practice, helper corrections and one-step distillation are separate offline studies, not required stages of every policy. The live helper does not add training data or update weights. Camera-input policies are evaluated separately and shown in recorded rollouts; the live workspace uses state input and floating-point models.
+Recovery-data collection, residual practice, noise-space practice, helper corrections and one-step distillation are separate offline studies, not required stages of every policy. The live helper does not add training data or update weights. Camera-input policies are evaluated separately and shown in recorded rollouts; the live workspace uses state input and floating-point models.
 
 ## Explore the workspace
 
@@ -77,10 +69,10 @@ Start with the [About guide](https://eigenreza.github.io/cobot-skill-learning/?v
 
 | Try | Inspect | Interpret |
 |---|---|---|
-| Push with ACT; drag the T away from the green target | Position, angle, recovery and final status | A fixed learned policy can respond to a changed state; recovery is not guaranteed. |
+| Push with ACT; drag the T away from the green target | Position, angle, recovery and final status | The fixed policy replans from the changed state. Compare attempts with the frozen recovery-data results. |
 | Insert with Flow (long chunks); compare Wait, Switch and Real-time chunking at the same delay | Pauses and changes when a new chunk arrives | This illustrates scheduling. Use the frozen Speed curves to assess success across episodes. |
 | Shared space; move the forearm and compare filters | Separation, slowing, stopping and task progress | Distance protection and task completion are separate outcomes. A person can approach a stopped arm. |
-| Standard Flow with the failure monitor; perturb the object or arm | Doubt threshold, Unsure and Asking for help | The monitor can miss failures or raise false alarms. Recorded Doubt examples include both. |
+| Standard Flow with the failure monitor; perturb the object or arm | Doubt threshold, Unsure and Asking for help | Compare the threshold crossings with the recorded detection, false-alarm and lead-time measurements. |
 
 Drag the object to move the T or insertion fixture. Shift + drag applies a force to the robot. Drag the person's arm to move it. Drag the background to orbit, scroll to zoom, and use Top view or Reset view to orient yourself. With the scene focused, arrow keys move the object, Control + arrows move the person, and Shift + arrows apply a short force.
 
@@ -143,7 +135,7 @@ npm --prefix web run build
 npm --prefix web run preview
 ```
 
-Rebuild summaries from the small episode records with `sh run.sh report` or `./run.ps1 report`. Generate data, train models and repeat the evaluations using [the reproduction guide](docs/reproduce.md). Training uses a laptop GPU. CPU tests and result generation do not require a GPU. [Timing records](results/timing/summary.json) name the hardware and measurement conditions.
+Rebuild summaries from the small episode records with `sh run.sh report` or `./run.ps1 report`. Generate data, train models and repeat the evaluations using [the reproduction guide](docs/reproduce.md). Training uses a laptop GPU and free Kaggle GPUs. CPU tests and result generation do not require a GPU. [Timing records](results/timing/summary.json) name the hardware and measurement conditions.
 
 ## Tests
 
@@ -164,10 +156,6 @@ Web checks cover keyboard operation, reduced motion, phone layouts, accessibilit
 | `cpp/` | Fixed-rate ONNX Runtime control loop |
 | `docs/` | Methods, equations, references and reproduction |
 | `tests/` | Numerical and integration checks |
-
-## Limits and further work
-
-All results come from simulation with scripted experts; real-robot evaluation is further work. Camera-input policies and the one-step student are weaker than the state-input policies. Reinforcement-learning practice does not establish a gain. The separation filter's guarantee holds only under stated assumptions; it is not a certified safety function.
 
 ## License
 

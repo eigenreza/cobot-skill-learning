@@ -6,7 +6,7 @@
 
 ## Diffusion Policy
 
-- Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. The International Journal of Robotics Research, 2024. [arXiv:2303.04137](https://arxiv.org/abs/2303.04137). Used for conditional action generation and receding-horizon execution.
+- Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. The International Journal of Robotics Research, 2024. [arXiv:2303.04137](https://arxiv.org/abs/2303.04137). Used for conditional action generation, receding-horizon execution and the spatial camera encoder recipe.
 
 ## Flow matching
 
@@ -62,7 +62,7 @@
 The pinned package versions and licenses are listed in [Third-party software](../THIRD_PARTY.md). The dependency locks contain the complete installation set.
 
 - [MuJoCo](https://mujoco.readthedocs.io/) and its official JavaScript bindings provide simulation and browser physics. [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) supplies the Panda model.
-- [PyTorch](https://pytorch.org/docs/stable/index.html) provides tensor operations, training and automatic differentiation. [timm](https://huggingface.co/docs/timm/) supplies the MobileNetV3 encoder. The pretrained [model card](https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k) records its license and normalization.
+- [PyTorch](https://pytorch.org/docs/stable/index.html) provides tensor operations, training and automatic differentiation. Torchvision supplies ResNet-18 for the spatial camera encoder. [timm](https://huggingface.co/docs/timm/) supplies the MobileNetV3 encoder. The pretrained [model card](https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k) records its license and normalization.
 - [LeRobot dataset v3](https://huggingface.co/docs/lerobot/lerobot-dataset-v3) defines the trajectory format. Its writer and reader are used directly. Hugging Face Datasets, PyArrow and pandas handle the columnar records.
 - [ONNX](https://onnx.ai/) defines the exported computation graphs. [ONNX Runtime](https://onnxruntime.ai/docs/) executes them in Python, C++ and the browser. Its static quantization API produces the INT8 comparison.
 - [OSQP](https://osqp.org/docs/) solves the separation quadratic programs. NumPy and SciPy provide the numerical operations and independent optimization checks.
@@ -75,3 +75,12 @@ The pinned package versions and licenses are listed in [Third-party software](..
 - Andrew Wagenmaker, Yunchu Zhang, Mitsuhiko Nakamoto, Seohong Park, Waleed Yagoub, Anusha Nagabandi, Abhishek Gupta, Sergey Levine. Steering Your Diffusion Policy with Latent Space Reinforcement Learning. CoRL, Proceedings of Machine Learning Research 305:258-282, 2025. [Paper](https://proceedings.mlr.press/v305/wagenmaker25a.html). Used for online reinforcement learning in the bounded input-noise space of a frozen generative policy.
 
 - Tuomas Haarnoja, Aurick Zhou, Kristian Hartikainen, George Tucker, Sehoon Ha, Jie Tan, Vikash Kumar, Henry Zhu, Abhishek Gupta, Pieter Abbeel, Sergey Levine. Soft Actor-Critic Algorithms and Applications. arXiv:1812.05905, 2018. [Paper](https://arxiv.org/abs/1812.05905). Used for twin value networks, entropy-adjusted targets and automatic temperature tuning.
+
+## Noisy expert trajectories
+
+- Michael Laskey, Jonathan Lee, Roy Fox, Anca Dragan and Ken Goldberg. [DART: Noise Injection for Robust Imitation Learning](https://proceedings.mlr.press/v78/laskey17a.html). CoRL, PMLR 78:143-156, 2017. Noise during expert execution provides corrective labels at perturbed states.
+
+
+## Integer controllers
+
+- Fabian Kresse and Christoph H. Lampert. [Learning Quantized Continuous Controllers for Integer Hardware](https://arxiv.org/abs/2511.07046v1). arXiv:2511.07046, 2025. Used for integer execution after input quantization and refinement with quantization in the training loop. Its synthesized hardware results are not measurements of these policies.

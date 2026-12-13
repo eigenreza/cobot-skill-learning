@@ -59,6 +59,35 @@ def key_results(summary):
         violation = [interval(cells[identifier]["metrics"]["violation"], 100, "%", digits=0) for identifier in safety]
         completion = [interval(cells[identifier]["metrics"]["success"], 100, "%", digits=0) for identifier in safety]
         add("Sharing the workspace with a person", f"The barrier filter reduces episodes with a separation violation from {violation[0]} to {violation[1]}, while completion falls from {completion[0]} to {completion[1]} (classic speed scaling: {violation[2]} violations and {completion[2]} completion).", safety)
+    path = summary.get("extensions", {}).get("path_safety")
+    if path and all(identifier in cells for identifier in safety):
+        row = next(r for r in rows if r["capability"] == "Sharing the workspace with a person")
+        m = path["modes"]
+        row["result"] = (f"By 15 s, Barrier reduces any separation violation from {interval(m['none']['violation'], 100, '%')} to {interval(m['barrier']['violation'], 100, '%')}. "
+                         f"Completion changes from {interval(m['none']['success'], 100, '%')} to {interval(m['barrier']['success'], 100, '%')}. "
+                         f"Classic, Barrier and Along path each record {interval(m['barrier']['moving_violation'], 100, '%')} violations while moving, versus {interval(m['none']['moving_violation'], 100, '%')} without a filter. "
+                         "Remaining violations occur at tool speeds at or below 1 cm/s. This sampled tool-speed measure is not a continuous-motion guarantee.")
+        row["source_ids"].append("extensions/path-safety.json")
+    noisy = summary.get("extensions", {}).get("noisy_experts")
+    if noisy and noisy["live_promotion"]["qualifies"]:
+        selected = {r["condition"]: r for r in noisy["comparisons"] if r["count"] == 50}
+        ordinary, delayed = selected["nominal"], selected["actuator_delay_ms-100"]
+        add("Recovery from noisy demonstrations",
+            f"With 50 noise-injected demonstrations, Flow completes {interval(ordinary['noisy']['success'], 100, '%')} of ordinary pushes "
+            f"(paired change {interval(ordinary['paired_difference']['success'], 100, ' pp')} from original Flow). "
+            f"With 100 ms actuator delay, it completes {interval(delayed['noisy']['success'], 100, '%')} "
+            f"(paired change {interval(delayed['paired_difference']['success'], 100, ' pp')}).",
+            ["extensions/noisy-experts.json"])
+    camera = summary.get("extensions", {}).get("camera_recipe")
+    if camera:
+        nominal = next(row for row in camera["comparisons"] if row["camera_shift_m"] == 0)
+        gain = nominal["paired_difference"]["success"]
+        if gain.get("low") is not None and gain["low"] > 0:
+            add("Learning from images",
+                f"With camera input and 200 demonstrations, the spatial-encoder Flow policy completes {interval(nominal['reference']['success'], 100, '%')} of pushes "
+                f"versus {interval(nominal['original']['success'], 100, '%')} for the earlier trainable encoder "
+                f"(paired change {interval(gain, 100, ' pp')}).",
+                ["extensions/camera-recipe.json"])
     practice = summary.get("extensions", {}).get("noise_practice")
     if practice and practice["promote"]:
         endpoint = practice["curve"][-1]
@@ -128,5 +157,5 @@ def render_student(summary):
             calls = sorted({n for row in matched_timings for n in row["speedup"]["calls_per_policy"]})
             rows.append(f"Speedups use matched PyTorch inputs on {hardware}, with one CPU thread and {', '.join(map(str, calls))} timed calls per model. "
                         "Their intervals describe repeated calls from one trained pair per task. Success intervals include all training seeds. Here pp means percentage points.")
-    rows.append("Two solver steps already retain insertion success, so the student's speedup is not needed to retain task performance at this network size.")
+    rows.append("The solver-call comparison evaluates integration steps without distilling a new policy. The student comparison instead measures a separately trained one-step model.")
     return "\n\n".join(rows)

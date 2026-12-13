@@ -32,6 +32,16 @@
       "horizon": 16,
       "execute": 4
     },
+    "flow-noisy": {
+      "file": "push-flow-noisy.onnx",
+      "bytes": 570821,
+      "sha256": "10a3f7a7c8a8dc1c414f7560e5e7ceb32205b63af27b55cf50c60b738076a990",
+      "checkpoint_sha256": "27e46f8f80697f7ffcc6351febeb65fc8d74f932bdf068d56d9931594297471f",
+      "horizon": 8,
+      "execute": 4,
+      "noise_std": 0.3,
+      "demonstrations": 50
+    },
     "student": {
       "file": "push-student.onnx",
       "bytes": 554267,
@@ -48,7 +58,8 @@
       "horizon": 8,
       "execute": 4,
       "practice_episodes": 25,
-      "practice_budget": 200
+      "practice_budget": 200,
+      "practice_method": "Residual PPO"
     }
   },
   "insert": {
@@ -100,7 +111,8 @@
       "horizon": 8,
       "execute": 4,
       "practice_episodes": 0,
-      "practice_budget": 200
+      "practice_budget": 200,
+      "practice_method": "Residual PPO"
     }
   }
 }

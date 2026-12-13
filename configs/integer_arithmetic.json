@@ -1,0 +1,47 @@
+{
+  "models": [
+    {
+      "task": "insert",
+      "family": "flow",
+      "count": 50,
+      "solver_steps": 2
+    },
+    {
+      "task": "push",
+      "family": "act",
+      "count": 50,
+      "solver_steps": 8
+    }
+  ],
+  "training_seeds": [
+    401,
+    809,
+    1601
+  ],
+  "weight_bits": [
+    8,
+    6,
+    4
+  ],
+  "activation_bits": 8,
+  "calibration_samples": 1024,
+  "calibration_seed": 7301,
+  "calibration_source": "uniformly selected histories from the corresponding training trajectories; explicit seeded Gaussian Flow noise",
+  "validation_episodes_per_seed": 30,
+  "evaluation_episodes_per_seed": 100,
+  "success_margin": 0.02,
+  "selection": "For each family/task, choose the lowest weight precision whose aggregate validation success is at least float minus two percentage points. Prefer post-training quantization over refinement at the same precision. Freeze before evaluation.",
+  "refinement_trigger": "If 4-bit post-training quantization misses the margin, run one fixed refinement per training seed for that family.",
+  "refinement": {
+    "steps": 2000,
+    "batch_size": 64,
+    "learning_rate": 2e-05,
+    "gradient_limit": 1.0,
+    "loss": "mean squared action difference to the frozen float sampler on training histories with identical noise",
+    "activation_scales": "frozen from the initial training-history calibration"
+  },
+  "fallback": "If no integer setting meets the validation margin, retain float for use and evaluate the best validation integer setting once as a failed-margin comparison. Ties prefer fewer bits, then no refinement.",
+  "promotion": "No headline success gain unless the paired frozen success interval excludes zero above float.",
+  "arithmetic": "integer matrix products and nonlinear lookup tables after input quantization; integer rescaling and layer normalization; 64-bit checked accumulators; 8-bit intermediate values; float conversion at environment boundary only",
+  "memory": "Packed low-bit inference weights, with bias/scale/lookup storage reported separately; no claim about emulator process memory or accelerator resources"
+}
