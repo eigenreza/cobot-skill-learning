@@ -2,6 +2,20 @@
 
 The live page runs the physical model and learned policy on the visitor's device. MuJoCo supplies WebAssembly physics. ONNX Runtime executes the exported network. The page needs static files only.
 
+## Which measurement answers which question
+
+| Measurement | Execution path | Interpretation |
+|---|---|---|
+| Native policy latency | PyTorch on the named CPU | Time to generate one action chunk with the specified sampler |
+| Exported float versus INT8 | ONNX Runtime with matched models and inputs | Numerical agreement, closed-loop success and runtime cost after export |
+| Browser timing | ONNX Runtime Web on the reported backend | Policy-call latency on the measured browser and device |
+| C++ fixed-rate loop | ONNX Runtime with preallocated inputs | Inference duration and lateness relative to the requested start schedule |
+| Integer-arithmetic emulation | Explicit integer network operations on CPU | Closed-loop success, packed weight storage and operation counts |
+
+The live workspace uses FP32, meaning floating-point values with 32-bit storage. The INT8 comparison and low-bit emulator are separate studies. Their measurements do not change which arithmetic the live model uses.
+
+For a latency table, p50 is the median call duration. The p99 value is the 99th percentile of recorded call durations. Start-time lateness measures when inference begins relative to its scheduled start. Frame rate measures rendering, and control rate measures executed control ticks. These quantities have different denominators and are reported separately.
+
 ## Export and numerical parity
 
 Export includes observation normalization, sampling and action clipping. Random-input tests compare native PyTorch and ONNX actions. Real-time chunking has a separate export with the preceding plan and prefix constraints as inputs. Its derivative calculation is checked against automatic differentiation.

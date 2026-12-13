@@ -46,6 +46,10 @@ This uses the data-collection principle of [DART](https://proceedings.mlr.press/
 
 ## Training on recoveries
 
+Command noise is the standard deviation in normalized action units. It perturbs commands during demonstration collection; the learned policy still targets the clean expert corrections. It is distinct from observation noise during evaluation and from the random input of a generative sampler.
+
+In the table, `nominal` uses ordinary task dynamics. `barrier` and `path` add the corresponding separation filter. `actuator_delay_ms` delays applied commands. `state_noise_std_m` perturbs observed positions. Mass, friction and size entries multiply their nominal values; a multiplier of one leaves that property unchanged. Each row changes only its named evaluation condition.
+
 <!-- noisy-results:start -->
 | Expert command noise | Accepted trajectories | Attempts | Discarded attempts |
 |---:|---:|---:|---:|

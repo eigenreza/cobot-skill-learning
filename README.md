@@ -1,6 +1,6 @@
 # cobot-skill-learning
 
-A simulated collaborative robot arm learns precise manipulation skills from a few dozen demonstrations and runs them in real time in your browser. The study measures task success under changed data, delayed commands and shared-workspace constraints, with a calibrated failure monitor.
+This project trains a Panda arm to push a T-shaped block and insert a peg in MuJoCo, then runs selected policies in your browser. The experiments measure how demonstration data and action-chunk execution affect success, including improved pushing from training on recovery states.
 
 **[Open the live workspace](https://eigenreza.github.io/cobot-skill-learning/)** · [About, controls and guided experiments](https://eigenreza.github.io/cobot-skill-learning/?view=how)
 
@@ -8,7 +8,13 @@ On a laptop, drag the task object, add inference delay or move a person into the
 
 ![A learned policy moves the arm while a hand enters the shared workspace.](web/public/media/live.gif)
 
+## The question
+
+How much expert data does a precise skill need, and what changes when the policy learns from practice, runs with a delay, or shares its workspace with a person?
+
 ## Key results
+
+These are separate controlled comparisons. Each row identifies its policy and conditions; the results do not describe one combined controller. An action chunk is a sequence of future tool commands. ACT means Action Chunking with Transformers. Flow and Diffusion generate chunks from noise.
 
 <!-- findings:start -->
 | Capability | Measured result (95% intervals) |
@@ -23,25 +29,35 @@ On a laptop, drag the task object, add inference delay or move a person into the
 | Browser equals Python | The largest observed browser-to-Python action difference is 1.34e-06 across 18 live FP32 graphs in normalized action units. |
 <!-- findings:end -->
 
-Intervals resample training seeds and episodes; paired differences preserve matching episodes. Latency intervals resample recorded calls on one CPU thread from one trained checkpoint. Here pp means percentage points. Browser parity is an observed maximum.
+Brackets show confidence-interval endpoints; pp means percentage points. Task-performance intervals resample training seeds and episodes, preserving episode matches for paired differences. Latency intervals resample recorded calls on one CPU thread from one trained checkpoint. Browser parity is an observed maximum. The [result index](results/README.md) links each comparison to its records and explains their fields.
 
 The recovery-data comparison follows [Laskey et al., DART (CoRL 2017)](https://proceedings.mlr.press/v78/laskey17a.html). It is an ablation over fixed isotropic noise levels, not DART's iterative noise optimization.
 
 ## Reading the results
 
-The tables report frozen simulation evaluations. A trajectory is one successful expert demonstration; an evaluation episode is one task attempt. Training seeds identify independently trained models. Compare the task, input type, demonstration count and execution settings alongside the estimates.
+The tables report frozen simulation evaluations: the episode seeds and tested settings are fixed before results are inspected. A trajectory is one successful scripted-expert demonstration; an evaluation episode is one task attempt. Training seeds identify independently trained models. The [protocol settings](results/settings.json) give the seed count, episodes per seed and bootstrap settings.
 
-Paired confidence intervals preserve matching episodes and quantify uncertainty in a difference. Conditional metrics include their eligible sample counts: detection uses failed episodes, false alarms use successful episodes, and lead time uses failures with an alarm. The [evaluation protocol](docs/evaluation.md) defines the sampling and measurement rules.
+Success means reaching the task-specific pose tolerances before timeout. Completion in the supplementary tables means the same event, with the stated time limit. Compare methods within the same task, input type, demonstration count and execution condition. The learning curve measures native policies; the INT8 comparison uses its own matched exported-float reference.
 
-The Speed study delays a new action chunk; the Robustness study delays executed commands. Timed model calls, browser frame rate and control rate are separate measurements. Practice and helper corrections occur offline. The live Practiced option uses residual practice; noise-space practice instead trains an actor over a frozen policy's input noise.
+A paired interval describes the difference on matched episodes. An interval excluding zero supports a directional difference under the stated bootstrap protocol. An interval containing zero does not establish equal performance. Conditional metrics use their eligible episodes: failures for detection, successes for false alarms, and caught failures for lead time. The [evaluation protocol](docs/evaluation.md) defines these denominators.
 
-## The question
-
-How much expert data does a precise skill need, and what changes when the policy learns from practice, runs with a delay, or shares its workspace with a person?
+The Speed study delays a new action chunk; the Robustness study delays executed commands. Timed model calls, browser frame rate and control rate are separate measurements. Delay tolerance is relative to each scheduler's own zero-delay success and ends at the largest tested qualifying delay. It is not an estimate beyond the tested grid.
 
 ## How it works
 
-Scripted experts produce varied successful trajectories in MuJoCo. Behavior cloning predicts commands directly; ACT predicts action chunks. Diffusion and Flow generate chunks from noise. A chunk is a short sequence of future tool commands, and replanning closes the feedback loop as the scene changes. Settings and checkpoints are selected on validation episodes before frozen evaluation.
+Scripted controllers use privileged simulator state to collect varied successful demonstrations. The policies learn from those recorded observations and commands. Training, validation, monitor calibration and frozen evaluation use separate seed pools. LeRobot supplies the dataset reader and writer; the policy implementations and experiments are in this repository's PyTorch package.
+
+| Policy | Learned mapping | Action generation |
+|---|---|---|
+| Baseline (BC) | Behavior cloning fits the expert's next command with squared error. | A multilayer perceptron predicts one command. |
+| ACT | A conditional variational transformer reconstructs expert action chunks. | The decoder predicts a chunk with its latent fixed at zero. |
+| Diffusion | A conditional network learns a velocity target on a noisy action path. | An ordinary differential equation (ODE) solver follows the learned field from noise to actions. |
+| Flow | A network learns the velocity along straight paths from noise to expert actions. | An ODE solver integrates the learned field into an action chunk. |
+| One-step | A student learns endpoint and consistency targets from a selected Flow teacher. | One network call predicts the chunk from noise. |
+
+Diffusion and Flow use the same conditional network architecture and observation history. The [method derivation](docs/generative-policies.md) specifies the objectives, sampler equations and differences from the cited reference implementations. A solver step advances action generation; a control tick executes a command in simulated time.
+
+After a chunk is generated, the controller executes a prefix and replans from fresh observations. The diagram separates offline learning from the online feedback loop.
 
 ```mermaid
 flowchart LR
@@ -63,24 +79,25 @@ The monitor compares observation novelty and sampled action disagreement with ca
 
 Recovery-data collection, residual practice, noise-space practice, helper corrections and one-step distillation are separate offline studies, not required stages of every policy. The live helper does not add training data or update weights. Camera-input policies are evaluated separately and shown in recorded rollouts; the live workspace uses state input and floating-point models.
 
-## Explore the workspace
+## Study guide
 
-Start with the [About guide](https://eigenreza.github.io/cobot-skill-learning/?view=how#experiments), which opens each experiment with explicit settings and explains what to watch.
-
-| Try | Inspect | Interpret |
+| Comparison | What changes | Where to read it |
 |---|---|---|
-| Push with ACT; drag the T away from the green target | Position, angle, recovery and final status | The fixed policy replans from the changed state. Compare attempts with the frozen recovery-data results. |
-| Insert with Flow (long chunks); compare Wait, Switch and Real-time chunking at the same delay | Pauses and changes when a new chunk arrives | This illustrates scheduling. Use the frozen Speed curves to assess success across episodes. |
-| Shared space; move the forearm and compare filters | Separation, slowing, stopping and task progress | Distance protection and task completion are separate outcomes. A person can approach a stopped arm. |
-| Standard Flow with the failure monitor; perturb the object or arm | Doubt threshold, Unsure and Asking for help | Compare the threshold crossings with the recorded detection, false-alarm and lead-time measurements. |
+| Data efficiency | Demonstration count and policy family, with matched task episodes | [Learning curves and per-seed outcomes](docs/evaluation.md#success-across-data-counts) |
+| Generation cost | Solver, integration count or a distilled student | [Generative policies](docs/generative-policies.md), [timing records](results/timing/summary.json) |
+| Inference delay | Wait, Switch, Ensemble or Real-time chunking on the longer-chunk Flow policy | [Execution and delay](docs/real-time-execution.md) |
+| Practice and help | A residual actor, a noise actor or supervised helper corrections | [Separate learning procedures](docs/self-improvement.md) |
+| Recovery data | Expert commands are perturbed during collection; labels remain the expert's intended corrections | [Noisy-expert comparisons](docs/tasks-and-data.md#training-on-recoveries) |
+| Failure monitoring | Feature novelty and action disagreement, calibrated on successful episodes | [Scores, calibration and endpoints](docs/failure-prediction.md) |
+| Shared workspace | Unfiltered motion, speed scaling, barrier projection or path-preserving braking | [Separation methods and results](docs/safety.md) |
+| Camera input | Visual encoder and training recipe, with a matched camera-shift sweep | [Camera policies](docs/generative-policies.md#computer-vision) |
+| Deployment arithmetic | ONNX INT8 quantization or a separate integer-arithmetic emulator | [Export and integer computation](docs/deployment.md) |
 
-Drag the object to move the T or insertion fixture. Shift + drag applies a force to the robot. Drag the person's arm to move it. Drag the background to orbit, scroll to zoom, and use Top view or Reset view to orient yourself. With the scene focused, arrow keys move the object, Control + arrows move the person, and Shift + arrows apply a short force.
-
-Reset episode returns to the standard pose; Random start chooses another. Stochastic policies can produce different motion from the same pose. The visit counter is not a benchmark: your disturbances, selected settings and one exported checkpoint differ from the frozen evaluation protocol.
+The [technical guide](docs/README.md) maps these studies to implementation modules. The [interactive guide](https://eigenreza.github.io/cobot-skill-learning/?view=how#experiments) opens controlled examples and explains what to inspect. Interactive attempts use one exported checkpoint and your chosen disturbances; aggregate tables use the frozen evaluation protocol.
 
 ## Measured task success
 
-Intervals resample training seeds, then evaluation episodes. The [evaluation notes](docs/evaluation.md) define conditional metrics, paired comparisons and the minimum sample rule. The interactive site also shows practice, delay, monitoring, safety and perturbation results.
+This table compares state-input policies trained on the same demonstration count. The generative policies use the standard Euler sampler; the solver sweep varies that sampler separately. The [evaluation notes](docs/evaluation.md) define conditional metrics, paired comparisons and the minimum sample rule.
 
 <!-- results:start -->
 | Task | Policy | Trajectories | Success, 95% interval |
@@ -135,7 +152,9 @@ npm --prefix web run build
 npm --prefix web run preview
 ```
 
-Rebuild summaries from the small episode records with `sh run.sh report` or `./run.ps1 report`. Generate data, train models and repeat the evaluations using [the reproduction guide](docs/reproduce.md). Training uses a laptop GPU and free Kaggle GPUs. CPU tests and result generation do not require a GPU. [Timing records](results/timing/summary.json) name the hardware and measurement conditions.
+Run these commands from the repository root. The preview prints the address of the local site and stays running until you stop it. The checkout includes the deployed ONNX models and compact evaluation records, so previewing the site and checking tables require no training.
+
+Rebuild summaries with `sh run.sh report` or `./run.ps1 report`. The [reproduction guide](docs/reproduce.md#choose-a-reproduction-level) separates record verification, local inference and retraining. Raw trajectories and optimizer checkpoints are regenerated by the training workflow. GPU training uses a laptop or free Kaggle sessions; CPU checks and report generation need neither. [Timing records](results/timing/summary.json) name the measured hardware and conditions.
 
 ## Tests
 
@@ -151,10 +170,10 @@ Web checks cover keyboard operation, reduced motion, phone layouts, accessibilit
 | `configs/` | Frozen seeds, experiment conditions and recording settings |
 | `assets/` | Robot meshes and task scenes |
 | `data/cards/` | Dataset provenance and acceptance rules |
-| `results/` | Compact episode records and generated summaries |
+| [`results/`](results/README.md) | Episode records, summaries and instructions for tracing a result |
 | `web/` | React interface, WebAssembly physics and ONNX models |
 | `cpp/` | Fixed-rate ONNX Runtime control loop |
-| `docs/` | Methods, equations, references and reproduction |
+| [`docs/`](docs/README.md) | Technical reading guide, methods and reproduction |
 | `tests/` | Numerical and integration checks |
 
 ## License

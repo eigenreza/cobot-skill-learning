@@ -2,6 +2,17 @@
 
 The task runner generates trajectories and trains policies. It evaluates each fixed condition on held-out episodes. The compact result records can rebuild the figures without repeating training. Full training uses a personal CUDA GPU. Tests and inference also run on a CPU. The training commands use one GPU and do not use an HPC scheduler.
 
+## Choose a reproduction level
+
+| Goal | Inputs already in the checkout | Work required |
+|---|---|---|
+| Inspect methods and results | Documentation, compact records and figures | Read the [technical guide](README.md) and [result index](../results/README.md). |
+| Recompute reported tables | Compact episodes and timing calls | Install Python dependencies, then run the checks below. No training is needed. |
+| Run the interactive site locally | Exported ONNX graphs, physical scenes and recordings | Install the JavaScript dependencies, build, then preview. No Python or training is needed for this path. |
+| Repeat training and evaluation | Configurations, frozen seeds and source code | Generate trajectories, train checkpoints, evaluate and collect the outputs in the order below. |
+
+Run all commands from the repository root. `./run.ps1` selects the Windows environment's Python, and `sh run.sh` selects the Linux environment's Python. Commands that rebuild reports write derived files; their `--check` forms only compare them with recomputed values.
+
 ## Windows environment
 
 Use Python 3.11 and Node.js 24. Create an isolated Python environment from the repository root:
@@ -12,6 +23,7 @@ py -3.11 -m venv .venv
 .venv/Scripts/python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
 .venv/Scripts/python.exe -m pip install -r requirements.lock
 .venv/Scripts/python.exe -m pip install --no-deps --target .cache/lerobot -r requirements-format.txt
+.venv/Scripts/python.exe -m pip install --no-deps -e .
 npm --prefix web ci
 ./run.ps1 verify-splits
 ./run.ps1 test
@@ -29,6 +41,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
 .venv/bin/python -m pip install -r requirements.lock
 .venv/bin/python -m pip install --no-deps --target .cache/lerobot -r requirements-format.txt
+.venv/bin/python -m pip install --no-deps -e .
 npm --prefix web ci
 export MUJOCO_GL=egl
 sh run.sh verify-splits
@@ -36,6 +49,24 @@ sh run.sh test
 ```
 
 These commands select the [official CUDA 12.8 builds](https://pytorch.org/get-started/previous-versions/#v291), matching the measured laptop environment. For CPU-only checks, replace `cu128` with `cpu` in the wheel index. The lock accepts the same package versions with either CPU or CUDA builds.
+
+## Verify the committed results
+
+After installing the Python environment, run:
+
+```powershell
+./run.ps1 verify-splits
+./run.ps1 test
+./run.ps1 audit-records --complete
+./run.ps1 report --check
+./run.ps1 figures --check
+./run.ps1 timing-report --check
+./run.ps1 check-assets --complete
+```
+
+On Linux, use `sh run.sh` for each line. These checks use committed records and exported models. They do not need the original training checkpoints. A successful result check verifies the displayed statistics against those records; repeating training is a separate operation.
+
+The signed inventory can be checked on an unmodified checkout with `verify-audit`. It describes the released file bytes, so local source edits invalidate that signature even when their behavior is correct.
 
 ## Data and training
 
@@ -52,6 +83,8 @@ The following commands use PowerShell. On Linux, replace `./run.ps1` with `sh ru
 ```
 
 The matrix is restartable from saved optimizer state and random generators. Time limits stop between configurations. Repeating the command resumes incomplete training. Evaluate only completed checkpoints. Choose evaluation workers to fit physical-core and memory limits.
+
+Raw trajectories are written under `data/raw/`, reusable LeRobot data under `data/work/`, fitted weights under `checkpoints/` and uncollected evaluations under `runs/`. These generated directories are excluded from version control. Keep them until the corresponding collection, export and recording commands finish.
 
 [Training records](../results/training.json) list the measured duration, hardware, network dimensions and optimizer settings for every main run. The durations cover training steps and device synchronization, excluding setup and data loading. Numerical-code and dataset hashes identify the inputs used for each checkpoint.
 
@@ -170,6 +203,7 @@ Final timing should run after project training and rollout evaluation stop. Keep
 ## Local site and checks
 
 ```powershell
+npm --prefix web ci
 npm --prefix web run build
 npm --prefix web run preview
 ```

@@ -36,6 +36,8 @@ backward from noise at $t=1$ to actions at $t=0$. This deterministic probability
 
 ## ODE solvers
 
+An ordinary differential equation (ODE) solver advances the action sample along the learned vector field. Its integration steps occur within one policy call. They are separate from physics steps and control ticks. Increasing the integration count changes action generation without changing the physical control period.
+
 Euler advances using the field at the beginning of a step. Heun predicts an endpoint, evaluates its field, and averages the two velocities. Thus Heun uses twice as many network evaluations for the same number of integration steps.
 
 The multistep sampler uses a data estimate $D_t$. For Flow, $D_t=x_t+(1-t)v_\theta$. For diffusion, $D_t=\alpha_t x_t-\sigma_t v_\theta$. For this update, Flow uses $\alpha_t=t$ and $\sigma_t=1-t$. Diffusion retains the trigonometric coefficients above. With $\lambda_t=\log(\alpha_t/\sigma_t)$ and $h=\lambda_{t'}-\lambda_t$, the update is

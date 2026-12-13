@@ -8,7 +8,11 @@ A condition fixes the task, policy family, training count, observation type and 
 
 Validation selects teacher counts, distillation settings, practice checkpoints, the monitor rule and camera refinement. It also selects the executed prefix for the longer-chunk policy and checks whether quantization stays within the declared success margin. Final evaluation is reported independently. Each final solver, delay and perturbation condition is fixed before its frozen evaluation outcomes are inspected. The complete planned conditions and selected settings are stored in the configuration files. The common fifty-trajectory capability endpoints are ACT on Push and Diffusion on Insert; complete learning curves accompany them.
 
-A successful push satisfies both position and orientation tolerances. Successful insertion satisfies lateral alignment, depth and tilt tolerances. Episodes end at success or the fixed task timeout. The definitions are executable predicates in `cobot/tasks.py` and have boundary tests.
+A successful push satisfies both position and orientation tolerances. Successful insertion satisfies lateral alignment, depth and tilt tolerances. Episodes end at success or the fixed task timeout. The definitions are executable predicates in [tasks.py](../cobot/tasks.py) and have boundary tests. [Recorded settings](../results/settings.json) give the tolerances and time limits alongside the seed and bootstrap counts.
+
+Success and completion name the same task predicate. An extended completion endpoint explicitly changes the time limit. The count of training trajectories, number of training seeds and number of evaluation episodes are separate quantities. The main table pools the stated evaluation episodes across independently trained seeds.
+
+The native policy evaluation and exported-float deployment evaluation have separate records. INT8 differences use the deployment float reference. Solver differences use matching numerical-integration conditions. The [result index](../results/README.md) explains how to recover the exact source records from each cell identifier.
 
 ## Measurements
 

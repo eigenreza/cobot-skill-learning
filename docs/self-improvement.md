@@ -2,6 +2,19 @@
 
 Practice begins with a trained Flow policy. Residual control, noise steering and helper corrections use the same initial policy and separate practice seeds. Their final skill is measured on the same untouched evaluation episodes.
 
+## What each procedure learns
+
+| Procedure | Learned quantity | What stays fixed | Evaluation axis |
+|---|---|---|---|
+| Residual practice | An additive correction to the generated action chunk | Base Flow weights | Practice episodes spent |
+| Noise-space practice | The noise input of the Flow sampler | Base Flow weights | Practice episodes spent |
+| Helper corrections | The policy fitted to original and corrective labels | Scripted helper and collection rule | Helper interventions and labeled actions |
+| Recovery demonstrations | The policy fitted to clean labels at disturbed expert states | Expert controller and training recipe | Accepted demonstrations |
+
+Recovery demonstrations belong to the [data-collection study](tasks-and-data.md#expert-corrections-under-command-noise). The other procedures start from an already trained imitation policy. A practice budget counts all episodes spent, while the selected checkpoint can come from an earlier budget. Repeated selections therefore need not represent additional frozen evaluations.
+
+The live Practiced option uses the checkpoint selected by residual practice. The noise-space actor has its own results and is not that live option. Browser interaction does not perform reinforcement learning or collect training labels.
+
 ## Residual reinforcement learning
 
 A residual is a correction added to an existing controller. The base Flow policy stays frozen. A small actor receives normalized observation history and the base action chunk. It proposes a bounded Cartesian correction, shared across the chunk and clipped with the resulting commands.
