@@ -57,6 +57,13 @@ try{
   await page.$$eval('.control-group,.overlay-options',nodes=>nodes.forEach(n=>{n.open=true;}));await page.addScriptTag({content:axe});
   const result=await page.evaluate(async()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,violations:(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id),links:[...document.querySelectorAll('.workspace-starts nav a')].map(n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,height:r.height};})}));
   check(`Expanded live controls at ${width}: no overflow or accessibility violations`,!result.overflow&&!result.violations.length&&result.links.length===4&&result.links.every(r=>r.left>=0&&r.right<=width&&r.height>=34));
+  await page.$eval('.control-panel',node=>{node.scrollTop=node.scrollHeight;});
+  const toolbar=await page.evaluate(()=>{const panel=document.querySelector('.control-panel'),bounds=panel.getBoundingClientRect();return panel.scrollTop>0&&[...document.querySelectorAll('.control-actions button')].length===3&&[...document.querySelectorAll('.control-actions button')].every(node=>{const r=node.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.top>=bounds.top&&r.bottom<=Math.min(bounds.bottom,innerHeight)&&node.contains(hit);});});
+  check(`Scrolled settings at ${width}: playback and reset remain visible and clickable`,toolbar);
+  await page.click('[aria-label="Play simulation"]');await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.steps)>0);await page.click('[aria-label="Pause simulation"]');
+  await page.click('.control-actions .reset-row button');await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.steps)===0);
+  await page.focus('#delay');await page.keyboard.press('End');
+  check(`Keyboard reaches settings below the fixed controls at ${width}`,await page.$eval('#delay',node=>{const r=node.getBoundingClientRect(),bar=document.querySelector('.control-actions').getBoundingClientRect();return node.value==='300'&&r.top>=bar.bottom&&node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));}));
   await page.screenshot({path:`../runs/workspace-${width}.png`,fullPage:true});
  }
  for(const width of [320,375,700,768,1024,1366,1920]){

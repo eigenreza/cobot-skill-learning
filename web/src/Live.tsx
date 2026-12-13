@@ -269,8 +269,10 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
       <aside className="control-panel" aria-label="Simulation controls">
 
+        <div className="control-actions">
         <div className="panel-heading"><h2>Try it yourself</h2><button className="play-control" disabled={!!loading||!!error} onClick={()=>setPlaying(!playing)} aria-label={playing?"Pause simulation":"Play simulation"}>{playing?"Pause":"Play"}</button></div>
         <div className="reset-row"><button onClick={()=>reset()} title="Restore the standard pose without changing your settings">Reset episode</button><button onClick={()=>reset(true)} title="Try another pose with the same settings">Random start</button></div>
+        </div>
 
         <label htmlFor="task">Task</label><select id="task" value={task} onChange={e=>{const v=e.target.value;setTask(v);setPolicy(v==="push"?"act":"flow");if(v==="push"&&scheme==="rtc")setScheme("wait");if(v==="shared")setSafety("Barrier");}}><option value="push">Push the T</option><option value="insert">Insert the peg</option><option value="shared">Shared space</option></select>
 
