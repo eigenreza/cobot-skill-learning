@@ -25,6 +25,30 @@ try{
  check("Frequent timing updates are outside the announcement region",await page.$eval('.status-bar',n=>!n.hasAttribute('aria-live')&&!n.hasAttribute('role')&&n.querySelector('[role="status"]').textContent==='Paused'));
  await page.focus('[aria-label="Play simulation"]');await page.keyboard.press("Enter");await page.waitForFunction(()=>Number(document.querySelector('canvas').dataset.steps)>8);check("Keyboard starts paused physics",true);
  await open("view=speed&speed=invalid");await page.waitForSelector(".result-chart");check("Invalid view falls back to selected solver view",await page.$eval('[aria-label="View"] [aria-pressed="true"]',n=>n.textContent)==="Solver steps");
+
+ await open("view=learning&task=push");await page.waitForSelector(".finding");await click("Smoothness");
+ const summary=await (await fetch(address+"data/summary.json")).json();
+ const pushAct=summary.cells.find(c=>c.study==="main"&&c.task==="push"&&c.input==="state"&&c.family==="act"&&c.count===50);
+ check("Smoothness headline follows the selected frozen metric",await page.$eval(".finding",(n,value)=>n.textContent.includes(value)&&n.textContent.includes("jerk")&&!n.textContent.includes("completes"),pushAct.metrics.jerk.mean.toFixed(2)));
+ await click("Success");check("Success headline returns when the measure changes",(await page.$eval(".finding",n=>n.textContent)).includes("completes"));
+ await click("Practice and help",".guide-nav a");await page.waitForFunction(()=>document.activeElement.id==="practice");check("Learning section link moves and focuses its target",await page.evaluate(()=>location.hash==="#practice"&&Math.abs(document.querySelector('#practice').getBoundingClientRect().top-20)<3&&document.activeElement.id==='practice'));
+ await open("view=robustness#original-sweep");await page.waitForSelector(".heatmap");
+ check("Deep link waits for loaded results before scrolling",await page.evaluate(()=>Math.abs(document.querySelector('#original-sweep').getBoundingClientRect().top-20)<3));
+ check("Perturbation multipliers have explicit baseline and units",await page.$eval('#original-sweep',n=>n.textContent.includes('1× is unchanged')&&n.textContent.includes('Table friction multiplier')&&n.textContent.includes('Multiplier 0.25×')));
+ await open("view=speed&speed=hardware&task=push&backend=wasm");await page.waitForSelector('table tbody tr');
+ const hardwareTask=task=>page.$$eval('[aria-label="Scrollable hardware timing"] tbody tr', (rows,prefix)=>rows.length===12&&rows.every(n=>n.children[1].textContent.includes(prefix)),task+'-');
+ check("Hardware initially shows only the selected Push models",await hardwareTask('push'));
+ await click("Insert");check("Hardware task selector filters every timing row",await hardwareTask('insert'));
+ const requested=[];page.on('request',request=>requested.push(request.url()));
+ await click("Measure this browser");await page.waitForFunction(()=>document.body.textContent.includes('Your browser: median'),{timeout:180000});
+ check("Device timing runs the selected Insert model",requested.some(url=>url.endsWith('/insert-flow.onnx'))&&!requested.some(url=>url.endsWith('/push-flow.onnx'))&&(await page.$eval('section [role="status"]',n=>n.textContent)).includes('Insert Flow'));
+ await click("Push");check("Task change clears the previous device timing",await page.$eval('section [role="status"]',n=>n.textContent===''));
+ await open("view=doubt&episode=insert-doubt-missed");await page.waitForSelector('.metrics-row');
+ check("Small samples withhold intervals without discarding episode counts",await page.$$eval('.metric',nodes=>nodes.filter(n=>n.querySelector('strong').textContent==='Too few').length===2&&nodes.filter(n=>n.querySelector('strong').textContent==='Too few').every(n=>n.textContent.includes('Estimate withheld')&&!n.textContent.includes('95% interval'))));
+ await open("play=0&backend=wasm");await ready();
+ check("Episode resets are immediately visible without scrolling controls",await page.$eval('.reset-row',n=>{const box=n.getBoundingClientRect(),panel=n.parentElement.getBoundingClientRect();return box.top>=panel.top&&box.bottom<=panel.bottom;}));
+ await page.select('#scheme','switch');check("Execution explanation follows its selector",await page.$eval('#execution-help',n=>n.textContent.includes('time-aligned')));
+ await page.select('#safety','Path');check("Safety explanation follows its selector",await page.$eval('#safety-help',n=>n.textContent.includes('requested direction')));
  const axe=await readFile(require.resolve("axe-core/axe.min.js"),"utf8");
  for(const width of [320,375,700,768,1366]){
   await page.setViewport({width,height:900});

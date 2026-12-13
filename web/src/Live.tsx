@@ -261,28 +261,33 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
       <aside className="control-panel" aria-label="Simulation controls">
 
         <div className="panel-heading"><h2>Try it yourself</h2><span>STATE INPUT</span></div>
+        <div className="reset-row"><button onClick={()=>reset()}>Reset episode</button><button onClick={()=>reset(true)}>Random start</button></div>
 
         <label htmlFor="task">Task</label><select id="task" value={task} onChange={e=>{const v=e.target.value;setTask(v);setPolicy(v==="push"?"act":"flow");if(v==="push"&&scheme==="rtc")setScheme("wait");if(v==="shared")setSafety("Barrier");}}><option value="push">Push the T</option><option value="insert">Insert the peg</option><option value="shared">Shared space</option></select>
 
-        <label htmlFor="policy">Policy</label><select id="policy" value={policy} onChange={e=>{setPolicy(e.target.value);if(!["flow","flow-long","flow-noisy"].includes(e.target.value)&&scheme==="rtc")setScheme("wait");}}>
+        <label htmlFor="policy">Policy</label><select id="policy" aria-describedby="policy-help" value={policy} onChange={e=>{setPolicy(e.target.value);if(!["flow","flow-long","flow-noisy"].includes(e.target.value)&&scheme==="rtc")setScheme("wait");}}>
 
           {[["bc","Baseline"],["act","ACT"],["flow","Flow"],["flow-long","Flow (long chunks)"],["flow-noisy","Flow (noisy data)"],["student","One-step"],["practiced","Practiced"]].filter(([id])=>!["flow-long","flow-noisy"].includes(id)||available[id]).map(([id,name])=><option key={id} value={id} disabled={!available[id]}>{name}{!available[id]?" (unavailable)":""}</option>)}
 
         </select>
 
-        <p className="control-help"><a href="?view=how#policies">Policy guide</a> · <a href="?view=how#controls">Controls explained</a></p>
+        <p id="policy-help" className="control-help">{({bc:"Baseline predicts one command at a time.",act:"ACT predicts a chunk of future actions from demonstrations.",flow:"Flow generates action chunks from sampled noise.","flow-long":"Flow predicts longer chunks to keep more commands queued.","flow-noisy":"Flow learned from recovery demonstrations collected with perturbed expert commands.",student:"One-step generates a chunk in one network call, learned from Flow.",practiced:"Practiced uses the checkpoint selected after offline practice."} as Record<string,string>)[policy]} <a href="?view=how#policies">Policy guide</a> · <a href="?view=how#controls">Controls explained</a></p>
 
         <div className="range-heading"><label htmlFor="delay">Inference delay</label><output htmlFor="delay">{delay} ms</output></div>
 
-        <input id="delay" type="range" min="0" max="300" step="25" value={delay} onChange={e=>setDelay(Number(e.target.value))}/>
+        <input id="delay" aria-describedby="delay-help" type="range" min="0" max="300" step="25" value={delay} onChange={e=>setDelay(Number(e.target.value))}/>
+        <p id="delay-help" className="control-help">Extra wait added to each policy call. Compare execution modes at the same delay.</p>
 
-        <label htmlFor="scheme">Execution</label><select id="scheme" value={scheme} onChange={e=>setScheme(e.target.value as ExecutionScheme)}><option value="wait">Wait</option><option value="switch">Switch</option><option value="rtc" disabled={!["flow","flow-long","flow-noisy"].includes(policy)}>Real-time chunking{!["flow","flow-long","flow-noisy"].includes(policy)?" (requires Flow)":""}</option></select>
+        <label htmlFor="scheme">Execution</label><select id="scheme" aria-describedby="execution-help" value={scheme} onChange={e=>setScheme(e.target.value as ExecutionScheme)}><option value="wait">Wait</option><option value="switch">Switch</option><option value="rtc" disabled={!["flow","flow-long","flow-noisy"].includes(policy)}>Real-time chunking{!["flow","flow-long","flow-noisy"].includes(policy)?" (requires Flow)":""}</option></select>
+        <p id="execution-help" className="control-help">{scheme==="wait"?"Holds position while a new chunk is generated.":scheme==="switch"?"Uses queued commands, then switches to the new time-aligned chunk.":"Uses queued commands and conditions the new chunk on that motion."}</p>
 
         <div className="panel-divider"/>
 
-        <label htmlFor="safety">Safety filter</label><select id="safety" value={safety} onChange={e=>setSafety(e.target.value as SafetyMode)}><option>Off</option><option>Classic</option><option>Barrier</option><option value="Path">Along path</option></select>
+        <label htmlFor="safety">Safety filter</label><select id="safety" aria-describedby="safety-help" value={safety} onChange={e=>setSafety(e.target.value as SafetyMode)}><option>Off</option><option>Classic</option><option>Barrier</option><option value="Path">Along path</option></select>
+        <p id="safety-help" className="control-help">{({Off:"Commands are unfiltered. The bubble alone does not enable protection.",Classic:"Slows the command as separation decreases.",Barrier:"Adjusts command speed and direction for separation.",Path:"Brakes along the requested direction; can redirect in an emergency."} as Record<string,string>)[safety]}</p>
 
         <label className="check"><input type="checkbox" checked={policy==="flow"&&monitor} onChange={e=>setMonitor(e.target.checked)} disabled={policy!=="flow"}/>Failure monitor</label>
+        {policy==="flow"&&<p className="control-help">A sustained alarm slows the arm, then a scripted helper takes over. The doubt gauge can stay visible with this intervention off.</p>}
 
         {policy!=="flow"&&<p className="feature-note">Doubt and the failure monitor need standard Flow.{!["flow-long","flow-noisy"].includes(policy)&&" Real-time chunking needs a Flow policy."}<br/><button onClick={()=>{setDoubt(true);setPolicy("flow");}}>Show doubt (switch to Flow)</button></p>}
 
@@ -296,7 +301,6 @@ function LiveDesktop({task,setTask,policy,setPolicy,available}:{task:string;setT
 
         </details>
 
-        <div className="reset-row"><button onClick={()=>reset()}>Reset episode</button><button onClick={()=>reset(true)}>Random start</button></div>
 
         <p className="runtime-note">{error?"Workspace unavailable":readout.backend?<>{readout.latency>0?<>Policy runs in <strong>{readout.latency.toFixed(1)} ms</strong></>:"Waiting for the first policy call"}<br/>{readout.backend==="WASM"?"Running on the CPU in your browser":"Running with WebGPU"}<br/>{readout.visible?<>Control rate {readout.rate.toFixed(1)} Hz · {readout.frames.toFixed(0)} frames/s</>:"Paused while this page is hidden"}</>:"Loading policy timing"}</p>
 
